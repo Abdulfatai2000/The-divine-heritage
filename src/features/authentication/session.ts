@@ -27,3 +27,4 @@ export async function getCurrentAdminUser(): Promise<AdminUser | null> {
   const session = await getCurrentAdminSession();
   return session ? session.user : null;
 }
+

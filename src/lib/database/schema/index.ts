@@ -149,3 +149,4 @@ export type NewPasswordResetTokenRecord = typeof passwordResetTokens.$inferInser
 
 export type AuditLogRecord = typeof auditLogs.$inferSelect;
 export type NewAuditLogRecord = typeof auditLogs.$inferInsert;
+

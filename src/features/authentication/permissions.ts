@@ -132,3 +132,4 @@ export function canAccessAdminRoute(role: AdminRole, pathname: string): boolean 
   // Default allow other non-restricted subpages if authenticated
   return true;
 }
+

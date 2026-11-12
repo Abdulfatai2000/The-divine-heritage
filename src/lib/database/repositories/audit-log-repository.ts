@@ -66,3 +66,4 @@ export class AuditLogRepository {
     return inMemoryLogs.slice(0, limit);
   }
 }
+
