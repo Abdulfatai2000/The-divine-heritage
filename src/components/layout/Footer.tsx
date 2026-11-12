@@ -1,22 +1,25 @@
 import Link from 'next/link';
-import { SITE_CONFIG, PUBLIC_NAV_LINKS } from '@/lib/constants';
+import { SITE_CONFIG, getVisiblePublicNavLinks } from '@/lib/constants';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const navLinks = getVisiblePublicNavLinks();
 
   return (
     <footer className="mt-auto border-t border-border bg-card">
       <div className="container mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="space-y-4 md:col-span-2">
-            <span className="font-serif text-lg font-bold tracking-widest text-foreground uppercase">
-              {SITE_CONFIG.name}
-            </span>
+            <Link href="/" className="inline-block">
+              <span className="font-serif text-lg font-bold tracking-widest text-foreground uppercase">
+                {SITE_CONFIG.name}
+              </span>
+            </Link>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
               {SITE_CONFIG.description}
             </p>
             <p className="text-xs text-muted-foreground">
-              Platform of {SITE_CONFIG.author}
+              Official platform of {SITE_CONFIG.author}
             </p>
           </div>
 
@@ -25,7 +28,7 @@ export function Footer() {
               Navigation
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
-              {PUBLIC_NAV_LINKS.slice(0, 5).map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

@@ -1,0 +1,109 @@
+import React, { forwardRef } from 'react';
+import { cn } from '@/lib/utils';
+
+export interface SelectOption {
+  value: string;
+  label: string;
+  disabled?: boolean;
+}
+
+export interface SelectProps
+  extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  error?: string;
+  label?: string;
+  helperText?: string;
+  options?: SelectOption[];
+}
+
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(
+  (
+    {
+      className,
+      error,
+      label,
+      helperText,
+      id,
+      options,
+      children,
+      ...props
+    },
+    ref
+  ) => {
+    const selectId = id || props.name;
+
+    return (
+      <div className="w-full space-y-1.5">
+        {label && (
+          <label
+            htmlFor={selectId}
+            className="block text-xs font-medium uppercase tracking-wider text-muted-foreground"
+          >
+            {label}
+          </label>
+        )}
+        <div className="relative">
+          <select
+            id={selectId}
+            ref={ref}
+            className={cn(
+              'flex h-10 w-full appearance-none rounded-md border border-input bg-background px-3 py-2 pr-8 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 transition-colors',
+              error && 'border-destructive focus-visible:ring-destructive',
+              className
+            )}
+            aria-invalid={Boolean(error)}
+            aria-describedby={
+              error
+                ? `${selectId}-error`
+                : helperText
+                  ? `${selectId}-helper`
+                  : undefined
+            }
+            {...props}
+          >
+            {options
+              ? options.map((opt) => (
+                  <option
+                    key={opt.value}
+                    value={opt.value}
+                    disabled={opt.disabled}
+                  >
+                    {opt.label}
+                  </option>
+                ))
+              : children}
+          </select>
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-muted-foreground"
+            aria-hidden="true"
+          >
+            <svg
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </div>
+        </div>
+        {helperText && !error && (
+          <p id={`${selectId}-helper`} className="text-xs text-muted-foreground">
+            {helperText}
+          </p>
+        )}
+        {error && (
+          <p id={`${selectId}-error`} className="text-xs text-destructive">
+            {error}
+          </p>
+        )}
+      </div>
+    );
+  }
+);
+
+Select.displayName = 'Select';

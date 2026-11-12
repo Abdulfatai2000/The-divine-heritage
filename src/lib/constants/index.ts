@@ -2,11 +2,18 @@
  * Application Constants for THE DIVINE HERITAGE
  */
 
+export const FEATURE_FLAGS = {
+  // PRD Decision 20.3: Are programmes part of the initial launch? Default to false until confirmed.
+  enableProgrammesSection: false,
+  // PRD Decision 20.4: Separate portfolio and achievements
+  enableSeparatePortfolioAndAchievements: true,
+} as const;
+
 export const SITE_CONFIG = {
   name: 'THE DIVINE HERITAGE',
   tagline: 'The Official Platform of Mr Emmanuel',
   description:
-    'A premium personal-brand showcase and curated e-commerce destination for books, programmes, and transformational works by Mr Emmanuel.',
+    'A premium personal-brand showcase and curated e-commerce destination for books, publications, and transformational works by Mr Emmanuel.',
   author: 'Mr Emmanuel',
   currency: 'NGN',
   currencySymbol: '₦',
@@ -20,17 +27,32 @@ export const SITE_CONFIG = {
   },
 } as const;
 
-export const PUBLIC_NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Books', href: '/books' },
-  { label: 'Store', href: '/store' },
-  { label: 'Programmes', href: '/programmes' },
-  { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Achievements', href: '/achievements' },
-  { label: 'Writing', href: '/writing' },
-  { label: 'Contact', href: '/contact' },
+export interface NavItem {
+  label: string;
+  href: string;
+  isConfirmed: boolean;
+}
+
+export const PUBLIC_NAV_LINKS: readonly NavItem[] = [
+  { label: 'Home', href: '/', isConfirmed: true },
+  { label: 'About', href: '/about', isConfirmed: true },
+  { label: 'Books', href: '/books', isConfirmed: true },
+  { label: 'Store', href: '/store', isConfirmed: true },
+  { label: 'Portfolio', href: '/portfolio', isConfirmed: true },
+  { label: 'Achievements', href: '/achievements', isConfirmed: true },
+  { label: 'Writing', href: '/writing', isConfirmed: true },
+  { label: 'Programmes', href: '/programmes', isConfirmed: false }, // Pending stakeholder confirmation
+  { label: 'Contact', href: '/contact', isConfirmed: true },
 ] as const;
+
+/**
+ * Returns public navigation links filtered by active feature flags and confirmation status
+ */
+export function getVisiblePublicNavLinks(): NavItem[] {
+  return PUBLIC_NAV_LINKS.filter(
+    (item) => item.isConfirmed || FEATURE_FLAGS.enableProgrammesSection
+  );
+}
 
 export const ADMIN_NAV_LINKS = [
   { label: 'Dashboard', href: '/admin/dashboard', icon: 'LayoutDashboard' },

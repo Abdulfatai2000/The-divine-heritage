@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     'Ministry',
     'Mentorship',
     'Store',
-    'Programmes',
+    'Publications',
   ],
   openGraph: {
     type: 'website',
@@ -57,7 +57,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${cinzel.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${cinzel.variable}`}
+    >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased flex flex-col">
         {children}
       </body>

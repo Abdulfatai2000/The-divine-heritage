@@ -18,3 +18,4 @@ describe('Security Utilities', () => {
     expect(verifyPaystackWebhookSignature('{"event":"charge.success"}', null)).toBe(false);
   });
 });
+

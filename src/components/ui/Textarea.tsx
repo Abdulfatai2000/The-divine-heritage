@@ -1,0 +1,59 @@
+import React, { forwardRef } from 'react';
+import { cn } from '@/lib/utils';
+
+export interface TextareaProps
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  error?: string;
+  label?: string;
+  helperText?: string;
+}
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
+  ({ className, error, label, helperText, id, rows = 4, ...props }, ref) => {
+    const inputId = id || props.name;
+
+    return (
+      <div className="w-full space-y-1.5">
+        {label && (
+          <label
+            htmlFor={inputId}
+            className="block text-xs font-medium uppercase tracking-wider text-muted-foreground"
+          >
+            {label}
+          </label>
+        )}
+        <textarea
+          id={inputId}
+          ref={ref}
+          rows={rows}
+          className={cn(
+            'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 transition-colors',
+            error && 'border-destructive focus-visible:ring-destructive',
+            className
+          )}
+          aria-invalid={Boolean(error)}
+          aria-describedby={
+            error
+              ? `${inputId}-error`
+              : helperText
+                ? `${inputId}-helper`
+                : undefined
+          }
+          {...props}
+        />
+        {helperText && !error && (
+          <p id={`${inputId}-helper`} className="text-xs text-muted-foreground">
+            {helperText}
+          </p>
+        )}
+        {error && (
+          <p id={`${inputId}-error`} className="text-xs text-destructive">
+            {error}
+          </p>
+        )}
+      </div>
+    );
+  }
+);
+
+Textarea.displayName = 'Textarea';

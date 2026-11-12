@@ -42,3 +42,4 @@ describe('DiscountService.validateAndCalculate', () => {
     expect(discount).toBe(0);
   });
 });
+

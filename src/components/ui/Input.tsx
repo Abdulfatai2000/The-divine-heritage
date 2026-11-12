@@ -5,10 +5,11 @@ export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   label?: string;
+  helperText?: string;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type = 'text', error, label, id, ...props }, ref) => {
+  ({ className, type = 'text', error, label, helperText, id, ...props }, ref) => {
     const inputId = id || props.name;
 
     return (
@@ -30,10 +31,25 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             error && 'border-destructive focus-visible:ring-destructive',
             className
           )}
+          aria-invalid={Boolean(error)}
+          aria-describedby={
+            error
+              ? `${inputId}-error`
+              : helperText
+                ? `${inputId}-helper`
+                : undefined
+          }
           {...props}
         />
+        {helperText && !error && (
+          <p id={`${inputId}-helper`} className="text-xs text-muted-foreground">
+            {helperText}
+          </p>
+        )}
         {error && (
-          <p className="text-xs text-destructive">{error}</p>
+          <p id={`${inputId}-error`} className="text-xs text-destructive">
+            {error}
+          </p>
         )}
       </div>
     );

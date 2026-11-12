@@ -47,3 +47,4 @@ describe('Validation Schemas', () => {
     expect(checkoutSchema.safeParse(emptyCartCheckout).success).toBe(false);
   });
 });
+

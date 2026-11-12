@@ -82,7 +82,11 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        serif: ['var(--font-serif)', 'Cinzel', 'Georgia', 'serif'],
+        editorial: ['var(--font-editorial)', 'Playfair Display', 'Georgia', 'serif'],
+      },
+      letterSpacing: {
+        brand: '0.25em',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -93,6 +97,7 @@ const config: Config = {
         subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
         card: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
         elevated: '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
+        goldGlow: '0 0 20px -3px rgba(197, 160, 89, 0.25)',
       },
     },
   },

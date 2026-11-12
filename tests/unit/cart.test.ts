@@ -49,3 +49,4 @@ describe('CartService.calculateTotals', () => {
     expect(result.totalKobo).toBe(0);
   });
 });
+

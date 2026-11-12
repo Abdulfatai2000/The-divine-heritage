@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'text' | 'destructive';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
 }
@@ -32,6 +32,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       outline:
         'border border-border bg-transparent hover:bg-muted text-foreground',
       ghost: 'bg-transparent hover:bg-muted text-foreground',
+      text: 'bg-transparent hover:text-primary text-foreground underline-offset-4 hover:underline p-0 h-auto',
       destructive:
         'bg-destructive text-destructive-foreground hover:bg-destructive/90',
     };
@@ -42,15 +43,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       lg: 'h-12 px-6 py-3 text-base rounded-md tracking-wide',
     };
 
+    const sizeClass = variant === 'text' ? '' : sizes[size];
+
     return (
       <button
         ref={ref}
         disabled={disabled || isLoading}
-        className={cn(baseStyles, variants[variant], sizes[size], className)}
+        aria-busy={isLoading}
+        className={cn(baseStyles, variants[variant], sizeClass, className)}
         {...props}
       >
         {isLoading ? (
-          <span className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+          <span
+            className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+            aria-hidden="true"
+          />
         ) : null}
         {children}
       </button>

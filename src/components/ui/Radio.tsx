@@ -1,0 +1,78 @@
+import React, { forwardRef } from 'react';
+import { cn } from '@/lib/utils';
+
+export interface RadioOption {
+  value: string;
+  label: React.ReactNode;
+  description?: string;
+  disabled?: boolean;
+}
+
+export interface RadioGroupProps {
+  name: string;
+  options: RadioOption[];
+  selectedValue?: string;
+  onChange?: (value: string) => void;
+  error?: string;
+  label?: string;
+  className?: string;
+}
+
+export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
+  (
+    { name, options, selectedValue, onChange, error, label, className },
+    ref
+  ) => {
+    return (
+      <div ref={ref} className={cn('space-y-2', className)} role="radiogroup">
+        {label && (
+          <span className="block text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            {label}
+          </span>
+        )}
+        <div className="space-y-2">
+          {options.map((option) => {
+            const id = `${name}-${option.value}`;
+            const isChecked = selectedValue === option.value;
+
+            return (
+              <label
+                key={option.value}
+                htmlFor={id}
+                className={cn(
+                  'flex items-start space-x-3 rounded-md border border-border p-3 cursor-pointer transition-colors hover:bg-muted/50',
+                  isChecked && 'border-primary bg-primary/5',
+                  option.disabled && 'cursor-not-allowed opacity-50'
+                )}
+              >
+                <input
+                  type="radio"
+                  id={id}
+                  name={name}
+                  value={option.value}
+                  checked={isChecked}
+                  disabled={option.disabled}
+                  onChange={() => onChange?.(option.value)}
+                  className="mt-0.5 h-4 w-4 border-input text-primary focus:ring-primary accent-primary"
+                />
+                <div className="text-sm">
+                  <span className="font-medium text-foreground block">
+                    {option.label}
+                  </span>
+                  {option.description && (
+                    <span className="text-xs text-muted-foreground block mt-0.5">
+                      {option.description}
+                    </span>
+                  )}
+                </div>
+              </label>
+            );
+          })}
+        </div>
+        {error && <p className="text-xs text-destructive">{error}</p>}
+      </div>
+    );
+  }
+);
+
+RadioGroup.displayName = 'RadioGroup';
