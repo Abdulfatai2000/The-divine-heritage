@@ -69,9 +69,9 @@ export const colors = {
 
 export const typography = {
   fonts: {
-    sans: 'var(--font-sans)', // Inter: UI controls, body text
-    serif: 'var(--font-serif)', // Cinzel: Brand identity, grand Roman headings
-    editorial: 'var(--font-editorial)', // Playfair Display: Expressive editorial titles
+    sans: 'var(--font-sans), Manrope, system-ui, sans-serif', // Manrope: UI controls, body text
+    serif: 'var(--font-serif), "Cormorant Garamond", Georgia, serif', // Cormorant Garamond: Display & Editorial
+    editorial: 'var(--font-serif), "Cormorant Garamond", Georgia, serif', // Editorial hierarchy
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
   },
   sizes: {

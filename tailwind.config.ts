@@ -81,9 +81,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Cinzel', 'Georgia', 'serif'],
-        editorial: ['var(--font-editorial)', 'Playfair Display', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'Manrope', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        editorial: ['var(--font-serif)', '"Cormorant Garamond"', 'Georgia', 'serif'],
       },
       letterSpacing: {
         brand: '0.25em',
