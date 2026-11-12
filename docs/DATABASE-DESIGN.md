@@ -1,0 +1,274 @@
+# DATABASE DESIGN & SCHEMA SPECIFICATION — THE DIVINE HERITAGE
+
+## 1. Architectural Strategy
+
+The database architecture is designed for **PostgreSQL**. To avoid premature lock-in to an unconfirmed hosting provider (e.g., Supabase, Neon, AWS Aurora, Railway) or specific ORM (e.g., Prisma, Drizzle, Kysely), this document defines the canonical entity models, field definitions, foreign key relationships, and indexes independently of ORM syntax.
+
+---
+
+## 2. Entity Specifications
+
+### 2.1 Administrators & Security
+- **`administrators`**:
+  - `id`: UUID (Primary Key)
+  - `email`: VARCHAR(255) (Unique, Indexed)
+  - `password_hash`: VARCHAR(255)
+  - `full_name`: VARCHAR(100)
+  - `role`: ENUM ('SUPER_ADMIN', 'EDITOR', 'FULFILMENT_STAFF')
+  - `is_active`: BOOLEAN (Default: true)
+  - `last_login_at`: TIMESTAMPTZ (Nullable)
+  - `created_at`: TIMESTAMPTZ
+  - `updated_at`: TIMESTAMPTZ
+- **`admin_sessions`**:
+  - `id`: UUID (Primary Key)
+  - `admin_id`: UUID (FK -> `administrators.id` ON DELETE CASCADE)
+  - `session_token`: VARCHAR(255) (Unique, Indexed)
+  - `expires_at`: TIMESTAMPTZ
+  - `created_at`: TIMESTAMPTZ
+
+### 2.2 Site Configuration & CMS Content
+- **`site_settings`**:
+  - `key`: VARCHAR(100) (Primary Key, e.g., 'general', 'shipping', 'currency')
+  - `value`: JSONB (Structured configuration values)
+  - `updated_by`: UUID (FK -> `administrators.id`)
+  - `updated_at`: TIMESTAMPTZ
+- **`pages`**:
+  - `id`: UUID (Primary Key)
+  - `slug`: VARCHAR(100) (Unique, Indexed, e.g., 'about', 'policies')
+  - `title`: VARCHAR(255)
+  - `meta_title`: VARCHAR(255)
+  - `meta_description`: TEXT
+  - `content_json`: JSONB (Structured block content / rich text)
+  - `is_published`: BOOLEAN (Default: true)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+
+### 2.3 Editorial & Brand Showcase
+- **`portfolio_projects`**:
+  - `id`: UUID (Primary Key)
+  - `title`: VARCHAR(255)
+  - `slug`: VARCHAR(255) (Unique, Indexed)
+  - `category`: VARCHAR(100) (e.g., 'Keynote Speaking', 'Executive Ministry', 'Philanthropy')
+  - `summary`: TEXT
+  - `description`: TEXT
+  - `featured_image_url`: TEXT
+  - `gallery_image_urls`: JSONB (Array of image URLs)
+  - `event_date`: DATE (Nullable)
+  - `is_featured`: BOOLEAN (Default: false)
+  - `display_order`: INTEGER (Default: 0)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`achievements`**:
+  - `id`: UUID (Primary Key)
+  - `title`: VARCHAR(255)
+  - `conferring_body`: VARCHAR(255)
+  - `year`: INTEGER
+  - `summary`: TEXT
+  - `citation_url`: TEXT (Nullable)
+  - `badge_image_url`: TEXT (Nullable)
+  - `display_order`: INTEGER (Default: 0)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`articles`** (Writing):
+  - `id`: UUID (Primary Key)
+  - `title`: VARCHAR(255)
+  - `slug`: VARCHAR(255) (Unique, Indexed)
+  - `excerpt`: TEXT
+  - `body_markdown`: TEXT
+  - `cover_image_url`: TEXT (Nullable)
+  - `tags`: JSONB (Array of strings)
+  - `reading_time_minutes`: INTEGER (Default: 5)
+  - `is_published`: BOOLEAN (Default: false)
+  - `published_at`: TIMESTAMPTZ (Nullable)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`programmes`** (Subject to confirmation):
+  - `id`: UUID (Primary Key)
+  - `title`: VARCHAR(255)
+  - `slug`: VARCHAR(255) (Unique)
+  - `tagline`: VARCHAR(255)
+  - `description`: TEXT
+  - `duration`: VARCHAR(100)
+  - `target_audience`: TEXT
+  - `status`: ENUM ('UPCOMING', 'ACTIVE', 'COMPLETED', 'ARCHIVED')
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+
+### 2.4 E-Commerce & Catalogue
+- **`categories`**:
+  - `id`: UUID (Primary Key)
+  - `name`: VARCHAR(100)
+  - `slug`: VARCHAR(100) (Unique, Indexed)
+  - `description`: TEXT (Nullable)
+  - `display_order`: INTEGER (Default: 0)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`products`**:
+  - `id`: UUID (Primary Key)
+  - `category_id`: UUID (FK -> `categories.id` ON DELETE SET NULL)
+  - `title`: VARCHAR(255)
+  - `slug`: VARCHAR(255) (Unique, Indexed)
+  - `type`: ENUM ('PHYSICAL_BOOK', 'DIGITAL_BOOK', 'MERCHANDISE', 'PROGRAMME_PASS')
+  - `summary`: TEXT
+  - `description`: TEXT
+  - `base_price_kobo`: BIGINT (Price in minor units: 100 Kobo = 1 NGN)
+  - `is_active`: BOOLEAN (Default: true)
+  - `is_featured`: BOOLEAN (Default: false)
+  - `requires_shipping`: BOOLEAN (Default: false)
+  - `sku`: VARCHAR(100) (Unique)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`product_variants`**:
+  - `id`: UUID (Primary Key)
+  - `product_id`: UUID (FK -> `products.id` ON DELETE CASCADE)
+  - `title`: VARCHAR(100) (e.g., 'Hardcover', 'Paperback', 'PDF Edition', 'Size L')
+  - `sku`: VARCHAR(100) (Unique)
+  - `price_kobo`: BIGINT
+  - `stock_quantity`: INTEGER (Nullable for unlimited digital goods)
+  - `is_digital`: BOOLEAN (Default: false)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`product_images`**:
+  - `id`: UUID (Primary Key)
+  - `product_id`: UUID (FK -> `products.id` ON DELETE CASCADE)
+  - `image_url`: TEXT
+  - `alt_text`: VARCHAR(255)
+  - `display_order`: INTEGER (Default: 0)
+  - `is_thumbnail`: BOOLEAN (Default: false)
+- **`digital_assets`**:
+  - `id`: UUID (Primary Key)
+  - `product_variant_id`: UUID (FK -> `product_variants.id` ON DELETE CASCADE)
+  - `file_key`: TEXT (Private object storage object path)
+  - `file_name`: VARCHAR(255)
+  - `file_size_bytes`: BIGINT
+  - `mime_type`: VARCHAR(100)
+  - `version`: VARCHAR(50) (e.g., '1.0')
+  - `created_at`: TIMESTAMPTZ
+
+### 2.5 Customers & Cart
+- **`customers`**:
+  - `id`: UUID (Primary Key)
+  - `email`: VARCHAR(255) (Unique, Indexed)
+  - `first_name`: VARCHAR(100)
+  - `last_name`: VARCHAR(100)
+  - `phone`: VARCHAR(50) (Nullable)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`addresses`**:
+  - `id`: UUID (Primary Key)
+  - `customer_id`: UUID (FK -> `customers.id` ON DELETE CASCADE)
+  - `address_line1`: VARCHAR(255)
+  - `address_line2`: VARCHAR(255) (Nullable)
+  - `city`: VARCHAR(100)
+  - `state`: VARCHAR(100)
+  - `country`: VARCHAR(100) (Default: 'Nigeria')
+  - `postal_code`: VARCHAR(20) (Nullable)
+  - `is_default`: BOOLEAN (Default: false)
+- **`carts`**:
+  - `id`: UUID (Primary Key)
+  - `session_id`: VARCHAR(255) (Indexed)
+  - `customer_id`: UUID (Nullable, FK -> `customers.id` ON DELETE SET NULL)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`cart_items`**:
+  - `id`: UUID (Primary Key)
+  - `cart_id`: UUID (FK -> `carts.id` ON DELETE CASCADE)
+  - `product_variant_id`: UUID (FK -> `product_variants.id` ON DELETE CASCADE)
+  - `quantity`: INTEGER (Default: 1)
+  - `created_at`: TIMESTAMPTZ
+
+### 2.6 Orders, Payments & Fulfilment
+- **`orders`**:
+  - `id`: UUID (Primary Key)
+  - `order_number`: VARCHAR(50) (Unique, Indexed, e.g., 'TDH-202611-1001')
+  - `customer_id`: UUID (FK -> `customers.id`)
+  - `status`: ENUM ('PENDING_PAYMENT', 'PAID', 'PROCESSING', 'DISPATCHED', 'DELIVERED', 'CANCELLED', 'REFUNDED')
+  - `currency`: VARCHAR(3) (Default: 'NGN')
+  - `subtotal_kobo`: BIGINT
+  - `discount_kobo`: BIGINT (Default: 0)
+  - `shipping_fee_kobo`: BIGINT (Default: 0)
+  - `total_kobo`: BIGINT
+  - `shipping_address_id`: UUID (Nullable, FK -> `addresses.id`)
+  - `notes`: TEXT (Nullable)
+  - `created_at`, `updated_at`: TIMESTAMPTZ
+- **`order_items`**:
+  - `id`: UUID (Primary Key)
+  - `order_id`: UUID (FK -> `orders.id` ON DELETE CASCADE)
+  - `product_variant_id`: UUID (FK -> `product_variants.id`)
+  - `title_snapshot`: VARCHAR(255)
+  - `variant_snapshot`: VARCHAR(100)
+  - `unit_price_kobo`: BIGINT
+  - `quantity`: INTEGER
+  - `total_price_kobo`: BIGINT
+  - `is_digital`: BOOLEAN
+- **`payments`**:
+  - `id`: UUID (Primary Key)
+  - `order_id`: UUID (FK -> `orders.id`)
+  - `provider`: VARCHAR(50) (Default: 'PAYSTACK')
+  - `reference`: VARCHAR(255) (Unique, Indexed)
+  - `paystack_transaction_id`: VARCHAR(100) (Nullable)
+  - `amount_kobo`: BIGINT
+  - `status`: ENUM ('INITIALIZED', 'SUCCESS', 'FAILED', 'ABANDONED', 'REFUNDED')
+  - `gateway_response`: JSONB (Complete raw webhook/verification response)
+  - `paid_at`: TIMESTAMPTZ (Nullable)
+  - `created_at`: TIMESTAMPTZ
+- **`download_entitlements`**:
+  - `id`: UUID (Primary Key)
+  - `order_id`: UUID (FK -> `orders.id`)
+  - `digital_asset_id`: UUID (FK -> `digital_assets.id`)
+  - `download_token`: VARCHAR(255) (Unique, Indexed)
+  - `max_downloads`: INTEGER (Default: 5)
+  - `download_count`: INTEGER (Default: 0)
+  - `expires_at`: TIMESTAMPTZ
+  - `created_at`: TIMESTAMPTZ
+- **`shipments`**:
+  - `id`: UUID (Primary Key)
+  - `order_id`: UUID (FK -> `orders.id`)
+  - `carrier`: VARCHAR(100) (e.g., 'GIG Logistics', 'DHL', 'FedEx')
+  - `tracking_number`: VARCHAR(100) (Nullable)
+  - `status`: ENUM ('LABEL_CREATED', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED', 'RETURNED')
+  - `shipped_at`: TIMESTAMPTZ (Nullable)
+  - `delivered_at`: TIMESTAMPTZ (Nullable)
+  - `created_at`: TIMESTAMPTZ
+
+### 2.7 Marketing, Enquiries & Logs
+- **`discounts`**:
+  - `id`: UUID (Primary Key)
+  - `code`: VARCHAR(50) (Unique, Indexed, e.g., 'DIVINE20')
+  - `type`: ENUM ('PERCENTAGE', 'FIXED_AMOUNT')
+  - `value`: INTEGER (Percentage rate or amount in Kobo)
+  - `minimum_order_kobo`: BIGINT (Default: 0)
+  - `max_uses`: INTEGER (Nullable)
+  - `used_count`: INTEGER (Default: 0)
+  - `valid_from`: TIMESTAMPTZ
+  - `valid_until`: TIMESTAMPTZ (Nullable)
+  - `is_active`: BOOLEAN (Default: true)
+- **`discount_redemptions`**:
+  - `id`: UUID (Primary Key)
+  - `discount_id`: UUID (FK -> `discounts.id`)
+  - `order_id`: UUID (FK -> `orders.id`)
+  - `customer_id`: UUID (FK -> `customers.id`)
+  - `created_at`: TIMESTAMPTZ
+- **`newsletter_subscribers`**:
+  - `id`: UUID (Primary Key)
+  - `email`: VARCHAR(255) (Unique, Indexed)
+  - `brevo_contact_id`: BIGINT (Nullable)
+  - `status`: ENUM ('SUBSCRIBED', 'UNSUBSCRIBED', 'BOUNCED')
+  - `subscribed_at`: TIMESTAMPTZ
+  - `unsubscribed_at`: TIMESTAMPTZ (Nullable)
+- **`enquiries`**:
+  - `id`: UUID (Primary Key)
+  - `name`: VARCHAR(100)
+  - `email`: VARCHAR(255)
+  - `subject`: VARCHAR(255)
+  - `type`: ENUM ('GENERAL', 'SPEAKING_INVITATION', 'BOOK_ORDER', 'PROGRAMME_INQUIRY')
+  - `message`: TEXT
+  - `status`: ENUM ('UNREAD', 'READ', 'RESPONDED', 'ARCHIVED')
+  - `created_at`: TIMESTAMPTZ
+- **`audit_logs`**:
+  - `id`: UUID (Primary Key)
+  - `admin_id`: UUID (Nullable, FK -> `administrators.id`)
+  - `action`: VARCHAR(100) (e.g., 'PRODUCT_UPDATED', 'ORDER_REFUNDED')
+  - `entity_type`: VARCHAR(50)
+  - `entity_id`: UUID
+  - `metadata`: JSONB
+  - `ip_address`: VARCHAR(45) (Nullable)
+  - `created_at`: TIMESTAMPTZ
+- **`email_logs`**:
+  - `id`: UUID (Primary Key)
+  - `recipient_email`: VARCHAR(255)
+  - `template_name`: VARCHAR(100)
+  - `brevo_message_id`: VARCHAR(255) (Nullable)
+  - `status`: ENUM ('SENT', 'DELIVERED', 'FAILED', 'BOUNCED')
+  - `metadata`: JSONB
+  - `created_at`: TIMESTAMPTZ
