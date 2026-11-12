@@ -234,3 +234,4 @@ import { Modal } from '@/components/ui';
 1. **Programmes Section Visibility**: Managed via `FEATURE_FLAGS.enableProgrammesSection` in `src/lib/constants/index.ts` (currently `false` until confirmed).
 2. **Consolidation of Store vs. Books**: Architecture supports separate `/books` and `/store` routes while allowing effortless consolidation if preferred.
 3. **Official Photography / Book Imagery**: Placeholder dimensions conform to 3:4 portrait for books and 16:9 for event media.
+
