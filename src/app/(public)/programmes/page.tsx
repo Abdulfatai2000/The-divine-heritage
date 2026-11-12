@@ -1,5 +1,4 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
 
 export const metadata = {
   title: 'Programmes & Mentorship',
@@ -21,22 +20,20 @@ export default function ProgrammesPage() {
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-        <Card>
+      <div className="mt-12">
+        <Card className="border-dashed p-8 text-center">
           <CardHeader>
-            <span className="font-serif text-xs font-bold text-primary uppercase tracking-wider">
-              Upcoming Cohort
+            <span className="font-serif text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              Programme Schedule Pending Confirmation
             </span>
-            <CardTitle className="mt-2">Executive Mentorship Intensive</CardTitle>
-            <CardDescription>
-              A focused curriculum centered on governance, personal discipline, and spiritual architecture.
+            <CardTitle className="mt-2 text-lg">Leadership & Mentorship Offerings</CardTitle>
+            <CardDescription className="max-w-lg mx-auto">
+              Cohort details, curriculum outlines, and registration schedules are subject to stakeholder
+              confirmation prior to initial launch.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Registration opens periodically. Enquire to join the priority waitlist.
-            </p>
-            <Button variant="outline" size="sm">Register Interest</Button>
+          <CardContent className="text-xs text-muted-foreground">
+            No simulated cohorts or unconfirmed registration intakes are displayed.
           </CardContent>
         </Card>
       </div>

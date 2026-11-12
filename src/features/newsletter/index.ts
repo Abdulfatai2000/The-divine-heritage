@@ -5,3 +5,4 @@ export class NewsletterService {
     return addNewsletterSubscriber({ email });
   }
 }
+

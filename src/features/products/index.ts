@@ -24,3 +24,4 @@ export class ProductService {
 }
 
 export * from '@/types';
+

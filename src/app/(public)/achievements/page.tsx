@@ -1,8 +1,8 @@
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
 
 export const metadata = {
   title: 'Achievements & Honours',
-  description: 'Honours, awards, recognitions, and milestone accomplishments of Mr Emmanuel.',
+  description: 'Verified honours, awards, and milestone accomplishments of Mr Emmanuel.',
 };
 
 export default function AchievementsPage() {
@@ -16,19 +16,25 @@ export default function AchievementsPage() {
           Achievements & Honours
         </h1>
         <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-          Documenting milestones, citations, and recognition of enduring contributions.
+          Official repository of verified milestones, citations, and awards.
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card>
+      <div className="mt-12">
+        <Card className="border-dashed p-8 text-center">
           <CardHeader>
-            <span className="font-serif text-xs font-bold text-primary uppercase">Milestone Recognition</span>
-            <CardTitle className="mt-1 text-lg">Distinguished Leadership Citation</CardTitle>
-            <CardDescription>
-              Conferred in acknowledgment of visionary leadership and educational philanthropy.
+            <span className="font-serif text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              Content Inventory Pending
+            </span>
+            <CardTitle className="mt-2 text-lg">Verified Honours & Milestones</CardTitle>
+            <CardDescription className="max-w-lg mx-auto">
+              In accordance with platform authenticity standards, official achievements, citations,
+              and conferring bodies will be published upon stakeholder confirmation.
             </CardDescription>
           </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            No simulated achievements are displayed.
+          </CardContent>
         </Card>
       </div>
     </div>

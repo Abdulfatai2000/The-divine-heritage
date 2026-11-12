@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
 
 export const metadata = {
   title: 'Writing & Thought Leadership',
@@ -20,15 +20,20 @@ export default function WritingPage() {
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-        <Card>
+      <div className="mt-12">
+        <Card className="border-dashed p-8 text-center">
           <CardHeader>
-            <span className="text-xs text-muted-foreground">5 min read</span>
-            <CardTitle className="mt-1 text-xl">The Architecture of Enduring Legacy</CardTitle>
-            <CardDescription className="line-clamp-3">
-              An exposition on laying generational foundations anchored upon truth, integrity, and spiritual stewardship.
+            <span className="font-serif text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              Publications Pending
+            </span>
+            <CardTitle className="mt-2 text-lg">Author Articles & Reflections</CardTitle>
+            <CardDescription className="max-w-lg mx-auto">
+              Curated essays, articles, and thought leadership releases will be published here upon editorial approval.
             </CardDescription>
           </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            No simulated articles or draft discourses are displayed.
+          </CardContent>
         </Card>
       </div>
     </div>

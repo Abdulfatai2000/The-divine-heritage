@@ -22,3 +22,4 @@ export class DiscountService {
     return Math.min(discount.value, subtotalKobo);
   }
 }
+

@@ -29,31 +29,23 @@ export default function AboutPage() {
             and eternal truth.
           </p>
           <p>
-            Throughout years of faithful stewardship, Mr Emmanuel has impacted thousands through published
-            works, ministerial mandates, and high-impact mentorship initiatives. His teachings emphasize the
-            reconciliation of spiritual depth with practical excellence in governance, family life, and enterprise.
-          </p>
-          <div className="rounded-lg border-l-4 border-primary bg-muted/40 p-6 italic font-serif">
-            &ldquo;Legacy is not merely what we leave behind; it is the truth, virtue, and purpose we instill
-            into the hearts of those who follow after us.&rdquo;
-          </div>
-          <p>
-            This platform serves as a centralized gateway for his literary volumes, ongoing training cohorts,
-            thought leadership essays, and official engagements.
+            The platform serves as the central digital home for his published works, thought leadership,
+            and approved educational initiatives. Detailed biographical milestones and personal narrative
+            will be updated with official copy approved by Mr Emmanuel.
           </p>
         </div>
 
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base uppercase tracking-wider">Vision Summary</CardTitle>
+              <CardTitle className="text-base uppercase tracking-wider">Pillars of Work</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground space-y-3">
               <p>
-                <strong>Mission:</strong> Equipping leaders with timeless biblical wisdom and strategic clarity.
-              </p>
-              <p>
                 <strong>Focus Areas:</strong> Authorship, Leadership Development, Spiritual Formation, Generational Stewardship.
+              </p>
+              <p className="text-xs text-muted-foreground italic">
+                Official biographical narrative will be updated upon stakeholder review.
               </p>
             </CardContent>
           </Card>
