@@ -108,6 +108,15 @@ const config: Config = {
         elevated: '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
         goldGlow: '0 0 20px -3px rgba(197, 160, 89, 0.25)',
       },
+      keyframes: {
+        rise: {
+          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '100%': { opacity: '1', transform: 'none' },
+        },
+      },
+      animation: {
+        rise: 'rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both',
+      },
     },
   },
   plugins: [],
