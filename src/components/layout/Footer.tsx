@@ -36,14 +36,17 @@ export function Footer() {
         </div>
         <div className="text-sm text-ink-foreground/70">
           <span className="eyebrow">Contact</span>
-          <p className="mt-3">hello@thedivineheritage.com</p>
+          <p className="mt-3">office@thedivineheritage.com</p>
           <p>Lagos, Nigeria</p>
           <div className="mt-4 flex gap-4 text-xs">
-            <Link href="/policies#privacy" className="hover:text-gold transition-colors">
+            <Link href="/privacy" className="hover:text-gold transition-colors">
               Privacy
             </Link>
-            <Link href="/policies#terms" className="hover:text-gold transition-colors">
+            <Link href="/terms" className="hover:text-gold transition-colors">
               Terms
+            </Link>
+            <Link href="/policies" className="hover:text-gold transition-colors">
+              Policies
             </Link>
             <Link href="/admin/login" className="hover:text-gold transition-colors">
               Admin

@@ -62,6 +62,17 @@ export function MobileNav({ isOpen, onClose, pathname, links }: MobileNavProps) 
             {item.label}
           </Link>
         ))}
+        <Link
+          href="/cart"
+          onClick={onClose}
+          className={cn(
+            'font-serif text-3xl sm:text-4xl transition-colors hover:text-gold flex items-center justify-between',
+            pathname === '/cart' ? 'text-gold italic' : 'text-ink-foreground'
+          )}
+        >
+          <span>Cart</span>
+          <span className="text-sm font-mono text-gold">Selection</span>
+        </Link>
       </nav>
 
       <div className="mt-auto border-t border-border/20 pt-6 text-xs text-ink-foreground/60">
