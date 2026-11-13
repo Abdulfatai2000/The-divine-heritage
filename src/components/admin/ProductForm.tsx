@@ -512,3 +512,4 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
     </form>
   );
 }
+
