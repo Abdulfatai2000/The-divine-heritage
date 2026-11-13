@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { enquirySchema } from '@/lib/validations';
 import { sendTransactionalEmail } from '@/lib/email';
+import { EnquiryRepository } from '@/lib/database/repositories';
 
 export async function POST(request: Request) {
   try {
@@ -15,6 +16,20 @@ export async function POST(request: Request) {
     }
 
     const { name, email, subject, type, message } = result.data;
+
+    // Persist to EnquiryRepository
+    await EnquiryRepository.create({
+      fullName: name,
+      email,
+      subject,
+      message,
+      category:
+        type === 'SPEAKING_INVITATION'
+          ? 'INVITATION'
+          : type === 'BOOK_ORDER'
+          ? 'STORE'
+          : 'GENERAL',
+    });
 
     // Notify administrator via Brevo transactional email
     await sendTransactionalEmail({
