@@ -1,29 +1,30 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { ContentRepository } from '@/lib/database/repositories';
+import { WritingManagementView } from '@/components/admin/WritingManagementView';
 
 export const metadata = {
-  title: 'Manage Articles',
+  title: 'Articles & Essays Management | The Divine Heritage Admin',
 };
 
-export default function AdminWritingPage() {
+export default async function AdminWritingPage() {
+  const articles = await ContentRepository.getArticles();
+
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-8 max-w-7xl">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <h1 className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">Articles & Writing</h1>
-          <p className="text-xs text-muted-foreground mt-1">Author and publish thought leadership discourses.</p>
+          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+            Intellectual Discourse & Thought Leadership
+          </span>
+          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+            Writing & Essays Archive
+          </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Administer published theological essays, thought leadership monographs, read times, and editorial manuscripts.
+          </p>
         </div>
-        <Button>+ New Article</Button>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Published & Draft Essays</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-xs text-muted-foreground">No articles created.</p>
-        </CardContent>
-      </Card>
+      <WritingManagementView initialArticles={articles} />
     </div>
   );
 }
