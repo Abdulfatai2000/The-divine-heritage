@@ -1,6 +1,7 @@
 import { eq, count } from 'drizzle-orm';
 import { getDb, isDatabaseConfigured } from '../index';
 import { administrators, AdministratorRecord } from '../schema';
+import { hashPassword } from '../../security';
 import crypto from 'crypto';
 
 export interface CreateAdministratorInput {
@@ -15,6 +16,34 @@ export interface CreateAdministratorInput {
 const inMemoryAdmins = new Map<string, AdministratorRecord>();
 
 export class AdministratorRepository {
+  /**
+   * Lazily seed a default developer administrator when offline/unconfigured.
+   * Strictly skipped during automated tests (NODE_ENV === 'test').
+   */
+  private static async ensureDevAdminSeeded(): Promise<void> {
+    if (
+      process.env.NODE_ENV !== 'test' &&
+      !isDatabaseConfigured() &&
+      inMemoryAdmins.size === 0
+    ) {
+      const devHash = await hashPassword('AdminMaster2026!#');
+      const id = '00000000-0000-0000-0000-000000000001';
+      inMemoryAdmins.set(id, {
+        id,
+        fullName: 'Super Administrator',
+        email: 'admin@thedivineheritage.com',
+        passwordHash: devHash,
+        role: 'SUPER_ADMIN',
+        status: 'ACTIVE',
+        failedLoginAttempts: 0,
+        lockedUntil: null,
+        lastLoginAt: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+    }
+  }
+
   /**
    * Reset in-memory store (used for test isolation)
    */
@@ -38,6 +67,8 @@ export class AdministratorRepository {
       return results[0] || null;
     }
 
+    await AdministratorRepository.ensureDevAdminSeeded();
+
     for (const admin of inMemoryAdmins.values()) {
       if (admin.email.toLowerCase() === normalizedEmail) {
         return admin;
@@ -60,6 +91,7 @@ export class AdministratorRepository {
       return results[0] || null;
     }
 
+    await AdministratorRepository.ensureDevAdminSeeded();
     return inMemoryAdmins.get(id) || null;
   }
 
@@ -205,6 +237,7 @@ export class AdministratorRepository {
       const db = getDb();
       return db.select().from(administrators).orderBy(administrators.createdAt);
     }
+    await AdministratorRepository.ensureDevAdminSeeded();
     return Array.from(inMemoryAdmins.values());
   }
 
@@ -217,6 +250,7 @@ export class AdministratorRepository {
       const [result] = await db.select({ value: count() }).from(administrators);
       return Number(result?.value || 0);
     }
+    await AdministratorRepository.ensureDevAdminSeeded();
     return inMemoryAdmins.size;
   }
 }
