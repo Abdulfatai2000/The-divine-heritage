@@ -1,90 +1,56 @@
 import Link from 'next/link';
-import { SITE_CONFIG, getVisiblePublicNavLinks } from '@/lib/constants';
+import { SITE_CONFIG } from '@/lib/constants';
+
+const nav = [
+  { href: '/about', label: 'About' },
+  { href: '/books', label: 'Books' },
+  { href: '/store', label: 'Store' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/contact', label: 'Contact' },
+] as const;
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-  const navLinks = getVisiblePublicNavLinks();
-
   return (
-    <footer className="mt-auto border-t border-border bg-card">
-      <div className="container mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-          <div className="space-y-4 md:col-span-2">
-            <Link href="/" className="inline-block">
-              <span className="font-serif text-lg font-bold tracking-widest text-foreground uppercase">
-                {SITE_CONFIG.name}
-              </span>
-            </Link>
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              {SITE_CONFIG.description}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Official platform of {SITE_CONFIG.author}
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-serif text-xs font-semibold tracking-wider text-foreground uppercase">
-              Navigation
-            </h4>
-            <ul className="mt-4 space-y-2 text-sm">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-serif text-xs font-semibold tracking-wider text-foreground uppercase">
-              Legal & Policy
-            </h4>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/policies#terms"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/policies#privacy"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/policies#shipping"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Shipping & Digital Delivery
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/policies#returns"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Return Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className="bg-ink text-ink-foreground">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3">
+        <div>
+          <p className="font-serif text-3xl">
+            The Divine <span className="italic text-gold">Heritage</span>
+          </p>
+          <p className="mt-4 max-w-xs text-sm text-ink-foreground/70 leading-relaxed">
+            The home of Mr Emmanuel's work — books, creative projects and ideas built to last.
+          </p>
         </div>
-
-        <div className="mt-12 border-t border-border/60 pt-6 text-center text-xs text-muted-foreground">
-          <p>
-            &copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.
+        <div className="flex flex-col gap-3 text-sm">
+          <span className="eyebrow">Explore</span>
+          {nav.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className="text-ink-foreground/80 hover:text-gold transition-colors"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </div>
+        <div className="text-sm text-ink-foreground/70">
+          <span className="eyebrow">Contact</span>
+          <p className="mt-3">hello@thedivineheritage.com</p>
+          <p>Lagos, Nigeria</p>
+          <div className="mt-4 flex gap-4 text-xs">
+            <Link href="/policies#privacy" className="hover:text-gold transition-colors">
+              Privacy
+            </Link>
+            <Link href="/policies#terms" className="hover:text-gold transition-colors">
+              Terms
+            </Link>
+            <Link href="/admin/login" className="hover:text-gold transition-colors">
+              Admin
+            </Link>
+          </div>
+          <p className="mt-6 text-xs text-ink-foreground/50">
+            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
         </div>
       </div>
