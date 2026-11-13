@@ -1,25 +1,37 @@
 'use client';
 
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
-  ShoppingBag,
   Package,
-  Tags,
+  BookOpen,
+  ShoppingBag,
+  CreditCard,
+  RefreshCcw,
   Percent,
-  Users,
   FileText,
+  Home,
+  UserCheck,
   Briefcase,
   Award,
   PenTool,
+  ShieldAlert,
   Calendar,
-  Mail,
+  Users,
   Inbox,
+  Mail,
+  Download,
+  Truck,
+  MapPin,
   Shield,
+  ListChecks,
   Settings,
-  ArrowLeft,
+  ChevronDown,
+  ChevronRight,
   LogOut,
+  ExternalLink,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AdminUser, canAccessAdminRoute, ROLE_LABELS } from '@/features/authentication';
@@ -30,119 +42,201 @@ interface AdminSidebarProps {
   onLogout?: () => void;
 }
 
-const ICON_MAP = {
-  LayoutDashboard,
-  ShoppingBag,
-  Package,
-  Tags,
-  Percent,
-  Users,
-  FileText,
-  Briefcase,
-  Award,
-  PenTool,
-  Calendar,
-  Mail,
-  Inbox,
-  Shield,
-  Settings,
-};
+interface NavSection {
+  title: string;
+  items: {
+    label: string;
+    href: string;
+    icon: React.ElementType;
+    badge?: string;
+  }[];
+}
 
-const NAV_ITEMS = [
-  { label: 'Dashboard', href: '/admin/dashboard', icon: 'LayoutDashboard' as const },
-  { label: 'Administrators', href: '/admin/administrators', icon: 'Shield' as const },
-  { label: 'System Settings', href: '/admin/settings', icon: 'Settings' as const },
-  { label: 'Content CMS', href: '/admin/content', icon: 'FileText' as const },
-  { label: 'Writing Archive', href: '/admin/writing', icon: 'PenTool' as const },
-  { label: 'Portfolio', href: '/admin/portfolio', icon: 'Briefcase' as const },
-  { label: 'Achievements', href: '/admin/achievements', icon: 'Award' as const },
-  { label: 'Store Products', href: '/admin/products', icon: 'Package' as const },
-  { label: 'Categories', href: '/admin/categories', icon: 'Tags' as const },
-  { label: 'Orders & Sales', href: '/admin/orders', icon: 'ShoppingBag' as const },
-  { label: 'Customer Enquiries', href: '/admin/enquiries', icon: 'Inbox' as const },
-  { label: 'Newsletter', href: '/admin/newsletter', icon: 'Mail' as const },
+const SECTIONS: NavSection[] = [
+  {
+    title: 'Overview',
+    items: [
+      { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
+    ],
+  },
+  {
+    title: 'Store Management',
+    items: [
+      { label: 'Products & Store', href: '/admin/products', icon: Package },
+      { label: 'Books Catalogue', href: '/admin/books', icon: BookOpen },
+      { label: 'Orders & Sales', href: '/admin/orders', icon: ShoppingBag },
+      { label: 'Payments Ledger', href: '/admin/payments', icon: CreditCard },
+      { label: 'Refund Requests', href: '/admin/refunds', icon: RefreshCcw },
+      { label: 'Discounts & Codes', href: '/admin/discounts', icon: Percent },
+    ],
+  },
+  {
+    title: 'Website Management',
+    items: [
+      { label: 'CMS Overview', href: '/admin/content', icon: FileText },
+      { label: 'Homepage Editor', href: '/admin/content/homepage', icon: Home },
+      { label: 'About & Story', href: '/admin/content/about', icon: UserCheck },
+      { label: 'Portfolio Works', href: '/admin/content/portfolio', icon: Briefcase },
+      { label: 'Achievements', href: '/admin/content/achievements', icon: Award },
+      { label: 'Writing Archive', href: '/admin/content/writing', icon: PenTool },
+      { label: 'Legal Policies', href: '/admin/content/policies', icon: ShieldAlert },
+      { label: 'Programmes (Staging)', href: '/admin/content/programmes', icon: Calendar, badge: 'Internal' },
+    ],
+  },
+  {
+    title: 'Customers & Comms',
+    items: [
+      { label: 'Customer Directory', href: '/admin/customers', icon: Users },
+      { label: 'Inquiries & Desk', href: '/admin/enquiries', icon: Inbox },
+      { label: 'Newsletter & Audience', href: '/admin/newsletter', icon: Mail },
+    ],
+  },
+  {
+    title: 'Operations',
+    items: [
+      { label: 'Digital Delivery', href: '/admin/digital-delivery', icon: Download },
+      { label: 'Order Fulfilment', href: '/admin/fulfilment', icon: Truck },
+      { label: 'Shipping Zones', href: '/admin/shipping', icon: MapPin },
+    ],
+  },
+  {
+    title: 'Administration',
+    items: [
+      { label: 'Administrators & RBAC', href: '/admin/administrators', icon: Shield },
+      { label: 'Audit Trail Logs', href: '/admin/audit-logs', icon: ListChecks },
+      { label: 'Platform Settings', href: '/admin/settings', icon: Settings },
+    ],
+  },
 ];
 
 export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
   const pathname = usePathname();
+  const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({});
 
-  // Filter accessible navigation items based on the user's role
-  const visibleNavItems = NAV_ITEMS.filter((item) => {
-    if (!user) return true;
-    return canAccessAdminRoute(user.role, item.href);
-  });
+  const toggleSection = (title: string) => {
+    setCollapsedSections((prev) => ({
+      ...prev,
+      [title]: !prev[title],
+    }));
+  };
 
   return (
-    <aside className="w-64 border-r border-border bg-heritage-navy-950 text-heritage-cream flex flex-col min-h-screen shrink-0">
+    <aside className="w-64 border-r border-heritage-navy-800 bg-[#0B1321] text-heritage-cream flex flex-col min-h-screen shrink-0 select-none">
       {/* Brand Header */}
-      <div className="p-6 border-b border-heritage-navy-800/80">
+      <div className="p-5 border-b border-heritage-navy-800/80 bg-[#080E1A]">
         <Link href="/admin/dashboard" className="block group">
-          <span className="font-serif text-sm font-bold tracking-wider text-white uppercase group-hover:text-heritage-gold-400 transition-colors">
-            {SITE_CONFIG.name}
-          </span>
-          <span className="block text-[10px] tracking-widest text-heritage-gold-400 uppercase font-semibold mt-0.5">
-            Management Portal
+          <div className="flex items-center justify-between">
+            <span className="font-serif text-sm font-bold tracking-wider text-white uppercase group-hover:text-gold transition-colors">
+              The Divine <span className="text-gold italic">Heritage</span>
+            </span>
+          </div>
+          <span className="block text-[10px] tracking-widest text-gold uppercase font-mono mt-1">
+            Executive Portal
           </span>
         </Link>
       </div>
 
-      {/* Navigation Links */}
-      <nav className="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="Admin Navigation">
-        <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-heritage-navy-400">
-          Executive Menu
-        </div>
-        {visibleNavItems.map((item) => {
-          const Icon = ICON_MAP[item.icon] || LayoutDashboard;
-          const isActive = pathname === item.href || (item.href !== '/admin/dashboard' && pathname.startsWith(item.href));
+      {/* Navigation Groups */}
+      <nav className="flex-1 p-3 space-y-4 overflow-y-auto" aria-label="Admin Navigation">
+        {SECTIONS.map((section) => {
+          // Filter items based on user role
+          const allowedItems = section.items.filter((item) => {
+            if (!user) return true;
+            return canAccessAdminRoute(user.role, item.href);
+          });
+
+          if (allowedItems.length === 0) return null;
+
+          const isCollapsed = collapsedSections[section.title] || false;
 
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'flex items-center gap-3 px-3 py-2.5 text-xs font-medium rounded-md transition-all',
-                isActive
-                  ? 'bg-heritage-gold-500/15 text-heritage-gold-400 border-l-2 border-heritage-gold-400 font-semibold pl-2.5'
-                  : 'text-heritage-navy-200 hover:text-white hover:bg-heritage-navy-900/60'
+            <div key={section.title} className="space-y-1">
+              <button
+                type="button"
+                onClick={() => toggleSection(section.title)}
+                className="w-full flex items-center justify-between px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors"
+              >
+                <span>{section.title}</span>
+                {isCollapsed ? (
+                  <ChevronRight className="h-3 w-3 text-muted-foreground/70" />
+                ) : (
+                  <ChevronDown className="h-3 w-3 text-muted-foreground/70" />
+                )}
+              </button>
+
+              {!isCollapsed && (
+                <div className="space-y-0.5 pt-0.5">
+                  {allowedItems.map((item) => {
+                    const Icon = item.icon;
+                    const isActive =
+                      pathname === item.href ||
+                      (item.href !== '/admin/dashboard' && pathname.startsWith(item.href));
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={cn(
+                          'flex items-center justify-between px-3 py-2 text-xs font-medium rounded-sm transition-all',
+                          isActive
+                            ? 'bg-gold/15 text-gold border-l-2 border-gold font-semibold pl-2.5'
+                            : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                        )}
+                      >
+                        <div className="flex items-center gap-2.5 truncate">
+                          <Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-gold' : 'text-neutral-400')} />
+                          <span className="truncate">{item.label}</span>
+                        </div>
+                        {item.badge && (
+                          <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
               )}
-            >
-              <Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-heritage-gold-400' : 'text-heritage-navy-400')} />
-              <span>{item.label}</span>
-            </Link>
+            </div>
           );
         })}
       </nav>
 
-      {/* User Info & Footer Actions */}
-      <div className="p-4 border-t border-heritage-navy-800/80 space-y-3 bg-heritage-navy-900/30">
-        {user && (
-          <div className="px-2 py-1.5 rounded bg-heritage-navy-900/60 border border-heritage-navy-800 text-xs">
+      {/* User Session & Public Link Footer */}
+      <div className="p-4 border-t border-heritage-navy-800/80 space-y-3 bg-[#080E1A]">
+        {user ? (
+          <div className="px-3 py-2 rounded bg-white/5 border border-white/10 text-xs">
             <p className="font-medium text-white truncate">{user.fullName}</p>
-            <p className="text-[10px] text-heritage-gold-400 font-mono truncate">
+            <p className="font-mono text-[10px] text-gold truncate mt-0.5">
               {ROLE_LABELS[user.role] || user.role}
             </p>
           </div>
+        ) : (
+          <div className="px-3 py-2 rounded bg-white/5 border border-white/10 text-xs">
+            <p className="font-medium text-white truncate">Administrator Session</p>
+            <p className="font-mono text-[10px] text-gold truncate mt-0.5">Preview Mode</p>
+          </div>
         )}
 
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex items-center justify-between pt-1 text-xs">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[11px] text-heritage-navy-300 hover:text-white transition-colors"
+            target="_blank"
+            className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-gold transition-colors text-[11px]"
           >
-            <ArrowLeft className="h-3 w-3" />
-            <span>Public Site</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+            Live Website
           </Link>
 
-          {onLogout && (
+          <form action="/api/v1/admin/auth/logout" method="POST">
             <button
-              onClick={onLogout}
-              type="button"
-              className="inline-flex items-center gap-1 text-[11px] text-red-400 hover:text-red-300 transition-colors"
+              type="submit"
+              className="inline-flex items-center gap-1 text-neutral-400 hover:text-destructive transition-colors text-[11px]"
             >
-              <LogOut className="h-3 w-3" />
-              <span>Sign Out</span>
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
             </button>
-          )}
+          </form>
         </div>
       </div>
     </aside>
