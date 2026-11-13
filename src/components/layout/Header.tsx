@@ -55,8 +55,7 @@ export function Header() {
           <nav className="hidden items-center gap-10 md:flex" aria-label="Main Navigation">
             {NAV_LINKS.map((item) => {
               const isActive =
-                pathname === item.href ||
-                (item.href !== '/' && pathname.startsWith(item.href));
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
