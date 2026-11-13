@@ -1,37 +1,51 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Shield, Lock, ArrowLeft, AlertCircle } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/constants';
 
 export default function AdminLoginPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTarget = searchParams?.get('redirect') || '/admin/dashboard';
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const fieldClass =
     'w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold';
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
-    setError(null);
-
-    // In Phase 3, this connects to the verified auth endpoint
-    // For visual foundation alignment, validate fields
-    if (!email || !password) {
-      setError('Please provide your administrator email and access credentials.');
-      setBusy(false);
-      return;
-    }
+    setErrorMessage(null);
+    setIsLoading(true);
 
     try {
-      // Simulate quick check or route to dashboard
-      window.location.href = '/admin/dashboard';
-    } catch {
-      setError('Authentication failed. Please verify credentials.');
-      setBusy(false);
+      const response = await fetch('/api/v1/admin/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        setErrorMessage(data.error || 'Authentication failed. Please verify your credentials.');
+        return;
+      }
+
+      // Successful login
+      router.push(redirectTarget);
+      router.refresh();
+    } catch (err) {
+      console.error('Login submit error:', err);
+      setErrorMessage('Unable to reach authentication service. Please check your connection.');
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -43,14 +57,19 @@ export default function AdminLoginPage() {
           Admin <em className="text-gold italic">Sign in</em>
         </h1>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          Internal back-office and publication management for The Divine Heritage.
+          Internal back-office and publication management for {SITE_CONFIG.name}.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-5 rounded-lg border border-border bg-card p-8 shadow-sm">
-        {error && (
-          <div className="rounded border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
-            {error}
+      <form
+        onSubmit={handleSubmit}
+        className="mt-8 space-y-5 rounded-lg border border-border bg-card p-8 shadow-sm"
+        noValidate
+      >
+        {errorMessage && (
+          <div className="flex items-start gap-2.5 rounded border border-destructive/40 bg-destructive/10 p-3.5 text-xs text-destructive">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+            <span>{errorMessage}</span>
           </div>
         )}
 
@@ -78,7 +97,7 @@ export default function AdminLoginPage() {
             htmlFor="admin-password"
             className="block text-xs font-mono uppercase tracking-wider text-muted-foreground"
           >
-            Access Key
+            Access Password
           </label>
           <input
             id="admin-password"
@@ -105,11 +124,11 @@ export default function AdminLoginPage() {
 
         <button
           type="submit"
-          disabled={busy}
+          disabled={isLoading}
           className="flex w-full items-center justify-center gap-2 rounded-none bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors"
         >
           <Lock className="h-4 w-4 text-gold" />
-          {busy ? 'Authenticating…' : 'Authenticate Session'}
+          {isLoading ? 'Verifying Credentials…' : 'Authenticate Session'}
         </button>
       </form>
 
@@ -119,7 +138,7 @@ export default function AdminLoginPage() {
           className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-gold transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Return to Public Website
+          Return to Public Platform
         </Link>
       </div>
     </div>

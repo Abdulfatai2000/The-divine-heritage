@@ -1,7 +1,9 @@
 import crypto from 'crypto';
 
+export * from './passwords';
+
 /**
- * Generates a cryptographically secure random token (e.g. for download entitlements)
+ * Generates a cryptographically secure random token (e.g. for session tokens or download entitlements)
  */
 export function generateSecureToken(byteLength: number = 32): string {
   return crypto.randomBytes(byteLength).toString('hex');
