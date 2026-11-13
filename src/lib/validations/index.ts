@@ -18,14 +18,16 @@ export const newsletterSchema = z.object({
 });
 
 export const checkoutItemSchema = z.object({
-  variantId: z.string().min(1, 'Variant ID is required'),
+  variantId: z.string().optional(),
+  slug: z.string().optional(),
   quantity: z.number().int().positive('Quantity must be greater than 0'),
 });
 
 export const checkoutSchema = z.object({
   email: z.string().email('Valid email is required'),
-  firstName: z.string().min(1, 'First name is required'),
-  lastName: z.string().min(1, 'Last name is required'),
+  name: z.string().optional(),
+  firstName: z.string().optional(),
+  lastName: z.string().optional(),
   phone: z.string().optional(),
   items: z.array(checkoutItemSchema).min(1, 'Cart cannot be empty'),
   discountCode: z.string().optional(),

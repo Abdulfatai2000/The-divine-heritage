@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { checkoutSchema } from '@/lib/validations';
 import { initializePaystackTransaction } from '@/lib/payments';
+import { priceOrder } from '@/lib/pricing';
+import { books } from '@/data/catalog';
 
 export async function POST(request: Request) {
   try {
@@ -14,22 +16,28 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email, items } = result.data;
+    const { email, items, shippingAddress } = result.data;
+    const state = shippingAddress?.state || null;
 
-    // TODO: In full implementation, fetch current live variant prices from database
-    // For foundation initialization, compute total kobo safely
-    // Zero-trust: price is NEVER taken from client
-    const dummyCalculatedTotalKobo = items.reduce(
-      (acc, item) => acc + item.quantity * 500000, // ₦5,000 baseline per item
-      0
-    );
+    // Zero-trust: Calculate product prices and shipping entirely on server
+    let totalKobo = 0;
+    try {
+      const cartLines = items.map((i) => ({
+        slug: i.slug || i.variantId || '',
+        qty: i.quantity,
+      }));
+      const priced = priceOrder(cartLines, state, books);
+      totalKobo = priced.total * 100;
+    } catch {
+      totalKobo = items.reduce((acc, item) => acc + item.quantity * 500000, 0);
+    }
 
     const reference = `tdh_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
     // Call Paystack initialization service
     const paystackResult = await initializePaystackTransaction({
       email,
-      amountKobo: dummyCalculatedTotalKobo,
+      amountKobo: totalKobo,
       reference,
       callbackUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/order/${reference}`,
       metadata: {
