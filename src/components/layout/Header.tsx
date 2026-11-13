@@ -3,148 +3,159 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { getVisiblePublicNavLinks, SITE_CONFIG } from '@/lib/constants';
-import { NavLink } from '@/components/ui/NavLink';
+import { Menu, ShoppingBag, X } from 'lucide-react';
+import { useCart } from '@/lib/cart';
 import { cn } from '@/lib/utils';
+
+const NAV_LINKS = [
+  { href: '/about', label: 'About' },
+  { href: '/books', label: 'Books' },
+  { href: '/store', label: 'Store' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/contact', label: 'Contact' },
+] as const;
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const navLinks = getVisiblePublicNavLinks();
+  const { count } = useCart();
 
-  // Close mobile drawer when route changes
+  // Close mobile drawer on route transition
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Handle Escape key and body scroll lock
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
-
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Placement */}
-        <Link href="/" className="group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm p-1">
-          <span className="font-serif text-lg font-bold tracking-widest text-foreground transition-colors group-hover:text-primary sm:text-xl uppercase">
-            {SITE_CONFIG.name}
-          </span>
-          <span className="text-[10px] tracking-widest text-muted-foreground uppercase">
-            {SITE_CONFIG.tagline}
-          </span>
-        </Link>
-
-        {/* Desktop Navigation */}
-        <nav
-          aria-label="Main Navigation"
-          className="hidden items-center space-x-6 md:flex lg:space-x-8"
-        >
-          {navLinks.map((link) => (
-            <NavLink key={link.href} href={link.href}>
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* Quick Actions & Mobile Menu Toggle */}
-        <div className="flex items-center space-x-3 sm:space-x-4">
+    <>
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+          {/* Brand Logo */}
           <Link
-            href="/cart"
-            className="flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            aria-label="Shopping Cart (0 items)"
+            href="/"
+            className="font-serif text-2xl tracking-wide text-primary transition-opacity hover:opacity-90"
           >
-            <span>Cart</span>
-            <span
-              className="flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
-              aria-hidden="true"
+            The Divine <span className="text-gold italic">Heritage</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-10 md:flex" aria-label="Main Navigation">
+            {NAV_LINKS.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                (item.href !== '/' && pathname.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    'text-sm tracking-wide transition-colors',
+                    isActive
+                      ? 'font-semibold text-primary'
+                      : 'text-muted-foreground hover:text-primary'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Header Actions: Cart & Mobile Toggle */}
+          <div className="flex items-center gap-5">
+            <Link
+              href="/cart"
+              aria-label={`Cart, ${count} items`}
+              className="relative text-primary transition-transform hover:scale-105"
             >
-              0
-            </span>
-          </Link>
+              <ShoppingBag className="h-5 w-5" />
+              {count > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-accent-foreground">
+                  {count}
+                </span>
+              )}
+            </Link>
 
-          <Link
-            href="/admin/login"
-            className="hidden text-xs text-muted-foreground transition-colors hover:text-foreground sm:inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1 px-1.5"
-          >
-            Portal
-          </Link>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground md:hidden hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-          >
-            {mobileMenuOpen ? (
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
+            <button
+              type="button"
+              className="p-1 text-primary md:hidden"
+              aria-label="Open mobile menu"
+              onClick={() => setMobileMenuOpen(true)}
+            >
+              <Menu className="h-6 w-6" />
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Navigation Drawer */}
-      <div
-        id="mobile-navigation"
-        className={cn(
-          'fixed inset-x-0 top-20 bottom-0 z-50 bg-background/98 backdrop-blur-md md:hidden transition-all duration-300 ease-in-out flex flex-col',
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        )}
-        aria-hidden={!mobileMenuOpen}
-      >
-        <div className="container mx-auto flex flex-col px-6 py-8 overflow-y-auto space-y-6">
-          <nav aria-label="Mobile Navigation" className="flex flex-col space-y-4">
-            {navLinks.map((link) => (
+      {/* Fullscreen Mobile Navigation Drawer (Lovable ink aesthetic) */}
+      {mobileMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className="fixed inset-0 z-50 flex flex-col bg-ink px-8 py-8 text-ink-foreground animate-in fade-in duration-200"
+        >
+          <div className="flex items-center justify-between border-b border-border/20 pb-4">
+            <span className="font-serif text-2xl tracking-wide text-ink-foreground">
+              The Divine <span className="text-gold italic">Heritage</span>
+            </span>
+            <button
+              type="button"
+              className="p-2 text-ink-foreground hover:text-gold"
+              aria-label="Close menu"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <X className="h-6 w-6" />
+            </button>
+          </div>
+
+          <nav className="mt-12 flex flex-col gap-6" aria-label="Mobile Menu Links">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'font-serif text-3xl sm:text-4xl transition-colors hover:text-gold',
+                pathname === '/' ? 'text-gold italic' : 'text-ink-foreground'
+              )}
+            >
+              Home
+            </Link>
+            {NAV_LINKS.map((item) => (
               <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'font-serif text-lg tracking-wider uppercase transition-colors py-2 border-b border-border/40',
-                  pathname === link.href ? 'text-primary font-bold' : 'text-foreground hover:text-primary'
-                )}
+                key={item.href}
+                href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  'font-serif text-3xl sm:text-4xl transition-colors hover:text-gold',
+                  pathname.startsWith(item.href)
+                    ? 'text-gold italic'
+                    : 'text-ink-foreground'
+                )}
               >
-                {link.label}
+                {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="pt-4 border-t border-border flex flex-col space-y-3">
-            <Link
-              href="/admin/login"
-              className="text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Executive Portal Login
-            </Link>
+          <div className="mt-auto border-t border-border/20 pt-6 text-xs text-ink-foreground/60">
+            <p className="font-serif text-lg text-ink-foreground">The Divine Heritage</p>
+            <p className="mt-1">Mr Emmanuel &bull; Books, Creative Projects & Ideas</p>
           </div>
         </div>
-      </div>
-    </header>
+      )}
+    </>
   );
 }
