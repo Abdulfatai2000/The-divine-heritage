@@ -123,10 +123,14 @@ export function AdministratorManagement() {
             value={role}
             onChange={(e) => setRole(e.target.value as AdminRole)}
             options={[
+              { value: 'SUPER_ADMIN', label: 'Super Administrator (Full System Authority)' },
+              { value: 'ADMIN', label: 'Administrator (Operations & Management)' },
+              { value: 'EDITOR', label: 'Editor (Content & Publications)' },
+              { value: 'ORDER_MANAGER', label: 'Order & Fulfilment Manager (Store & Shipments)' },
+              { value: 'SUPPORT', label: 'Support Specialist (Enquiries & Customers)' },
               { value: 'CONTENT_ADMIN', label: 'Content Administrator (CMS & Editorial)' },
               { value: 'STORE_ADMIN', label: 'Store Administrator (Products & Orders)' },
               { value: 'SUPPORT_ADMIN', label: 'Support Administrator (Customer Enquiries)' },
-              { value: 'SUPER_ADMIN', label: 'Super Administrator (Full System Authority)' },
             ]}
           />
 
