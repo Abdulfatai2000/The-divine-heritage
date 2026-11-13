@@ -1,16 +1,18 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG, FEATURE_FLAGS } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
+import { BookCover } from '@/components/site/BookCover';
 import { ABOUT_PILLARS, BIOGRAPHY_SUMMARY } from '@/features/content/data/about-data';
 import { PUBLICATIONS_CATALOGUE } from '@/features/products/data/books-data';
 import { ARTICLES_CATALOGUE } from '@/features/writing/data/articles-data';
 
 export const metadata = {
-  title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+  title: `${SITE_CONFIG.name} — Books, Work & Ideas of Mr Emmanuel`,
   description: SITE_CONFIG.description,
 };
 
@@ -20,41 +22,39 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-heritage-navy-950 py-24 text-white sm:py-32 lg:py-40">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.18),transparent_55%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(15,30,54,0.6),transparent_60%)] pointer-events-none" />
-
-        <Container size="wide" className="relative">
-          <div className="mx-auto max-w-3xl text-center space-y-6">
-            <span className="inline-block font-serif text-xs font-semibold tracking-brand text-heritage-gold-400 uppercase">
-              The Official Platform of Mr Emmanuel
-            </span>
-            <h1 className="font-serif text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl sm:leading-tight">
-              THE DIVINE HERITAGE
-            </h1>
-            <p className="mx-auto max-w-2xl text-base leading-relaxed text-heritage-navy-200 sm:text-lg lg:text-xl font-normal">
-              A consecrated destination dedicated to visionary leadership, literary publications,
-              and the enduring stewardship of divine purpose.
-            </p>
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <Link href="/books">
-                <Button size="lg" className="px-8 shadow-elevated">
-                  Explore Publications
-                </Button>
-              </Link>
-              <Link href="/about">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-heritage-navy-700 text-white hover:bg-heritage-navy-900/80 hover:text-white"
-                >
-                  Discover The Vision
-                </Button>
-              </Link>
-            </div>
+      {/* 1. Hero Section (Lovable Reference Migration) */}
+      <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-16 md:grid-cols-12 md:py-24">
+        <div className="md:col-span-7 rise">
+          <p className="eyebrow">I · A legacy in words and work</p>
+          <h1 className="mt-6 text-5xl leading-[1.02] text-primary md:text-8xl font-serif">
+            Ideas that <em className="text-gold italic">outlive</em> the moment.
+          </h1>
+          <p className="mt-8 max-w-xl text-lg text-muted-foreground leading-relaxed">
+            The Divine Heritage is the home of Mr Emmanuel's books, creative projects and teachings — crafted to inspire purpose, faith and excellence.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link
+              href="/books"
+              className="inline-flex items-center gap-2 bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90"
+            >
+              Explore the books <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex items-center border border-primary px-7 py-4 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              Meet Mr Emmanuel
+            </Link>
           </div>
-        </Container>
+        </div>
+        <div className="relative md:col-span-5">
+          <div className="absolute -left-4 -top-4 h-full w-full border border-gold" />
+          <img
+            src="/images/profile/hero-study.jpg"
+            alt="Portrait placeholder for Mr Emmanuel"
+            className="relative aspect-[4/5] w-full object-cover"
+          />
+        </div>
       </section>
 
       {/* 2. Brand Introduction & Core Mission */}
