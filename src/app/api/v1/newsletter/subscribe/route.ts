@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { newsletterSchema } from '@/lib/validations';
 import { addNewsletterSubscriber } from '@/lib/email';
+import { NewsletterRepository } from '@/lib/database/repositories';
 
 export async function POST(request: Request) {
   try {
@@ -15,6 +16,7 @@ export async function POST(request: Request) {
     }
 
     const { email } = result.data;
+    await NewsletterRepository.subscribe({ email, source: 'WEBSITE_FOOTER' });
     const isSubscribed = await addNewsletterSubscriber({ email });
 
     // Return success to client even in dev mode when API key is pending

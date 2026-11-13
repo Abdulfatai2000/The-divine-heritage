@@ -215,3 +215,4 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
     </div>
   );
 }
+
