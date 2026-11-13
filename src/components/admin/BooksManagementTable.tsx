@@ -324,3 +324,4 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
     </div>
   );
 }
+
