@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Container } from '@/components/ui/Container';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Divider } from '@/components/ui/Divider';
+import { ArrowLeft, ArrowRight, Clock, BookOpen, UserCheck, MessageSquare } from 'lucide-react';
 import { ARTICLES_CATALOGUE } from '@/features/writing/data/articles-data';
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return ARTICLES_CATALOGUE.map((art) => ({
+    slug: art.slug,
+  }));
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
@@ -17,129 +18,172 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const article = ARTICLES_CATALOGUE.find((a) => a.slug === slug);
 
   if (!article) {
-    return (
-      <div className="py-16">
-        <Container size="narrow">
-          <Breadcrumbs
-            items={[
-              { label: 'Writing', href: '/writing' },
-              { label: 'Discourse' },
-            ]}
-            className="mb-8"
-          />
-          <Card className="p-8 text-center space-y-4">
-            <h2 className="font-editorial text-2xl font-bold">
-              Discourse Record Pending Publication
-            </h2>
-            <p className="text-sm text-muted-foreground max-w-md mx-auto">
-              This article is currently in editorial review and will be published upon stakeholder approval.
-            </p>
-            <div className="pt-4">
-              <Link href="/writing">
-                <Button variant="outline">&larr; Return to All Writing</Button>
-              </Link>
-            </div>
-          </Card>
-        </Container>
-      </div>
-    );
+    notFound();
   }
 
   const otherArticles = ARTICLES_CATALOGUE.filter((a) => a.id !== article.id);
 
   return (
-    <div className="py-12 sm:py-16">
-      <Container size="narrow">
-        {/* Breadcrumbs */}
-        <Breadcrumbs
-          items={[
-            { label: 'Writing', href: '/writing' },
-            { label: article.title },
-          ]}
-          className="mb-8"
-        />
+    <article className="pb-28">
+      {/* Top Breadcrumb Navigation */}
+      <div className="border-b border-border bg-card/40">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-5">
+          <Link
+            href="/writing"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-gold transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to Essays & Discourses
+          </Link>
+        </div>
+      </div>
 
-        {/* Article Header */}
-        <header className="border-b border-border pb-8 space-y-4">
-          <div className="flex items-center gap-3">
-            <Badge variant="default">{article.category}</Badge>
-            <span className="text-xs text-muted-foreground font-mono">
+      {/* Article Header */}
+      <header className="border-b border-border bg-background">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 md:py-24 rise">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <span className="font-mono uppercase tracking-wider text-gold font-semibold">
+              {article.category}
+            </span>
+            <span className="text-muted-foreground">•</span>
+            <span className="flex items-center gap-1 font-mono text-muted-foreground">
+              <Clock className="h-3 w-3" />
               {article.readingTimeMinutes} min read
+            </span>
+            <span className="text-muted-foreground">•</span>
+            <span className="font-mono text-muted-foreground">
+              {article.publishedDate || 'Archive'}
             </span>
           </div>
 
-          <h1 className="font-editorial text-3xl font-extrabold sm:text-5xl text-foreground leading-tight text-balance">
+          <h1 className="mt-6 font-serif text-4xl sm:text-5xl md:text-6xl font-normal leading-[1.1] text-primary">
             {article.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed italic border-l-2 border-primary/50 pl-4 py-1">
-            {article.excerpt}
-          </p>
-
-          <div className="pt-2 text-xs text-muted-foreground flex items-center justify-between">
-            <span>By Mr Emmanuel</span>
-            <span>{article.publishedDate || 'Editorial Framework'}</span>
+          <div className="mt-8 border-l-2 border-gold pl-6 py-2">
+            <p className="font-serif italic text-lg sm:text-xl text-muted-foreground leading-relaxed">
+              {article.excerpt}
+            </p>
           </div>
-        </header>
 
-        {/* Article Body */}
-        <article className="py-10 space-y-6 text-foreground text-base sm:text-lg leading-relaxed font-sans">
+          <div className="mt-8 flex items-center gap-3 pt-6 border-t border-border/60 text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">Authored by Mr Emmanuel</span>
+            <span>•</span>
+            <span>The Divine Heritage Intellectual Repository</span>
+          </div>
+        </div>
+      </header>
+
+      {/* Article Prose Content */}
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14">
+        <div className="prose prose-lg max-w-none text-foreground/90 space-y-8 text-lg sm:text-xl leading-relaxed font-serif">
           {article.content.map((paragraph, index) => (
-            <p key={index} className="text-justify leading-relaxed text-muted-foreground">
+            <p
+              key={index}
+              className={
+                index === 0
+                  ? 'first-letter:text-5xl first-letter:font-normal first-letter:text-gold first-letter:mr-2 first-letter:float-left first-letter:leading-none'
+                  : ''
+              }
+            >
               {paragraph}
             </p>
           ))}
-        </article>
+        </div>
 
-        {/* Editorial Framework Notice */}
+        {/* Editorial Disclosure Note */}
         {article.isEditorialFramework && (
-          <div className="rounded-md border border-dashed border-border p-4 bg-muted/20 text-xs text-muted-foreground">
-            <strong>Editorial Transparency: </strong>
-            This article represents an approved foundational essay theme. Full discourses, audio recitations, and study reflections will be published as part of the content management releases.
+          <div className="mt-14 rounded-lg border border-dashed border-border bg-card/50 p-6 text-xs text-muted-foreground leading-relaxed">
+            <p className="font-mono font-medium text-gold uppercase tracking-wider mb-1">
+              Editorial Archival Notice
+            </p>
+            <p>
+              This discourse represents a foundational intellectual thesis published under The Divine
+              Heritage imprint. Expanded essays, transcribed symposiums, and reading reflections are
+              accessible through the publishing directory.
+            </p>
           </div>
         )}
 
-        <Divider variant="gold" className="my-10" />
-
-        {/* Navigation & Related Discourses */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <Link href="/writing">
-              <Button variant="outline" size="sm">
-                &larr; All Discourses
-              </Button>
-            </Link>
-            <Link href="/contact?subject=Writing+Response">
-              <Button size="sm">
-                Respond to this Essay
-              </Button>
-            </Link>
+        {/* Author Inscription Card */}
+        <div className="mt-16 rounded-xl border border-border bg-card p-8 md:p-10 flex flex-col sm:flex-row items-start gap-6">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+            <UserCheck className="h-7 w-7" />
           </div>
-
-          {otherArticles.length > 0 && (
-            <div className="pt-8 border-t border-border">
-              <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-muted-foreground mb-4">
-                Other Selected Writings
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {otherArticles.map((other) => (
-                  <Card key={other.id} className="p-4 bg-card/50 hover:border-primary/40 transition-colors">
-                    <span className="text-[10px] text-primary font-semibold uppercase">
-                      {other.category}
-                    </span>
-                    <h4 className="font-editorial text-base font-bold mt-1">
-                      <Link href={`/writing/${other.slug}`} className="hover:text-primary transition-colors">
-                        {other.title}
-                      </Link>
-                    </h4>
-                  </Card>
-                ))}
-              </div>
+          <div className="flex-1 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-widest text-gold font-semibold">
+              About the Author
+            </span>
+            <h3 className="font-serif text-2xl text-primary font-normal">Mr Emmanuel</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Author, intellectual mentor, and stewarding founder of The Divine Heritage. Dedicating
+              his life and writing to ethical governance, academic navigation, and generational
+              advancement across African institutions.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-gold hover:underline"
+              >
+                Read Complete Biography
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-          )}
+          </div>
         </div>
-      </Container>
-    </div>
+
+        {/* Article Actions & Next Links */}
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-b border-border py-6">
+          <Link
+            href="/writing"
+            className="inline-flex items-center gap-2 rounded-sm border border-border bg-background px-4 py-2.5 text-xs font-medium text-foreground hover:border-gold transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All Discourses
+          </Link>
+
+          <Link
+            href={`/contact?subject=${encodeURIComponent('Inquiry regarding: ' + article.title)}`}
+            className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+          >
+            <MessageSquare className="h-3.5 w-3.5 text-gold" />
+            Respond to this Essay
+          </Link>
+        </div>
+
+        {/* Related Discourses */}
+        {otherArticles.length > 0 && (
+          <div className="mt-16">
+            <span className="eyebrow">Continuing the Inquiry</span>
+            <h3 className="font-serif text-2xl sm:text-3xl text-primary mt-2 mb-6">
+              Other Selected Writings
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {otherArticles.map((other) => (
+                <Link
+                  key={other.id}
+                  href={`/writing/${other.slug}`}
+                  className="group rounded-lg border border-border bg-card p-6 transition-all hover:border-gold hover:shadow-sm"
+                >
+                  <span className="font-mono text-xs text-gold uppercase tracking-wider">
+                    {other.category}
+                  </span>
+                  <h4 className="font-serif text-xl text-primary group-hover:text-gold transition-colors mt-2">
+                    {other.title}
+                  </h4>
+                  <p className="mt-2 text-xs text-muted-foreground line-clamp-2">
+                    {other.excerpt}
+                  </p>
+                  <div className="mt-4 flex items-center gap-1 text-xs font-medium text-gold">
+                    <span>Read Essay</span>
+                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
   );
 }
-
