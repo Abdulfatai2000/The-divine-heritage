@@ -70,7 +70,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let's <em className="text-gold italic">talk</em>
+            Let&apos;s <em className="text-gold italic">talk</em>
           </>
         }
         intro="For keynote speaking, executive consultations, book orders, or strategic collaborations."
@@ -126,7 +126,7 @@ export default function ContactPage() {
                 <strong className="block font-medium text-primary">Enquiry Transmitted Successfully</strong>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                   Thank you for writing. Your correspondence has been logged into the executive register
-                  and forwarded to Mr Emmanuel's secretariat.
+                  and forwarded to Mr Emmanuel&apos;s secretariat.
                 </p>
               </div>
             </div>

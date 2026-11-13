@@ -41,3 +41,4 @@ export function BookActionButtons({ book }: { book: Book }) {
     </div>
   );
 }
+

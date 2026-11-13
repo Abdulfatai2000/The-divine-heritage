@@ -23,7 +23,7 @@ export default function HomePage() {
             Ideas that <em className="text-gold italic">outlive</em> the moment.
           </h1>
           <p className="mt-8 max-w-xl text-lg text-muted-foreground leading-relaxed">
-            The Divine Heritage is the home of Mr Emmanuel's books, creative projects and teachings — crafted to inspire purpose, faith and excellence.
+            The Divine Heritage is the home of Mr Emmanuel&apos;s books, creative projects and teachings — crafted to inspire purpose, faith and excellence.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link

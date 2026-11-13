@@ -60,3 +60,4 @@ export function priceOrder(
   const deliveryFee = zone ? DELIVERY_FEES[zone] : 0;
   return { items, subtotal, zone, deliveryFee, total: subtotal + deliveryFee };
 }
+

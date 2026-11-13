@@ -154,3 +154,4 @@ export const works: Work[] = [
 export const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`;
 
 export const getBook = (slug: string) => books.find((b) => b.slug === slug);
+

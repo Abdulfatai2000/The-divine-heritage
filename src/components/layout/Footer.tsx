@@ -19,7 +19,7 @@ export function Footer() {
             The Divine <span className="italic text-gold">Heritage</span>
           </p>
           <p className="mt-4 max-w-xs text-sm text-ink-foreground/70 leading-relaxed">
-            The home of Mr Emmanuel's work — books, creative projects and ideas built to last.
+            The home of Mr Emmanuel&apos;s work — books, creative projects and ideas built to last.
           </p>
         </div>
         <div className="flex flex-col gap-3 text-sm">

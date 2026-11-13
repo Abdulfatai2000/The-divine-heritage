@@ -104,3 +104,4 @@ export default async function BookDetailPage({ params }: PageProps) {
     </div>
   );
 }
+
