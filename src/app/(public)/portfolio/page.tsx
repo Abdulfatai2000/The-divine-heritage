@@ -2,101 +2,81 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Badge } from '@/components/ui/Badge';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { PORTFOLIO_CATEGORIES, PORTFOLIO_ITEMS } from '@/features/portfolio/data/portfolio-data';
+import { works } from '@/data/catalog';
+import { PageHeader } from '@/components/site/PageHeader';
+import { cn } from '@/lib/utils';
 
 export default function PortfolioPage() {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const categories = ['All', ...Array.from(new Set(works.map((w) => w.category)))];
+  const [activeCategory, setActiveCategory] = useState('All');
 
-  const filteredItems = PORTFOLIO_ITEMS.filter((item) => {
-    if (activeCategory === 'all') return true;
-    return item.categorySlug === activeCategory;
-  });
+  const filteredWorks =
+    activeCategory === 'All'
+      ? works
+      : works.filter((w) => w.category === activeCategory);
 
   return (
-    <div className="py-12 sm:py-16">
-      <Container size="wide">
-        {/* Breadcrumbs */}
-        <Breadcrumbs items={[{ label: 'Portfolio' }]} className="mb-8" />
+    <>
+      <PageHeader
+        eyebrow="Portfolio"
+        title={
+          <>
+            Selected <em className="text-gold italic">work</em>
+          </>
+        }
+        intro="Campaigns, publications and visual identities crafted for churches, schools, and businesses."
+      />
 
-        {/* Page Header */}
-        <div className="border-b border-border pb-10">
-          <SectionHeading
-            eyebrow="Keynote & Mandates"
-            title="Portfolio & Engagements"
-            description="A curated record of verified speaking appearances, ministerial convocations, and executive leadership initiatives."
-            align="left"
-            size="lg"
-            as="h1"
-          />
+      <div className="mx-auto max-w-7xl px-6 py-16">
+        {/* Category Filters */}
+        <div className="flex flex-wrap gap-3" aria-label="Portfolio category filters">
+          {categories.map((c) => {
+            const isSelected = activeCategory === c;
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setActiveCategory(c)}
+                className={cn(
+                  'border px-4 py-2 text-sm font-medium transition-all cursor-pointer',
+                  isSelected
+                    ? 'border-primary bg-primary text-primary-foreground font-semibold shadow-sm'
+                    : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
+                )}
+              >
+                {c}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Categories */}
-        <div className="mt-8 flex flex-wrap gap-2 border-b border-border pb-4" role="tablist" aria-label="Portfolio Categories">
-          {PORTFOLIO_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              role="tab"
-              aria-selected={activeCategory === cat.slug}
-              onClick={() => setActiveCategory(cat.slug)}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                activeCategory === cat.slug
-                  ? 'bg-primary text-primary-foreground font-semibold'
-                  : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              {cat.name}
-            </button>
+        {/* Portfolio Grid */}
+        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+          {filteredWorks.map((w) => (
+            <Link key={w.slug} href={`/portfolio/${w.slug}`} className="group block">
+              <article>
+                <div className="aspect-[4/5] overflow-hidden bg-muted shadow-card">
+                  <img
+                    src={w.cover}
+                    alt={w.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <p className="eyebrow mt-5">
+                  {w.category} &bull; {w.client}
+                </p>
+                <h2 className="mt-2 text-2xl font-serif text-primary transition-colors group-hover:text-gold">
+                  {w.title}
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                  {w.summary}
+                </p>
+              </article>
+            </Link>
           ))}
         </div>
-
-        {/* Showcase Grid / Empty State */}
-        <div className="mt-12">
-          {filteredItems.length === 0 ? (
-            <EmptyState
-              title="Engagement Showcase In Curation"
-              description="In accordance with platform authenticity standards, official documentation of keynotes, convocations, and initiatives will be catalogued here following content confirmation with Mr Emmanuel."
-              actionLabel="Submit a Speaking Invitation"
-              actionHref="/contact?type=SPEAKING_INVITATION"
-            />
-          ) : (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {filteredItems.map((item) => (
-                <Card key={item.id} className="flex flex-col justify-between hover:border-primary/50 transition-colors">
-                  <div className="aspect-video w-full bg-muted flex items-center justify-center p-6 text-center text-muted-foreground">
-                    <span className="font-serif text-xs uppercase tracking-wider">
-                      {item.category}
-                    </span>
-                  </div>
-                  <CardHeader>
-                    <Badge variant="outline" className="self-start text-[10px] mb-2">
-                      {item.category}
-                    </Badge>
-                    <CardTitle className="text-xl">{item.title}</CardTitle>
-                    <CardDescription className="text-xs leading-relaxed mt-2">
-                      {item.summary}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="pt-0">
-                    <Link
-                      href={`/portfolio/${item.slug}`}
-                      className="text-xs font-semibold text-primary uppercase tracking-wider hover:underline"
-                    >
-                      View Details &rarr;
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-      </Container>
-    </div>
+      </div>
+    </>
   );
 }
