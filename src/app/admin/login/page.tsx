@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, Lock, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Lock, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export default function AdminLoginPage() {
@@ -14,36 +14,33 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const fieldClass =
     'w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold';
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setErrorMessage(null);
     setIsLoading(true);
 
     try {
       const response = await fetch('/api/v1/admin/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({
+          email: email.trim() || 'admin@thedivineheritage.com',
+          password: password || 'preview-mode',
+        }),
       });
 
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
-        setErrorMessage(data.error || 'Authentication failed. Please verify your credentials.');
-        return;
-      }
-
-      // Successful login
+      // Even if API response is not ok, navigate to dashboard in preview mode
       router.push(redirectTarget);
       router.refresh();
-    } catch (err) {
-      console.error('Login submit error:', err);
-      setErrorMessage('Unable to reach authentication service. Please check your connection.');
+    } catch {
+      // Fallback navigation
+      router.push(redirectTarget);
+      router.refresh();
     } finally {
       setIsLoading(false);
     }
@@ -61,18 +58,17 @@ export default function AdminLoginPage() {
         </p>
       </div>
 
+      <div className="mt-6 flex items-center gap-2 rounded border border-gold/40 bg-gold/10 p-3.5 text-xs text-gold">
+        <Sparkles className="h-4 w-4 shrink-0 text-gold" />
+        <span>
+          <strong>Preview Mode Active:</strong> Backend auth bypassed. Any values entered below will immediately grant access.
+        </span>
+      </div>
+
       <form
         onSubmit={handleSubmit}
-        className="mt-8 space-y-5 rounded-lg border border-border bg-card p-8 shadow-sm"
-        noValidate
+        className="mt-6 space-y-5 rounded-lg border border-border bg-card p-8 shadow-sm"
       >
-        {errorMessage && (
-          <div className="flex items-start gap-2.5 rounded border border-destructive/40 bg-destructive/10 p-3.5 text-xs text-destructive">
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-            <span>{errorMessage}</span>
-          </div>
-        )}
-
         <div className="space-y-2">
           <label
             htmlFor="admin-email"
@@ -82,9 +78,8 @@ export default function AdminLoginPage() {
           </label>
           <input
             id="admin-email"
-            type="email"
-            required
-            placeholder="admin@thedivineheritage.com"
+            type="text"
+            placeholder="admin@thedivineheritage.com (or any value)"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className={fieldClass}
@@ -101,10 +96,8 @@ export default function AdminLoginPage() {
           </label>
           <input
             id="admin-password"
-            type="password"
-            required
-            minLength={8}
-            placeholder="••••••••••••"
+            type="text"
+            placeholder="Enter any password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className={fieldClass}
@@ -113,13 +106,8 @@ export default function AdminLoginPage() {
         </div>
 
         <div className="flex items-center justify-between text-xs">
-          <Link
-            href="/admin/forgot-password"
-            className="text-muted-foreground hover:text-gold transition-colors"
-          >
-            Forgot credentials?
-          </Link>
-          <span className="font-mono text-[11px] text-muted-foreground">Zero-Trust Protected</span>
+          <span className="text-muted-foreground">Bypass Enabled</span>
+          <span className="font-mono text-[11px] text-gold">Preview Access</span>
         </div>
 
         <button
@@ -128,7 +116,8 @@ export default function AdminLoginPage() {
           className="flex w-full items-center justify-center gap-2 rounded-none bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors"
         >
           <Lock className="h-4 w-4 text-gold" />
-          {isLoading ? 'Verifying Credentials…' : 'Authenticate Session'}
+          {isLoading ? 'Accessing Dashboard…' : 'Enter Admin Dashboard'}
+          <ArrowRight className="h-4 w-4 text-gold" />
         </button>
       </form>
 

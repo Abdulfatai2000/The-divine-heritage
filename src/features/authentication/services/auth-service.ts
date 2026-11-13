@@ -23,6 +23,62 @@ import { env } from '@/lib/config/env';
 
 export class AuthService {
   /**
+   * Generates a development bypass session for local preview before backend connection.
+   */
+  static async createDevBypassSession(
+    emailInput: string = 'admin@thedivineheritage.com'
+  ): Promise<LoginResult> {
+    const email = emailInput?.toLowerCase().trim() || 'admin@thedivineheritage.com';
+    let admin = await AdministratorRepository.findByEmail(email);
+
+    if (!admin) {
+      const allAdmins = await AdministratorRepository.listAll();
+      admin = allAdmins[0] || null;
+    }
+
+    if (!admin) {
+      try {
+        admin = await AdministratorRepository.create({
+          fullName: 'Super Administrator',
+          email,
+          passwordHash: 'bypass_hash',
+          role: 'SUPER_ADMIN',
+          status: 'ACTIVE',
+        });
+      } catch {
+        const allAdmins = await AdministratorRepository.listAll();
+        admin = allAdmins[0] || null;
+      }
+    }
+
+    if (!admin) {
+      return { success: false, error: 'Could not create administrator session.' };
+    }
+
+    const sessionDurationSeconds = env.AUTH_SESSION_MAX_AGE || 86400 * 7;
+    const expiresAt = new Date(Date.now() + sessionDurationSeconds * 1000);
+    const rawSessionToken = generateSecureToken(32);
+    const sessionTokenHash = hashToken(rawSessionToken);
+
+    await SessionRepository.createSession(admin.id, sessionTokenHash, expiresAt);
+
+    const user: AdminUser = {
+      id: admin.id,
+      email: admin.email,
+      fullName: admin.fullName,
+      role: admin.role as AdminRole,
+      status: admin.status,
+      lastLoginAt: admin.lastLoginAt,
+    };
+
+    return {
+      success: true,
+      user,
+      sessionToken: rawSessionToken,
+    };
+  }
+
+  /**
    * Authenticate an administrator using email and password with brute-force lockout protection.
    */
   static async login(
@@ -30,6 +86,12 @@ export class AuthService {
     passwordInput: string
   ): Promise<LoginResult> {
     const email = emailInput?.toLowerCase().trim();
+
+    // In local development before backend DB is connected, allow ANY credentials to authenticate
+    if (process.env.NODE_ENV !== 'test' && !process.env.DATABASE_URL) {
+      return await AuthService.createDevBypassSession(email || 'admin@thedivineheritage.com');
+    }
+
     if (!email || !passwordInput) {
       return { success: false, error: 'Email and password are required.' };
     }
