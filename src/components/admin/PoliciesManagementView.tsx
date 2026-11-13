@@ -282,3 +282,4 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
     </div>
   );
 }
+

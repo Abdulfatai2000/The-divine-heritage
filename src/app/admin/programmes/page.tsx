@@ -1,29 +1,30 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { ContentRepository } from '@/lib/database/repositories';
+import { ProgrammesStagingView } from '@/components/admin/ProgrammesStagingView';
 
 export const metadata = {
-  title: 'Manage Programmes',
+  title: 'Programmes & Mentorship Staging | The Divine Heritage Admin',
 };
 
-export default function AdminProgrammesPage() {
+export default async function AdminProgrammesPage() {
+  const programmes = await ContentRepository.getProgrammes();
+
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-8 max-w-7xl">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <h1 className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">Programmes & Mentorship</h1>
-          <p className="text-xs text-muted-foreground mt-1">Manage training cohorts, curricula, and waitlists.</p>
+          <span className="font-serif text-xs font-semibold tracking-brand text-amber-500 uppercase">
+            Internal Staging &bull; Not Public
+          </span>
+          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+            Mentorship Programmes & Curricula
+          </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Internal curriculum staging for future fellowships and theological masterclasses. Strictly deferred from the public site.
+          </p>
         </div>
-        <Button>+ New Programme</Button>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Cohort Overview</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-xs text-muted-foreground">No active cohorts configured.</p>
-        </CardContent>
-      </Card>
+      <ProgrammesStagingView initialProgrammes={programmes} />
     </div>
   );
 }
