@@ -5,6 +5,7 @@ import * as schema from './schema';
 
 export * from './schema';
 export * from './types';
+export * from './repositories';
 
 let dbInstance: NeonHttpDatabase<typeof schema> | null = null;
 

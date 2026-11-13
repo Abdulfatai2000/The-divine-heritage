@@ -2,4 +2,9 @@ export * from './administrator-repository';
 export * from './session-repository';
 export * from './password-reset-repository';
 export * from './audit-log-repository';
-
+export * from './product-repository';
+export * from './order-repository';
+export * from './enquiry-repository';
+export * from './newsletter-repository';
+export * from './discount-repository';
+export * from './content-repository';
