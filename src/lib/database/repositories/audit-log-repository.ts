@@ -73,7 +73,6 @@ const inMemoryLogs: AuditLogRecord[] = [...initialSeedLogs];
 export class AuditLogRepository {
   static resetInMemory(): void {
     inMemoryLogs.length = 0;
-    inMemoryLogs.push(...initialSeedLogs);
   }
 
   /**

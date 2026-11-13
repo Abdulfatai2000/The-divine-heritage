@@ -145,10 +145,16 @@ export class DiscountRepository {
 
   static async create(input: CreateDiscountInput): Promise<DiscountRecord> {
     this.ensureSeeded();
+    const normalizedCode = input.code.trim().toUpperCase();
+    const existing = await this.findByCode(normalizedCode);
+    if (existing) {
+      throw new Error(`Discount code "${normalizedCode}" already exists.`);
+    }
+
     const id = `disc-${Date.now()}`;
     const newRecord: DiscountRecord = {
       id,
-      code: input.code.trim().toUpperCase(),
+      code: normalizedCode,
       type: input.type,
       value: input.value,
       minOrderAmount: input.minOrderAmount || 0,

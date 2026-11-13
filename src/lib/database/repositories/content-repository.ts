@@ -321,6 +321,15 @@ function seedCMS() {
 }
 
 export class ContentRepository {
+  static resetInMemory() {
+    inMemoryPortfolio.clear();
+    inMemoryAchievements.clear();
+    inMemoryArticles.clear();
+    inMemoryPolicies.clear();
+    inMemoryProgrammes.clear();
+    seedCMS();
+  }
+
   private static ensureSeeded() {
     seedCMS();
   }
