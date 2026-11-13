@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/lib/cart';
 import { cn } from '@/lib/utils';
+import { MobileNav } from './MobileNav';
 
 const NAV_LINKS = [
   { href: '/about', label: 'About' },
@@ -101,61 +102,12 @@ export function Header() {
       </header>
 
       {/* Fullscreen Mobile Navigation Drawer (Lovable ink aesthetic) */}
-      {mobileMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-ink px-8 py-8 text-ink-foreground animate-in fade-in duration-200"
-        >
-          <div className="flex items-center justify-between border-b border-border/20 pb-4">
-            <span className="font-serif text-2xl tracking-wide text-ink-foreground">
-              The Divine <span className="text-gold italic">Heritage</span>
-            </span>
-            <button
-              type="button"
-              className="p-2 text-ink-foreground hover:text-gold"
-              aria-label="Close menu"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <X className="h-6 w-6" />
-            </button>
-          </div>
-
-          <nav className="mt-12 flex flex-col gap-6" aria-label="Mobile Menu Links">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className={cn(
-                'font-serif text-3xl sm:text-4xl transition-colors hover:text-gold',
-                pathname === '/' ? 'text-gold italic' : 'text-ink-foreground'
-              )}
-            >
-              Home
-            </Link>
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  'font-serif text-3xl sm:text-4xl transition-colors hover:text-gold',
-                  pathname.startsWith(item.href)
-                    ? 'text-gold italic'
-                    : 'text-ink-foreground'
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="mt-auto border-t border-border/20 pt-6 text-xs text-ink-foreground/60">
-            <p className="font-serif text-lg text-ink-foreground">The Divine Heritage</p>
-            <p className="mt-1">Mr Emmanuel &bull; Books, Creative Projects & Ideas</p>
-          </div>
-        </div>
-      )}
+      <MobileNav
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        pathname={pathname}
+        links={NAV_LINKS}
+      />
     </>
   );
 }
