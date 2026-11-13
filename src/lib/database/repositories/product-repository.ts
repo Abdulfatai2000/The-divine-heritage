@@ -240,3 +240,4 @@ export class ProductRepository {
     return Array.from(cats);
   }
 }
+

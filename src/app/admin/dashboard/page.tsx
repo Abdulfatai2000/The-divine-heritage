@@ -2,7 +2,13 @@ import Link from 'next/link';
 import { getCurrentAdminUser } from '@/features/authentication/session';
 import { ROLE_LABELS, hasPermission } from '@/features/authentication';
 import { checkDatabaseHealth } from '@/lib/database';
-import { AuditLogRepository, AdministratorRepository } from '@/lib/database/repositories';
+import {
+  AuditLogRepository,
+  AdministratorRepository,
+  OrderRepository,
+  ProductRepository,
+  EnquiryRepository,
+} from '@/lib/database/repositories';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -11,11 +17,19 @@ import {
   Settings,
   FileText,
   ShoppingBag,
+  Package,
+  Inbox,
   Clock,
   Activity,
   Server,
+  Database as DatabaseIcon,
   Lock,
+  ArrowUpRight,
+  AlertTriangle,
+  CheckCircle2,
+  Users,
 } from 'lucide-react';
+import { naira } from '@/data/catalog';
 
 export const metadata = {
   title: 'Executive Dashboard | The Divine Heritage',
@@ -24,8 +38,13 @@ export const metadata = {
 export default async function AdminDashboardPage() {
   const user = await getCurrentAdminUser();
   const dbHealth = await checkDatabaseHealth();
-  const recentLogs = await AuditLogRepository.getRecentLogs(6);
+  const recentLogs = await AuditLogRepository.getRecentLogs(5);
   const adminCount = await AdministratorRepository.count();
+  const metrics = await OrderRepository.getAnalyticsMetrics();
+  const recentOrders = (await OrderRepository.getAll()).slice(0, 5);
+  const allProducts = await ProductRepository.getAll();
+  const lowStockProducts = allProducts.filter((p) => p.stockCount <= 80);
+  const recentEnquiries = (await EnquiryRepository.getAll()).slice(0, 4);
 
   return (
     <div className="space-y-8 max-w-7xl">
@@ -52,6 +71,14 @@ export default async function AdminDashboardPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          {user && hasPermission(user.role, 'store:write') && (
+            <Link href="/admin/products/new">
+              <Button variant="outline" size="sm" className="gap-2">
+                <Package className="h-3.5 w-3.5" />
+                <span>Add Product</span>
+              </Button>
+            </Link>
+          )}
           {user && hasPermission(user.role, 'settings:update') && (
             <Link href="/admin/settings">
               <Button variant="outline" size="sm" className="gap-2">
@@ -71,280 +98,257 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Metrics & Operational Readiness Cards */}
+      {/* Primary KPI Metrics */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
+        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+          <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Settled Revenue
             </span>
-            <CardTitle className="text-2xl font-bold font-serif text-primary">₦0.00</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0 text-xs text-muted-foreground">
-            Awaiting Paystack store activation
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Customer Orders
+            <span className="p-2 rounded-lg bg-primary/10 text-primary">
+              <ShoppingBag className="h-4 w-4" />
             </span>
-            <CardTitle className="text-2xl font-bold font-serif">0</CardTitle>
           </CardHeader>
-          <CardContent className="pt-0 text-xs text-muted-foreground">
-            Catalogue in preparation
+          <CardContent className="space-y-1">
+            <div className="text-2xl font-bold font-serif text-primary">
+              {naira(metrics.totalRevenue)}
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              From verified Paystack transactions
+            </p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="pb-2">
+        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+          <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Authorized Personnel
+              Total Orders
             </span>
-            <CardTitle className="text-2xl font-bold font-serif">{adminCount}</CardTitle>
+            <span className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+              <Package className="h-4 w-4" />
+            </span>
           </CardHeader>
-          <CardContent className="pt-0 text-xs text-muted-foreground">
-            RBAC administrators configured
+          <CardContent className="space-y-1">
+            <div className="text-2xl font-bold font-serif text-foreground">
+              {metrics.totalOrders}
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              {metrics.pendingOrders} pending fulfilment &bull; {metrics.fulfilledOrders} delivered
+            </p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="pb-2">
+        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+          <CardHeader className="pb-2 flex flex-row items-center justify-between">
+            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              Active Patrons
+            </span>
+            <span className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+              <Users className="h-4 w-4" />
+            </span>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            <div className="text-2xl font-bold font-serif text-foreground">
+              {metrics.totalCustomers}
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Registered customers & purchasers
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+          <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               System Core
             </span>
-            <div className="flex items-center gap-2 mt-1">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <CardTitle className="text-xl font-bold font-serif text-emerald-600 dark:text-emerald-400">
-                Online
-              </CardTitle>
-            </div>
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
           </CardHeader>
-          <CardContent className="pt-0 text-xs text-muted-foreground">
-            Phase 3 security active
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Middle Grid: Infrastructure Status & Quick Actions */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* System & Security Infrastructure */}
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Server className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base font-serif">Infrastructure & Services</CardTitle>
+          <CardContent className="space-y-1">
+            <div className="text-2xl font-bold font-serif text-emerald-500">
+              Healthy
             </div>
-          </CardHeader>
-          <CardContent className="space-y-3.5 text-xs">
-            <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-              <span className="text-muted-foreground flex items-center gap-2">
-                <DatabaseIcon className="h-3.5 w-3.5" />
-                Relational Database
-              </span>
-              <div className="flex items-center gap-2">
-                <Badge variant={dbHealth.configured ? 'success' : 'warning'} className="font-mono">
-                  {dbHealth.configured ? 'Neon PostgreSQL' : 'Local Fallback'}
-                </Badge>
-                {dbHealth.latencyMs !== undefined && (
-                  <span className="font-mono text-muted-foreground">({dbHealth.latencyMs}ms)</span>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-              <span className="text-muted-foreground flex items-center gap-2">
-                <Lock className="h-3.5 w-3.5" />
-                Password Cryptography
-              </span>
-              <Badge variant="outline" className="font-mono text-primary">
-                Argon2id (64MB / 3 iterations)
-              </Badge>
-            </div>
-
-            <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-              <span className="text-muted-foreground flex items-center gap-2">
-                <Shield className="h-3.5 w-3.5" />
-                Access Control & Sessions
-              </span>
-              <span className="font-mono text-foreground">
-                SHA-256 Tokens + HTTP-only Lax Cookies
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground flex items-center gap-2">
-                <Activity className="h-3.5 w-3.5" />
-                Brute Force Defense
-              </span>
-              <span className="font-mono text-foreground">
-                5 Attempts Threshold &bull; 15m Lockout
-              </span>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Role-Specific Quick Capabilities */}
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base font-serif">Quick Actions</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {user && hasPermission(user.role, 'administrators:read') && (
-              <Link
-                href="/admin/administrators"
-                className="flex items-center justify-between p-3 rounded-lg border border-border bg-card/60 hover:bg-muted/60 transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <Shield className="h-4 w-4 text-primary" />
-                  <div>
-                    <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
-                      Administrator Management
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      Provision staff roles, manage permissions, view security statuses
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-muted-foreground">&rarr;</span>
-              </Link>
-            )}
-
-            {user && hasPermission(user.role, 'settings:read') && (
-              <Link
-                href="/admin/settings"
-                className="flex items-center justify-between p-3 rounded-lg border border-border bg-card/60 hover:bg-muted/60 transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <Settings className="h-4 w-4 text-primary" />
-                  <div>
-                    <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
-                      Security & Password Settings
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      Update your administrator credentials and review system parameters
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-muted-foreground">&rarr;</span>
-              </Link>
-            )}
-
-            {user && hasPermission(user.role, 'content:read') && (
-              <Link
-                href="/admin/content"
-                className="flex items-center justify-between p-3 rounded-lg border border-border bg-card/60 hover:bg-muted/60 transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <FileText className="h-4 w-4 text-primary" />
-                  <div>
-                    <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
-                      Editorial & Content Management
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      Draft essays, curate portfolio entries, update biographical pillars
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-muted-foreground">&rarr;</span>
-              </Link>
-            )}
-
-            {user && hasPermission(user.role, 'store:read') && (
-              <Link
-                href="/admin/products"
-                className="flex items-center justify-between p-3 rounded-lg border border-border bg-card/60 hover:bg-muted/60 transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <ShoppingBag className="h-4 w-4 text-primary" />
-                  <div>
-                    <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
-                      Store & Publications Catalogue
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      Manage *Final Year Chronicles* inventory and digital editions
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-muted-foreground">&rarr;</span>
-              </Link>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Audit Log Activity Ledger */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base font-serif">Recent Audit Log Events</CardTitle>
-            </div>
-            <span className="text-[11px] font-mono text-muted-foreground">
-              Immutable Security Ledger
-            </span>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {recentLogs.length === 0 ? (
-            <p className="text-xs text-muted-foreground py-4 text-center">
-              No audit events recorded yet.
+            <p className="text-[11px] text-muted-foreground">
+              {dbHealth.configured ? 'Neon PostgreSQL connected' : 'Local preview engine active'}
             </p>
-          ) : (
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Middle Section: Recent Orders & Inventory Alerts */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Recent Orders Ledger (2 cols) */}
+        <div className="lg:col-span-2 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-serif text-lg font-semibold text-foreground">Recent Customer Orders</h2>
+              <p className="text-xs text-muted-foreground">Real-time store transactions and fulfilment statuses</p>
+            </div>
+            <Link href="/admin/orders">
+              <Button variant="ghost" size="sm" className="gap-1 text-primary hover:text-primary/80">
+                <span>View All Orders</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </div>
+
+          <Card className="border border-border/80 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-border text-muted-foreground">
-                    <th className="pb-2 font-medium">Timestamp</th>
-                    <th className="pb-2 font-medium">Action</th>
-                    <th className="pb-2 font-medium">Resource</th>
-                    <th className="pb-2 font-medium">Resource ID</th>
+                <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+                  <tr>
+                    <th className="py-3 px-4">Order Ref</th>
+                    <th className="py-3 px-4">Customer</th>
+                    <th className="py-3 px-4">Total</th>
+                    <th className="py-3 px-4">Status</th>
+                    <th className="py-3 px-4 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/50">
-                  {recentLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-muted/30">
-                      <td className="py-2.5 font-mono text-[11px] text-muted-foreground whitespace-nowrap">
-                        {new Date(log.createdAt).toLocaleString()}
+                <tbody className="divide-y divide-border/60">
+                  {recentOrders.map((ord) => (
+                    <tr key={ord.id} className="hover:bg-muted/20 transition-colors">
+                      <td className="py-3 px-4 font-mono font-medium text-foreground">
+                        {ord.orderReference}
                       </td>
-                      <td className="py-2.5 font-mono text-[11px] font-semibold text-foreground">
-                        {log.action}
+                      <td className="py-3 px-4">
+                        <div className="font-medium text-foreground">{ord.customerName}</div>
+                        <div className="text-[11px] text-muted-foreground">{ord.customerEmail}</div>
                       </td>
-                      <td className="py-2.5 text-muted-foreground capitalize">{log.resource}</td>
-                      <td className="py-2.5 font-mono text-[11px] text-muted-foreground">
-                        {log.resourceId ? `${log.resourceId.slice(0, 8)}...` : '—'}
+                      <td className="py-3 px-4 font-serif font-semibold text-primary">
+                        {naira(ord.totalAmount)}
+                      </td>
+                      <td className="py-3 px-4">
+                        <Badge
+                          variant={
+                            ord.orderStatus === 'DELIVERED'
+                              ? 'success'
+                              : ord.orderStatus === 'PROCESSING' || ord.orderStatus === 'SHIPPED'
+                              ? 'secondary'
+                              : 'warning'
+                          }
+                          className="font-mono text-[10px]"
+                        >
+                          {ord.orderStatus}
+                        </Badge>
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <Link href={`/admin/orders/${ord.id}`}>
+                          <Button variant="ghost" size="sm" className="h-7 px-2 text-xs">
+                            Review
+                          </Button>
+                        </Link>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
+          </Card>
+        </div>
 
-function DatabaseIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <ellipse cx="12" cy="5" rx="9" ry="3" />
-      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-      <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
-    </svg>
+        {/* Low Stock Alerts & Quick Feed (1 col) */}
+        <div className="space-y-4">
+          <div>
+            <h2 className="font-serif text-lg font-semibold text-foreground">Inventory Alerts</h2>
+            <p className="text-xs text-muted-foreground">Publications requiring restock attention</p>
+          </div>
+
+          <Card className="border border-border/80 p-4 space-y-3">
+            {lowStockProducts.length === 0 ? (
+              <div className="flex items-center gap-2 text-emerald-500 text-xs py-4">
+                <CheckCircle2 className="h-4 w-4" />
+                <span>All publication stock levels are optimal.</span>
+              </div>
+            ) : (
+              lowStockProducts.map((p) => (
+                <div
+                  key={p.id}
+                  className="flex items-center justify-between p-2.5 rounded-lg border border-border/60 bg-muted/20"
+                >
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-semibold text-foreground">{p.title}</p>
+                    <p className="text-[11px] text-muted-foreground">SKU: {p.sku}</p>
+                  </div>
+                  <div className="text-right">
+                    <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-amber-500">
+                      <AlertTriangle className="h-3 w-3" />
+                      {p.stockCount} left
+                    </span>
+                  </div>
+                </div>
+              ))
+            )}
+            <Link href="/admin/products" className="block pt-2">
+              <Button variant="outline" size="sm" className="w-full text-xs">
+                Manage All Products
+              </Button>
+            </Link>
+          </Card>
+        </div>
+      </div>
+
+      {/* Bottom Grid: Customer Inquiries & Security Audit Logs */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Recent Inquiries */}
+        <Card className="border border-border/80">
+          <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border/60">
+            <div className="flex items-center gap-2">
+              <Inbox className="h-4 w-4 text-primary" />
+              <CardTitle className="text-base font-serif">Recent Enquiries</CardTitle>
+            </div>
+            <Link href="/admin/enquiries">
+              <Button variant="ghost" size="sm" className="h-7 text-xs text-primary">
+                Open Inbox
+              </Button>
+            </Link>
+          </CardHeader>
+          <CardContent className="divide-y divide-border/60 pt-3">
+            {recentEnquiries.map((enq) => (
+              <div key={enq.id} className="py-2.5 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-xs text-foreground">{enq.fullName}</span>
+                  <Badge variant={enq.status === 'NEW' ? 'warning' : 'outline'} className="text-[10px]">
+                    {enq.status}
+                  </Badge>
+                </div>
+                <p className="text-xs text-muted-foreground truncate">{enq.subject}</p>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Infrastructure & Security Audit */}
+        <Card className="border border-border/80">
+          <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border/60">
+            <div className="flex items-center gap-2">
+              <Shield className="h-4 w-4 text-primary" />
+              <CardTitle className="text-base font-serif">Security Audit Trail</CardTitle>
+            </div>
+            <Link href="/admin/audit-logs">
+              <Button variant="ghost" size="sm" className="h-7 text-xs text-primary">
+                Full Log
+              </Button>
+            </Link>
+          </CardHeader>
+          <CardContent className="divide-y divide-border/60 pt-3">
+            {recentLogs.length === 0 ? (
+              <p className="text-xs text-muted-foreground py-4">No audit events recorded yet.</p>
+            ) : (
+              recentLogs.map((log) => (
+                <div key={log.id} className="py-2.5 flex items-center justify-between text-xs">
+                  <div className="space-y-0.5">
+                    <span className="font-mono font-medium text-foreground">{log.action}</span>
+                    <p className="text-[11px] text-muted-foreground">Resource: {log.resource}</p>
+                  </div>
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    {new Date(log.createdAt).toLocaleTimeString()}
+                  </span>
+                </div>
+              ))
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   );
 }

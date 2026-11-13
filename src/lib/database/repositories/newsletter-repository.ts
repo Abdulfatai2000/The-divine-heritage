@@ -149,3 +149,4 @@ export class NewsletterRepository {
     return inMemorySubscribers.delete(id);
   }
 }
+
