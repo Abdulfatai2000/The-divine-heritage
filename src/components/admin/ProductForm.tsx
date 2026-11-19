@@ -41,7 +41,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
     stockCount: initialData?.stockCount !== undefined ? String(initialData.stockCount) : '100',
     isFlagship: initialData?.isFlagship || false,
     isPublished: initialData?.isPublished !== undefined ? initialData.isPublished : true,
-    coverImage: initialData?.coverImage || '/images/products/book-final-year.jpg',
+    coverImage: initialData?.coverImage || '/images/books-cover/final-year-chronicles.jpg',
     format: initialData?.format || 'Hardcover & Digital',
     year: initialData?.year || '2026',
     isbn: initialData?.isbn || '978-978-000-000-0',
@@ -448,7 +448,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   name="coverImage"
                   value={formData.coverImage}
                   onChange={handleChange}
-                  placeholder="/images/products/book-final-year.jpg"
+                  placeholder="/images/books-cover/final-year-chronicles.jpg"
                   className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-[11px] text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>

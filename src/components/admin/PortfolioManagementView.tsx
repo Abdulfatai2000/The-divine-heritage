@@ -200,7 +200,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                 client: '',
                 summary: '',
                 description: '',
-                cover: '/images/products/book-final-year.jpg',
+                cover: '/images/books-cover/final-year-chronicles.jpg',
                 isFeatured: false,
                 status: 'PUBLISHED',
               })

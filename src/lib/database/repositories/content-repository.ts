@@ -390,7 +390,7 @@ export class ContentRepository {
       client: work.client || 'Internal',
       summary: work.summary || '',
       description: work.description || work.summary || '',
-      cover: work.cover || '/images/products/book-final-year.jpg',
+      cover: work.cover || '/images/books-cover/final-year-chronicles.jpg',
       deliverables: work.deliverables || [],
       isFeatured: work.isFeatured ?? false,
       status: work.status || 'PUBLISHED',
