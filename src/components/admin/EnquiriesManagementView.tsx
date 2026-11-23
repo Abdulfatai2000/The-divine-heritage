@@ -159,7 +159,7 @@ export function EnquiriesManagementView({
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -181,7 +181,7 @@ export function EnquiriesManagementView({
                 placeholder="Search by sender, email, subject, or message..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               />
             </div>
 
@@ -190,7 +190,7 @@ export function EnquiriesManagementView({
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by Status"
-                className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               >
                 <option value="all">All Statuses</option>
                 <option value="NEW">New (Unread)</option>
@@ -204,7 +204,7 @@ export function EnquiriesManagementView({
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 aria-label="Filter by Category"
-                className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               >
                 <option value="all">All Categories</option>
                 <option value="INVITATION">Speaking Invitation</option>
@@ -220,7 +220,7 @@ export function EnquiriesManagementView({
           <span>
             Inbox Messages: <strong className="text-foreground">{filteredEnquiries.length}</strong>
           </span>
-          <span className="font-mono text-[11px]">Wired to Public Contact Form (/contact)</span>
+          <span className="font-mono text-xs">Wired to Public Contact Form (/contact)</span>
         </div>
       </Card>
 
@@ -228,7 +228,7 @@ export function EnquiriesManagementView({
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Sender & Date</th>
                 <th className="py-3 px-4">Subject & Excerpt</th>
@@ -258,8 +258,8 @@ export function EnquiriesManagementView({
                       <span className="font-semibold text-foreground text-xs block">
                         {e.fullName}
                       </span>
-                      <span className="text-[11px] text-muted-foreground">{e.email}</span>
-                      <span className="font-mono text-[10px] text-muted-foreground block">
+                      <span className="text-xs text-muted-foreground">{e.email}</span>
+                      <span className="font-mono text-xs text-muted-foreground block">
                         {new Date(e.createdAt).toLocaleDateString()}
                       </span>
                     </td>
@@ -269,20 +269,20 @@ export function EnquiriesManagementView({
                       <span className="font-semibold text-foreground text-xs block truncate">
                         {e.subject}
                       </span>
-                      <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                      <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
                         {e.message}
                       </p>
                     </td>
 
                     {/* Category */}
                     <td className="py-3 px-4">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-xs">
                         {e.category}
                       </Badge>
                     </td>
 
                     {/* Replies */}
-                    <td className="py-3 px-4 font-mono text-[11px] text-muted-foreground">
+                    <td className="py-3 px-4 font-mono text-xs text-muted-foreground">
                       {e.replies.length} {e.replies.length === 1 ? 'reply' : 'replies'}
                     </td>
 
@@ -298,7 +298,7 @@ export function EnquiriesManagementView({
                             ? 'secondary'
                             : 'outline'
                         }
-                        className="font-mono text-[10px]"
+                        className="font-mono text-xs"
                       >
                         {e.status}
                       </Badge>
@@ -326,10 +326,10 @@ export function EnquiriesManagementView({
       {/* Inquiry Detail Drawer / Modal */}
       {selectedEnquiry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-card border border-border rounded-xl max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-card border border-border rounded max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
-                <span className="text-[10px] font-mono text-muted-foreground">
+                <span className="text-xs font-mono text-muted-foreground">
                   Enquiry ID: {selectedEnquiry.id}
                 </span>
                 <h3 className="font-serif font-bold text-lg text-foreground">
@@ -345,10 +345,10 @@ export function EnquiriesManagementView({
             </div>
 
             {/* Sender Metadata Bar */}
-            <div className="p-3 bg-muted/30 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="p-3 bg-muted/30 rounded flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="space-y-0.5">
                 <span className="font-semibold text-foreground">{selectedEnquiry.fullName}</span>
-                <div className="text-[11px] text-muted-foreground">
+                <div className="text-xs text-muted-foreground">
                   <a href={`mailto:${selectedEnquiry.email}`} className="text-primary hover:underline">
                     {selectedEnquiry.email}
                   </a>
@@ -357,7 +357,7 @@ export function EnquiriesManagementView({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <Badge variant="outline" className="text-[10px]">
+                <Badge variant="outline" className="text-xs">
                   {selectedEnquiry.category}
                 </Badge>
                 <select
@@ -366,7 +366,7 @@ export function EnquiriesManagementView({
                     handleStatusChange(selectedEnquiry.id, e.target.value as EnquiryStatus)
                   }
                   aria-label="Enquiry Status"
-                  className="text-[11px] bg-background border border-border rounded px-2 py-1 text-foreground"
+                  className="text-xs bg-background border border-border rounded px-2 py-1 text-foreground"
                 >
                   <option value="NEW">NEW</option>
                   <option value="READ">READ</option>
@@ -379,8 +379,8 @@ export function EnquiriesManagementView({
 
             {/* Initial Message */}
             <div className="space-y-1 text-xs">
-              <span className="font-semibold text-foreground text-[11px]">Original Message:</span>
-              <div className="p-3.5 rounded-lg bg-muted/20 border border-border/60 text-foreground whitespace-pre-wrap leading-relaxed">
+              <span className="font-semibold text-foreground text-xs">Original Message:</span>
+              <div className="p-3.5 rounded bg-muted/20 border border-border/60 text-foreground whitespace-pre-wrap leading-relaxed">
                 {selectedEnquiry.message}
               </div>
             </div>
@@ -394,11 +394,11 @@ export function EnquiriesManagementView({
                 {selectedEnquiry.replies.map((rep) => (
                   <div
                     key={rep.id}
-                    className="p-3 rounded-lg border border-primary/20 bg-primary/5 space-y-1 text-xs"
+                    className="p-3 rounded border border-primary/20 bg-primary/5 space-y-1 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-primary">{rep.senderName}</span>
-                      <span className="font-mono text-[10px] text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {new Date(rep.createdAt).toLocaleString()}
                       </span>
                     </div>
@@ -418,7 +418,7 @@ export function EnquiriesManagementView({
                 onChange={(e) => setReplyMessage(e.target.value)}
                 rows={3}
                 placeholder="Compose reply to patron (sent from office@thedivineheritage.com)..."
-                className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
               />
               <div className="flex justify-end">
                 <Button
@@ -445,7 +445,7 @@ export function EnquiriesManagementView({
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
                   placeholder="Record internal routing or followup reminder..."
-                  className="flex-1 px-3 py-1.5 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="flex-1 px-3 py-1.5 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
                 <Button variant="outline" size="sm" onClick={handleSaveNotes} className="text-xs">
                   Save Notes

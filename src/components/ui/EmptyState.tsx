@@ -25,7 +25,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card/40 p-8 text-center sm:p-12',
+        'flex flex-col items-center justify-center rounded border border-dashed border-border bg-card/40 p-8 text-center sm:p-12 font-sans',
         className
       )}
       {...props}
@@ -35,7 +35,7 @@ export function EmptyState({
           {icon}
         </div>
       )}
-      <h3 className="font-serif text-lg font-bold text-foreground sm:text-xl">
+      <h3 className="font-serif text-h3 font-semibold text-foreground">
         {title}
       </h3>
       {description && (

@@ -134,7 +134,7 @@ export function AdministratorManagement() {
             ]}
           />
 
-          <div className="rounded-lg border border-border/60 bg-muted/40 p-3 text-xs text-muted-foreground flex gap-2">
+          <div className="rounded border border-border/60 bg-muted/40 p-3 text-xs text-muted-foreground flex gap-2">
             <ShieldAlert className="h-4 w-4 shrink-0 text-amber-500 mt-0.5" />
             <p>
               Assigning <strong>{ROLE_LABELS[role]}</strong> grants access according to the system RBAC matrix. Actions are logged to the immutable audit ledger.

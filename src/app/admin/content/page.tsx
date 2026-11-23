@@ -94,7 +94,7 @@ export default async function AdminContentPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Website Governance & Publishing
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -115,17 +115,17 @@ export default async function AdminContentPage() {
               <Card className="h-full border border-border/80 hover:border-primary/50 transition-all hover:shadow-md bg-card flex flex-col justify-between p-5">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="p-2.5 rounded-lg bg-primary/10 text-primary group-hover:scale-105 transition-transform">
+                    <span className="p-2.5 rounded bg-primary/10 text-primary group-hover:scale-105 transition-transform">
                       <Icon className="h-5 w-5" />
                     </span>
                     <Badge
                       variant={sec.badgeVariant || 'outline'}
-                      className="text-[10px] font-mono"
+                      className="text-xs font-mono"
                     >
                       {sec.status}
                     </Badge>
                   </div>
-                  <h3 className="font-serif text-base font-bold text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="font-sans text-base font-bold text-foreground group-hover:text-primary transition-colors">
                     {sec.title}
                   </h3>
                   <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
@@ -134,7 +134,7 @@ export default async function AdminContentPage() {
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs">
-                  <span className="font-mono text-[11px] text-muted-foreground">
+                  <span className="font-mono text-xs text-muted-foreground">
                     {sec.stat}
                   </span>
                   <span className="text-primary flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">

@@ -87,7 +87,7 @@ export function CustomersManagementTable({
                 placeholder="Search patrons by name, email, or city..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               />
             </div>
 
@@ -95,7 +95,7 @@ export function CustomersManagementTable({
               value={audienceFilter}
               onChange={(e) => setAudienceFilter(e.target.value)}
               aria-label="Filter Patrons"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Patrons</option>
               <option value="repeat">Repeat Purchasers (&gt;1 order)</option>
@@ -118,7 +118,7 @@ export function CustomersManagementTable({
           <span>
             Registered Patrons: <strong className="text-foreground">{filteredCustomers.length}</strong>
           </span>
-          <span className="font-mono text-[11px]">Strict Data Privacy Standard Active</span>
+          <span className="font-mono text-xs">Strict Data Privacy Standard Active</span>
         </div>
       </Card>
 
@@ -126,7 +126,7 @@ export function CustomersManagementTable({
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Patron Name</th>
                 <th className="py-3 px-4">Contact Coordinates</th>
@@ -151,11 +151,11 @@ export function CustomersManagementTable({
                     <td className="py-3 px-4">
                       <Link
                         href={`/admin/customers/${c.id}`}
-                        className="font-serif font-bold text-foreground text-sm hover:text-primary transition-colors block"
+                        className="font-sans font-bold text-foreground text-sm hover:text-primary transition-colors block"
                       >
                         {c.name}
                       </Link>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         Last order: {new Date(c.lastOrderDate).toLocaleDateString()}
                       </span>
                     </td>
@@ -163,7 +163,7 @@ export function CustomersManagementTable({
                     {/* Contact Coordinates */}
                     <td className="py-3 px-4">
                       <div className="text-foreground">{c.email}</div>
-                      <div className="font-mono text-[10px] text-muted-foreground">{c.phone}</div>
+                      <div className="font-mono text-xs text-muted-foreground">{c.phone}</div>
                     </td>
 
                     {/* Location */}
@@ -177,7 +177,7 @@ export function CustomersManagementTable({
                     </td>
 
                     {/* Lifetime Spend */}
-                    <td className="py-3 px-4 font-serif font-bold text-primary text-sm">
+                    <td className="py-3 px-4 font-sans font-bold text-primary text-sm">
                       {naira(c.totalSpend)}
                     </td>
 
@@ -185,7 +185,7 @@ export function CustomersManagementTable({
                     <td className="py-3 px-4">
                       <Badge
                         variant={c.isNewsletterSubscribed ? 'secondary' : 'outline'}
-                        className="text-[10px]"
+                        className="text-xs"
                       >
                         {c.isNewsletterSubscribed ? 'Newsletter Subscriber' : 'Store Purchaser'}
                       </Badge>

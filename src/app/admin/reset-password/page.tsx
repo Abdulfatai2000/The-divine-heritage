@@ -73,7 +73,7 @@ export default function AdminResetPasswordPage() {
               {SITE_CONFIG.name}
             </span>
           </Link>
-          <p className="text-xs font-serif tracking-widest text-heritage-gold-400 uppercase font-semibold">
+          <p className="text-xs font-sans tracking-widest text-heritage-gold-400 uppercase font-semibold">
             Establish Credentials
           </p>
         </div>

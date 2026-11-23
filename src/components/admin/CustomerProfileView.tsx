@@ -44,7 +44,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
             <h1 className="font-serif text-xl font-bold text-foreground">
               {customer.name}
             </h1>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Patron Profile &bull; ID: <span className="font-mono">{customer.id}</span>
             </p>
           </div>
@@ -69,7 +69,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
               {naira(customer.totalSpend)}
             </CardTitle>
           </CardHeader>
-          <CardContent className="pt-0 text-[11px] text-muted-foreground">
+          <CardContent className="pt-0 text-xs text-muted-foreground">
             Cumulative store purchases
           </CardContent>
         </Card>
@@ -83,7 +83,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
               {customer.totalOrders}
             </CardTitle>
           </CardHeader>
-          <CardContent className="pt-0 text-[11px] text-muted-foreground">
+          <CardContent className="pt-0 text-xs text-muted-foreground">
             Successful checkouts
           </CardContent>
         </Card>
@@ -97,7 +97,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
               {naira(avgOrderValue)}
             </CardTitle>
           </CardHeader>
-          <CardContent className="pt-0 text-[11px] text-muted-foreground">
+          <CardContent className="pt-0 text-xs text-muted-foreground">
             Per checkout average
           </CardContent>
         </Card>
@@ -108,7 +108,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
         <div className="space-y-6">
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <User className="h-4 w-4 text-primary" />
                 Contact Coordinates
               </CardTitle>
@@ -117,7 +117,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 <div>
-                  <span className="text-muted-foreground block text-[10px]">Email Address</span>
+                  <span className="text-muted-foreground block text-xs">Email Address</span>
                   <a href={`mailto:${customer.email}`} className="text-primary hover:underline font-medium">
                     {customer.email}
                   </a>
@@ -127,7 +127,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
               <div className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 <div>
-                  <span className="text-muted-foreground block text-[10px]">Telephone</span>
+                  <span className="text-muted-foreground block text-xs">Telephone</span>
                   <span className="font-mono text-foreground">{customer.phone}</span>
                 </div>
               </div>
@@ -135,7 +135,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
               <div className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 <div>
-                  <span className="text-muted-foreground block text-[10px]">Primary City</span>
+                  <span className="text-muted-foreground block text-xs">Primary City</span>
                   <span className="text-foreground">{customer.city}</span>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
         <div className="lg:col-span-2 space-y-6">
           <Card className="border border-border/80 overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <ShoppingBag className="h-4 w-4 text-primary" />
                 Order Transaction History ({orders.length})
               </CardTitle>
@@ -155,7 +155,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-muted/40 border-y border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+                  <thead className="bg-muted/40 border-y border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
                     <tr>
                       <th className="py-2.5 px-4">Order Ref</th>
                       <th className="py-2.5 px-4">Date</th>
@@ -178,7 +178,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
                           <td className="py-3 px-4 font-mono font-medium text-foreground">
                             {ord.orderReference}
                           </td>
-                          <td className="py-3 px-4 font-mono text-[11px] text-muted-foreground">
+                          <td className="py-3 px-4 font-mono text-xs text-muted-foreground">
                             {new Date(ord.createdAt).toLocaleDateString()}
                           </td>
                           <td className="py-3 px-4 text-muted-foreground">
@@ -190,7 +190,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
                           <td className="py-3 px-4">
                             <Badge
                               variant={ord.orderStatus === 'DELIVERED' ? 'success' : 'secondary'}
-                              className="text-[10px] font-mono"
+                              className="text-xs font-mono"
                             >
                               {ord.orderStatus}
                             </Badge>

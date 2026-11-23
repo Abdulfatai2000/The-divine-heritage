@@ -7,7 +7,7 @@ export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function Container({
   className,
-  size = 'default',
+  size = 'wide',
   children,
   ...props
 }: ContainerProps) {
@@ -27,4 +27,3 @@ export function Container({
     </div>
   );
 }
-

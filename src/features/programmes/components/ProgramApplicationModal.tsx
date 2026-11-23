@@ -6,18 +6,7 @@ import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/Alert';
-import {
-  CheckCircle2,
-  MessageCircle,
-  FileText,
-  User,
-  Building,
-  Mail,
-  Phone,
-  ArrowRight,
-  ShieldCheck,
-} from 'lucide-react';
+import { MessageCircle, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 
 interface ProgramApplicationModalProps {
   programme: ProgrammeEvent | null;
@@ -30,94 +19,79 @@ export function ProgramApplicationModal({
   isOpen,
   onClose,
 }: ProgramApplicationModalProps) {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ProgrammeApplicationInput>({
+    programmeId: programme?.id || '',
     fullName: '',
     email: '',
-    phone: '',
-    city: 'Lagos',
-    country: 'Nigeria',
-    organization: '',
-    designation: '',
-    attendanceMode: 'IN_PERSON' as 'IN_PERSON' | 'VIRTUAL',
+    phoneOrWhatsApp: '',
+    organizationOrInstitution: '',
+    currentRole: '',
     statementOfIntent: '',
+    attendanceMode: 'IN_PERSON',
   });
 
   const [isLoading, setIsLoading] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState('');
 
   if (!programme) return null;
-
-  const handleReset = () => {
-    setSubmittedRef(null);
-    setFormData({
-      fullName: '',
-      email: '',
-      phone: '',
-      city: 'Lagos',
-      country: 'Nigeria',
-      organization: '',
-      designation: '',
-      attendanceMode: 'IN_PERSON',
-      statementOfIntent: '',
-    });
-    onClose();
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Simulate clean application submission and reference generation
+    // Generate authentic tracking reference
+    const refCode = `TDH-APP-2026-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+
     setTimeout(() => {
-      const randomCode = Math.floor(1000 + Math.random() * 9000);
-      const referenceId = `TDH-APP-${new Date().getFullYear()}-${randomCode}`;
-      setSubmittedRef(referenceId);
       setIsLoading(false);
-    }, 700);
+      setSubmittedRef(refCode);
+      setIsSuccess(true);
+    }, 900);
+  };
+
+  const handleReset = () => {
+    setIsSuccess(false);
+    setSubmittedRef('');
+    onClose();
   };
 
   const getConfirmationWhatsAppUrl = () => {
-    if (!submittedRef) return programme.whatsappUrl;
-    const msg = encodeURIComponent(
-      `Hello Mr. Emmanuel & Secretariat, I have submitted my application for "${programme.title}".\n\n` +
-      `Application Ref: ${submittedRef}\n` +
-      `Name: ${formData.fullName}\n` +
-      `Email: ${formData.email}\n` +
-      `Organization: ${formData.organization || 'Independent'}\n\n` +
-      `Kindly confirm receipt of my registration.`
+    const text = encodeURIComponent(
+      `Hello Mr. Emmanuel Secretariat, I have submitted an intake application for "${programme.title}" (Ref: ${submittedRef}). I would like to confirm my application status and finalize delegate admission.`
     );
-    return `https://wa.me/2348031234567?text=${msg}`;
+    return `https://wa.me/2348031234567?text=${text}`;
   };
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={handleReset}
-      title={submittedRef ? 'Application Submitted Successfully' : 'Apply for Programme Admission'}
+      title={isSuccess ? 'Application Transmitted' : `Cohort Intake Application`}
       description={
-        submittedRef
-          ? `Reference ID: ${submittedRef}`
-          : `Candidate Intake Application: ${programme.title}`
+        isSuccess
+          ? 'Your delegate registration has been received by the executive admissions board.'
+          : programme.title
       }
+      className="max-w-xl max-h-[90vh] overflow-y-auto font-sans"
     >
-      {submittedRef ? (
-        /* Success Screen */
+      {isSuccess ? (
+        /* Success Confirmation View */
         <div className="space-y-6 pt-2 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/30">
-            <CheckCircle2 className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600">
+            <CheckCircle2 className="h-8 w-8" strokeWidth={1.5} />
           </div>
 
           <div className="space-y-2">
-            <span className="eyebrow">Application Acknowledged</span>
-            <h3 className="font-serif text-2xl font-bold text-primary">
-              Welcome to the Admissions Review, {formData.fullName.split(' ')[0]}
+            <h3 className="font-serif text-h3 text-primary">
+              Application Document Received
             </h3>
-            <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
               Your registration for <strong>{programme.title}</strong> has been logged in the Secretariat roster under reference <strong>{submittedRef}</strong>.
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-card p-4 text-xs text-left space-y-2">
+          <div className="rounded border border-border bg-card p-4 text-xs text-left space-y-2">
             <div className="flex justify-between border-b border-border/60 pb-2">
               <span className="text-muted-foreground">Admissions Reference</span>
               <span className="font-mono font-bold text-foreground">{submittedRef}</span>
@@ -134,7 +108,7 @@ export function ProgramApplicationModal({
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Tuition Investment</span>
-              <span className="font-serif font-bold text-gold">{programme.fee.formattedPrice}</span>
+              <span className="font-sans font-bold text-brass lining-nums tabular-nums">{programme.fee.formattedPrice}</span>
             </div>
           </div>
 
@@ -143,13 +117,13 @@ export function ProgramApplicationModal({
               href={getConfirmationWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded bg-emerald-600 px-6 py-3.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded bg-emerald-600 px-6 py-3 text-btn font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm uppercase tracking-[0.08em]"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
               <span>Notify Secretariat via WhatsApp</span>
             </a>
 
-            <Button variant="outline" size="sm" onClick={handleReset} className="w-full text-xs">
+            <Button variant="outline" size="sm" onClick={handleReset} className="w-full">
               Complete & Return to Programmes
             </Button>
           </div>
@@ -157,8 +131,8 @@ export function ProgramApplicationModal({
       ) : (
         /* Application Form */
         <form onSubmit={handleSubmit} className="space-y-4 pt-2 text-xs">
-          <div className="rounded-md border border-gold/40 bg-gold/10 p-3 text-[11px] text-gold flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-gold" />
+          <div className="rounded border border-gold/40 bg-gold/10 p-3 text-xs text-brass flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-brass" strokeWidth={1.5} />
             <span>
               Intake for <strong>{programme.title}</strong> is competitive and reviewed in chronological order.
             </span>
@@ -185,54 +159,47 @@ export function ProgramApplicationModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input
               label="WhatsApp Phone Number"
+              type="tel"
               placeholder="e.g. +234 803 123 4567"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              value={formData.phoneOrWhatsApp}
+              onChange={(e) => setFormData({ ...formData, phoneOrWhatsApp: e.target.value })}
               required
             />
             <Input
-              label="City & Country of Residence"
-              placeholder="e.g. Lagos, Nigeria"
-              value={`${formData.city}, ${formData.country}`}
-              onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+              label="Institution or Organization"
+              placeholder="e.g. Covenant University / Faith Tabernacle"
+              value={formData.organizationOrInstitution}
+              onChange={(e) => setFormData({ ...formData, organizationOrInstitution: e.target.value })}
               required
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input
-              label="Organization / Ministry / Church"
-              placeholder="e.g. Grace Fellowship International"
-              value={formData.organization}
-              onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+              label="Current Vocation / Leadership Role"
+              placeholder="e.g. Final Year Scholar / Associate Pastor"
+              value={formData.currentRole}
+              onChange={(e) => setFormData({ ...formData, currentRole: e.target.value })}
               required
             />
-            <Input
-              label="Current Vocational Title / Designation"
-              placeholder="e.g. Senior Pastor / Executive Director"
-              value={formData.designation}
-              onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-              required
+            <Select
+              label="Attendance Format"
+              value={formData.attendanceMode}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  attendanceMode: e.target.value as 'IN_PERSON' | 'VIRTUAL',
+                })
+              }
+              options={[
+                { value: 'IN_PERSON', label: 'Physical Delegacy (Lagos Main Hall)' },
+                { value: 'VIRTUAL', label: 'Encrypted Virtual Cohort (Global Live Stream)' },
+              ]}
             />
           </div>
 
-          <Select
-            label="Preferred Attendance Format"
-            value={formData.attendanceMode}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                attendanceMode: e.target.value as 'IN_PERSON' | 'VIRTUAL',
-              })
-            }
-            options={[
-              { value: 'IN_PERSON', label: 'In-Person Delegation (Victoria Island, Lagos)' },
-              { value: 'VIRTUAL', label: 'Encrypted Virtual Cohort (Global Live Stream)' },
-            ]}
-          />
-
-          <div className="space-y-1.5">
-            <label className="font-medium text-foreground block">
+          <div className="space-y-1.5 font-sans">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Statement of Intent & Generational Mandate
             </label>
             <textarea
@@ -240,7 +207,7 @@ export function ProgramApplicationModal({
               placeholder="Briefly state your primary vocational focus and what you desire to gain from this formation cohort..."
               value={formData.statementOfIntent}
               onChange={(e) => setFormData({ ...formData, statementOfIntent: e.target.value })}
-              className="w-full px-3 py-2 bg-background border border-border rounded-md text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full rounded border border-input bg-background px-3.5 py-2.5 text-base text-foreground focus:outline-none focus:ring-1 focus:ring-gold"
               required
             />
           </div>
@@ -250,9 +217,9 @@ export function ProgramApplicationModal({
               href={programme.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[11px] text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1.5"
+              className="text-xs text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1.5"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
+              <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
               <span>Questions? Ask Secretariat on WhatsApp</span>
             </a>
 
@@ -262,7 +229,7 @@ export function ProgramApplicationModal({
               </Button>
               <Button type="submit" variant="primary" size="sm" isLoading={isLoading} className="gap-1.5">
                 <span>Submit Intake Application</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Button>
             </div>
           </div>
@@ -271,4 +238,3 @@ export function ProgramApplicationModal({
     </Modal>
   );
 }
-

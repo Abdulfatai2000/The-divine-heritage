@@ -83,7 +83,7 @@ export function HomepageCmsForm({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+            <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
               CMS Editor
             </span>
             <span className="text-border">|</span>
@@ -118,7 +118,7 @@ export function HomepageCmsForm({
 
       {feedback && (
         <div
-          className={`p-3.5 rounded-lg border text-xs flex items-center justify-between ${
+          className={`p-3.5 rounded border text-xs flex items-center justify-between ${
             feedback.type === 'success'
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
               : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
@@ -144,7 +144,7 @@ export function HomepageCmsForm({
           {/* Top Banner Notice */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <Megaphone className="h-4 w-4 text-primary" />
                 Site-Wide Announcement Banner
               </CardTitle>
@@ -158,9 +158,9 @@ export function HomepageCmsForm({
                   value={formData.bannerNotice || ''}
                   onChange={handleChange}
                   placeholder="e.g. Pre-orders for Final Year Chronicles (Hardcover & Digital) are now open."
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Displays in the golden announcement strip across top of the public website. Leave empty to hide.
                 </p>
               </div>
@@ -170,7 +170,7 @@ export function HomepageCmsForm({
           {/* Hero Section Copy */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <Home className="h-4 w-4 text-primary" />
                 Hero Section Copy & Positioning
               </CardTitle>
@@ -185,7 +185,7 @@ export function HomepageCmsForm({
                   onChange={handleChange}
                   placeholder="THE DIVINE HERITAGE"
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-wider text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-wider text-xs"
                 />
               </div>
 
@@ -198,7 +198,7 @@ export function HomepageCmsForm({
                   onChange={handleChange}
                   placeholder="Architecting Generational Legacy & Divine Purpose"
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-serif text-sm font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-sans text-sm font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -210,7 +210,7 @@ export function HomepageCmsForm({
                   onChange={handleChange}
                   rows={3}
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
             </CardContent>
@@ -219,7 +219,7 @@ export function HomepageCmsForm({
           {/* Central Featured Quote */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <Quote className="h-4 w-4 text-primary" />
                 Featured Editorial Statement / Quote
               </CardTitle>
@@ -233,7 +233,7 @@ export function HomepageCmsForm({
                   onChange={handleChange}
                   rows={3}
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md italic text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded italic text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 
@@ -246,7 +246,7 @@ export function HomepageCmsForm({
                   onChange={handleChange}
                   placeholder="Mr Emmanuel"
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
             </CardContent>
@@ -258,7 +258,7 @@ export function HomepageCmsForm({
           {/* Featured Flagship Book */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-primary" />
                 Flagship Book Spotlight
               </CardTitle>
@@ -270,7 +270,7 @@ export function HomepageCmsForm({
                   name="featuredBookSlug"
                   value={formData.featuredBookSlug}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 >
                   {availableBooks.map((b) => (
                     <option key={b.slug} value={b.slug}>
@@ -278,7 +278,7 @@ export function HomepageCmsForm({
                     </option>
                   ))}
                 </select>
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Rendered prominently in the Hero 3D Book Presentation and direct pre-order CTA.
                 </p>
               </div>
@@ -288,13 +288,13 @@ export function HomepageCmsForm({
           {/* Featured Works Checklist */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <Briefcase className="h-4 w-4 text-primary" />
                 Featured Creative Works
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-xs">
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Select projects to appear in the Homepage Selected Works carousel:
               </p>
               <div className="space-y-2">
@@ -303,7 +303,7 @@ export function HomepageCmsForm({
                   return (
                     <label
                       key={w.slug}
-                      className="flex items-center gap-2.5 p-2 rounded-lg border border-border/60 hover:bg-muted/30 cursor-pointer transition-colors"
+                      className="flex items-center gap-2.5 p-2 rounded border border-border/60 hover:bg-muted/30 cursor-pointer transition-colors"
                     >
                       <input
                         type="checkbox"
@@ -313,7 +313,7 @@ export function HomepageCmsForm({
                       />
                       <div className="space-y-0.5">
                         <span className="font-medium text-foreground block">{w.title}</span>
-                        <span className="text-[10px] text-muted-foreground">{w.category}</span>
+                        <span className="text-xs text-muted-foreground">{w.category}</span>
                       </div>
                     </label>
                   );

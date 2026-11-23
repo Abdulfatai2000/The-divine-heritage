@@ -19,7 +19,7 @@ export default async function AdminOrdersPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Store Operations & Fulfilment
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -44,7 +44,7 @@ export default async function AdminOrdersPage() {
             <div className="text-2xl font-bold font-serif text-primary">
               {naira(metrics.totalRevenue)}
             </div>
-            <p className="text-[11px] text-muted-foreground">From verified Paystack payments</p>
+            <p className="text-xs text-muted-foreground">From verified Paystack payments</p>
           </CardContent>
         </Card>
 
@@ -59,7 +59,7 @@ export default async function AdminOrdersPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {metrics.totalOrders}
             </div>
-            <p className="text-[11px] text-muted-foreground">Customer orders logged</p>
+            <p className="text-xs text-muted-foreground">Customer orders logged</p>
           </CardContent>
         </Card>
 
@@ -74,7 +74,7 @@ export default async function AdminOrdersPage() {
             <div className="text-2xl font-bold font-serif text-amber-500">
               {metrics.pendingOrders}
             </div>
-            <p className="text-[11px] text-muted-foreground">Confirmed / In packing</p>
+            <p className="text-xs text-muted-foreground">Confirmed / In packing</p>
           </CardContent>
         </Card>
 
@@ -89,7 +89,7 @@ export default async function AdminOrdersPage() {
             <div className="text-2xl font-bold font-serif text-emerald-500">
               {metrics.fulfilledOrders}
             </div>
-            <p className="text-[11px] text-muted-foreground">Successfully delivered</p>
+            <p className="text-xs text-muted-foreground">Successfully delivered</p>
           </CardContent>
         </Card>
       </div>

@@ -134,7 +134,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
             <h1 className="font-mono text-xl font-bold text-foreground">
               {order.orderReference}
             </h1>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Placed on {new Date(order.createdAt).toLocaleString()} &bull; Gateway Ref:{' '}
               <span className="font-mono">{order.paymentReference}</span>
             </p>
@@ -173,7 +173,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
 
       {feedback && (
         <div
-          className={`p-3.5 rounded-lg border text-xs flex items-center justify-between ${
+          className={`p-3.5 rounded border text-xs flex items-center justify-between ${
             feedback.type === 'success'
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
               : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
@@ -192,7 +192,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
           {/* Order Items Table */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <Package className="h-4 w-4 text-primary" />
                 Purchased Publications & Resources
               </CardTitle>
@@ -200,7 +200,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-muted/40 border-y border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+                  <thead className="bg-muted/40 border-y border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
                     <tr>
                       <th className="py-2.5 px-4">Item</th>
                       <th className="py-2.5 px-4">Type</th>
@@ -216,7 +216,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                           {item.productTitle}
                         </td>
                         <td className="py-3 px-4">
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="text-xs">
                             {item.productType}
                           </Badge>
                         </td>
@@ -247,7 +247,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                     <span className="font-mono">- {naira(order.discountAmount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-sm font-bold font-serif text-foreground pt-2 border-t border-border/60">
+                <div className="flex justify-between text-sm font-bold font-sans text-foreground pt-2 border-t border-border/60">
                   <span>Total Amount Billed</span>
                   <span className="text-primary">{naira(order.totalAmount)}</span>
                 </div>
@@ -259,28 +259,28 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <Card className="border border-border/80">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-serif flex items-center gap-2">
+                <CardTitle className="text-sm font-sans flex items-center gap-2">
                   <User className="h-4 w-4 text-primary" />
                   Patron Information
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Full Name</span>
+                  <span className="text-muted-foreground block text-xs">Full Name</span>
                   <span className="font-semibold text-foreground">{order.customerName}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Email Address</span>
+                  <span className="text-muted-foreground block text-xs">Email Address</span>
                   <a href={`mailto:${order.customerEmail}`} className="text-primary hover:underline">
                     {order.customerEmail}
                   </a>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Phone Number</span>
+                  <span className="text-muted-foreground block text-xs">Phone Number</span>
                   <span className="font-mono text-foreground">{order.customerPhone}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Payment Method</span>
+                  <span className="text-muted-foreground block text-xs">Payment Method</span>
                   <span className="text-foreground">{order.paymentMethod}</span>
                 </div>
               </CardContent>
@@ -288,29 +288,29 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
 
             <Card className="border border-border/80">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-serif flex items-center gap-2">
+                <CardTitle className="text-sm font-sans flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-primary" />
                   Delivery Destination
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Street Address</span>
+                  <span className="text-muted-foreground block text-xs">Street Address</span>
                   <span className="text-foreground font-medium">{order.shippingAddress.street}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">City & State</span>
+                  <span className="text-muted-foreground block text-xs">City & State</span>
                   <span className="text-foreground">
                     {order.shippingAddress.city}, {order.shippingAddress.state}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Country</span>
+                  <span className="text-muted-foreground block text-xs">Country</span>
                   <span className="text-foreground">{order.shippingAddress.country}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[11px]">Shipping Zone</span>
-                  <Badge variant="outline" className="text-[10px] mt-0.5">
+                  <span className="text-muted-foreground block text-xs">Shipping Zone</span>
+                  <Badge variant="outline" className="text-xs mt-0.5">
                     {order.shippingZone}
                   </Badge>
                 </div>
@@ -321,7 +321,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
           {/* Audit Timeline */}
           <Card className="border border-border/80">
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-serif flex items-center gap-2">
+              <CardTitle className="text-sm font-sans flex items-center gap-2">
                 <Clock className="h-4 w-4 text-primary" />
                 Order Audit Trail & History
               </CardTitle>
@@ -335,15 +335,15 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                   <span className="absolute -left-1.5 top-0.5 h-3 w-3 rounded-full bg-primary/20 border-2 border-primary" />
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold font-mono text-foreground text-[11px]">
+                      <span className="font-semibold font-mono text-foreground text-xs">
                         {event.status}
                       </span>
-                      <span className="text-[10px] text-muted-foreground font-mono">
+                      <span className="text-xs text-muted-foreground font-mono">
                         {new Date(event.timestamp).toLocaleString()}
                       </span>
                     </div>
                     <p className="text-muted-foreground">{event.note}</p>
-                    <span className="text-[10px] text-muted-foreground/70 block">
+                    <span className="text-xs text-muted-foreground/70 block">
                       Actor: {event.actor}
                     </span>
                   </div>
@@ -358,21 +358,21 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
           {/* Status Transition Control */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <RotateCcw className="h-4 w-4 text-primary" />
                 Status Transition
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-xs">
               <div>
-                <span className="text-muted-foreground block text-[11px]">Current Status</span>
+                <span className="text-muted-foreground block text-xs">Current Status</span>
                 <Badge variant="secondary" className="font-mono text-xs mt-1">
                   {order.orderStatus}
                 </Badge>
               </div>
 
               {allowedNextStatuses.length === 0 ? (
-                <p className="text-muted-foreground text-[11px]">
+                <p className="text-muted-foreground text-xs">
                   This order is in a terminal state ({order.orderStatus}). No further transitions permitted.
                 </p>
               ) : (
@@ -383,7 +383,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                       value={selectedNextStatus}
                       onChange={(e) => setSelectedNextStatus(e.target.value as OrderStatus)}
                       required
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                      className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                     >
                       <option value="">Select next status...</option>
                       {allowedNextStatuses.map((st) => (
@@ -401,7 +401,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                       onChange={(e) => setTransitionNote(e.target.value)}
                       placeholder="e.g. Dispatched with courier manifest..."
                       rows={2}
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                      className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                     />
                   </div>
 
@@ -422,7 +422,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
           {/* Courier & Logistics Tracking */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <Truck className="h-4 w-4 text-primary" />
                 Logistics & Dispatch
               </CardTitle>
@@ -434,7 +434,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                   <select
                     value={courierName}
                     onChange={(e) => setCourierName(e.target.value)}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   >
                     <option value="GIG Logistics">GIG Logistics</option>
                     <option value="DHL Express">DHL Express</option>
@@ -450,7 +450,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                     value={trackingNumber}
                     onChange={(e) => setTrackingNumber(e.target.value)}
                     placeholder="e.g. GIG-LOS-10293"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
 
@@ -461,7 +461,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                     onChange={(e) => setAdminNotes(e.target.value)}
                     placeholder="Packaging instructions, special requests..."
                     rows={3}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
 

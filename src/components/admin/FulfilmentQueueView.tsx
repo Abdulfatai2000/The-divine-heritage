@@ -75,7 +75,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -101,7 +101,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
         <Card className="border border-border/80 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
                 <tr>
                   <th className="py-3 px-4">Order Ref</th>
                   <th className="py-3 px-4">Customer & Destination</th>
@@ -127,7 +127,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
 
                       <td className="py-3 px-4">
                         <div className="font-medium text-foreground">{ord.customerName}</div>
-                        <div className="text-[11px] text-muted-foreground flex items-center gap-1">
+                        <div className="text-xs text-muted-foreground flex items-center gap-1">
                           <MapPin className="h-3 w-3" />
                           <span>
                             {ord.shippingAddress.city}, {ord.shippingAddress.state}
@@ -138,7 +138,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
                       <td className="py-3 px-4">
                         <div className="space-y-0.5">
                           {ord.items.map((it, idx) => (
-                            <div key={idx} className="text-[11px] text-foreground">
+                            <div key={idx} className="text-xs text-foreground">
                               <span className="font-mono font-semibold">{it.quantity}x</span>{' '}
                               {it.productTitle}
                             </div>
@@ -147,13 +147,13 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
                       </td>
 
                       <td className="py-3 px-4">
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-xs">
                           {ord.shippingZone}
                         </Badge>
                       </td>
 
                       <td className="py-3 px-4">
-                        <Badge variant="warning" className="font-mono text-[10px]">
+                        <Badge variant="warning" className="font-mono text-xs">
                           {ord.orderStatus}
                         </Badge>
                       </td>
@@ -197,7 +197,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
         <Card className="border border-border/80 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
                 <tr>
                   <th className="py-3 px-4">Order Ref</th>
                   <th className="py-3 px-4">Customer</th>
@@ -230,7 +230,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
                         {ord.trackingNumber || 'Pending'}
                       </td>
                       <td className="py-3 px-4">
-                        <Badge variant="secondary" className="font-mono text-[10px]">
+                        <Badge variant="secondary" className="font-mono text-xs">
                           SHIPPED
                         </Badge>
                       </td>
@@ -253,9 +253,9 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
       {/* Dispatch Modal */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-card border border-border rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-card border border-border rounded max-w-lg w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-serif font-bold text-base text-foreground">
+              <h3 className="font-sans font-bold text-base text-foreground">
                 Dispatch Order: {selectedOrder.orderReference}
               </h3>
               <button
@@ -267,7 +267,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 bg-muted/20 rounded-lg space-y-1">
+              <div className="p-3 bg-muted/20 rounded space-y-1">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Customer:</span>
                   <span className="font-semibold text-foreground">{selectedOrder.customerName}</span>
@@ -285,7 +285,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
                 <select
                   value={courierInput}
                   onChange={(e) => setCourierInput(e.target.value)}
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 >
                   <option value="GIG Logistics">GIG Logistics</option>
                   <option value="DHL Express">DHL Express</option>
@@ -302,7 +302,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
                   onChange={(e) => setTrackingInput(e.target.value)}
                   placeholder="e.g. GIG-LOS-99821"
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
             </div>

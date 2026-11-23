@@ -42,45 +42,62 @@ export const colors = {
       400: '#E4D8C1',
     },
   },
-  // Semantic Colors mapped to CSS variables
+  // Semantic Colors mapped to CSS variables (supports opacity modifiers)
   semantic: {
-    background: 'hsl(var(--background))',
-    foreground: 'hsl(var(--foreground))',
-    card: 'hsl(var(--card))',
-    cardForeground: 'hsl(var(--card-foreground))',
-    popover: 'hsl(var(--popover))',
-    popoverForeground: 'hsl(var(--popover-foreground))',
-    primary: 'hsl(var(--primary))',
-    primaryForeground: 'hsl(var(--primary-foreground))',
-    primaryHover: 'hsl(var(--primary-hover))',
-    secondary: 'hsl(var(--secondary))',
-    secondaryForeground: 'hsl(var(--secondary-foreground))',
-    muted: 'hsl(var(--muted))',
-    mutedForeground: 'hsl(var(--muted-foreground))',
-    accent: 'hsl(var(--accent))',
-    accentForeground: 'hsl(var(--accent-foreground))',
-    destructive: 'hsl(var(--destructive))',
-    destructiveForeground: 'hsl(var(--destructive-foreground))',
-    border: 'hsl(var(--border))',
-    input: 'hsl(var(--input))',
-    ring: 'hsl(var(--ring))',
+    background: 'var(--background)',
+    foreground: 'var(--foreground)',
+    card: 'var(--card)',
+    cardForeground: 'var(--card-foreground)',
+    popover: 'var(--popover)',
+    popoverForeground: 'var(--popover-foreground)',
+    primary: 'var(--primary)',
+    primaryForeground: 'var(--primary-foreground)',
+    primaryHover: 'var(--primary-hover)',
+    secondary: 'var(--secondary)',
+    secondaryForeground: 'var(--secondary-foreground)',
+    muted: 'var(--muted)',
+    mutedForeground: 'var(--muted-foreground)',
+    accent: 'var(--accent)',
+    accentForeground: 'var(--accent-foreground)',
+    destructive: 'var(--destructive)',
+    destructiveForeground: 'var(--destructive-foreground)',
+    border: 'var(--border)',
+    input: 'var(--input)',
+    ring: 'var(--ring)',
+    gold: 'var(--gold)',
+    goldSoft: 'var(--gold-soft)',
+    brass: 'var(--brass)', // Deep brass (#86611D): AA contrast on cream/white backgrounds
+    ink: 'var(--ink)',
+    inkForeground: 'var(--ink-foreground)',
   },
 } as const;
 
 export const typography = {
   fonts: {
-    sans: 'var(--font-sans), Manrope, system-ui, sans-serif', // Manrope: UI controls, body text
-    serif: 'var(--font-serif), "Cormorant Garamond", Georgia, serif', // Cormorant Garamond: Display & Editorial
-    editorial: 'var(--font-serif), "Cormorant Garamond", Georgia, serif', // Editorial hierarchy
+    sans: 'var(--font-sans), Inter, system-ui, sans-serif', // Inter: UI controls, body text, forms, buttons
+    serif: 'var(--font-serif), "Playfair Display", Georgia, serif', // Playfair Display: Headings, pull-quotes, prices
+    editorial: 'var(--font-editorial, var(--font-serif)), "Playfair Display", Georgia, serif',
+    reading: 'var(--font-reading), Lora, Georgia, serif', // Lora: Long-form article reading (/writing/[slug])
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
   },
   sizes: {
-    '2xs': ['0.625rem', { lineHeight: '0.875rem' }],
-    xs: ['0.75rem', { lineHeight: '1rem' }],
-    sm: ['0.875rem', { lineHeight: '1.25rem' }],
-    base: ['1rem', { lineHeight: '1.5rem' }],
-    lg: ['1.125rem', { lineHeight: '1.75rem' }],
-    xl: ['1.25rem', { lineHeight: '1.75rem' }],
+    display: ['clamp(2.5rem, 5.5vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }], // Hero only, max 72px
+    h1: ['clamp(2.25rem, 4.5vw, 3.5rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }], // Page titles
+    h2: ['clamp(1.875rem, 3.5vw, 2.75rem)', { lineHeight: '1.18', letterSpacing: '-0.015em' }], // Section titles
+    h3: ['clamp(1.375rem, 2vw, 1.75rem)', { lineHeight: '1.25', letterSpacing: '-0.01em' }], // Card titles
+    lead: ['clamp(1.125rem, 1.5vw, 1.25rem)', { lineHeight: '1.6', letterSpacing: '0' }],
+    body: ['clamp(1rem, 0.5vw + 0.9rem, 1.0625rem)', { lineHeight: '1.65', letterSpacing: '0' }], // 16px mobile, 17px desktop
+    'article-body': ['clamp(1.125rem, 1.2vw, 1.25rem)', { lineHeight: '1.7', letterSpacing: '0' }], // Max 65ch
+    caption: ['0.875rem', { lineHeight: '1.5', letterSpacing: '0' }], // Minimum 14px for any readable text
+    eyebrow: ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.2em' }], // 12px uppercase
+    btn: ['0.8125rem', { lineHeight: '1', letterSpacing: '0.08em' }], // 13px uppercase button text
+    input: ['1rem', { lineHeight: '1.5', letterSpacing: '0' }], // 16px minimum to prevent iOS zoom
+    // Backward-compatible scale entries
+    xs: ['0.75rem', { lineHeight: '1rem' }], // 12px minimum
+    sm: ['0.875rem', { lineHeight: '1.25rem' }], // 14px
+    base: ['1rem', { lineHeight: '1.65rem' }], // 16px
+    lg: ['1.125rem', { lineHeight: '1.75rem' }], // 18px
+    xl: ['1.25rem', { lineHeight: '1.75rem' }], // 20px
     '2xl': ['1.5rem', { lineHeight: '2rem' }],
     '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
     '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
@@ -92,15 +109,14 @@ export const typography = {
     medium: '500',
     semibold: '600',
     bold: '700',
-    extrabold: '800',
   },
   tracking: {
-    tighter: '-0.05em',
-    tight: '-0.025em',
+    tighter: '-0.02em',
+    tight: '-0.015em',
     normal: '0',
     wide: '0.025em',
-    wider: '0.05em',
-    widest: '0.1em',
+    wider: '0.08em',
+    widest: '0.2em',
     brand: '0.25em',
   },
 } as const;
@@ -116,21 +132,27 @@ export const spacing = {
   '4xl': '6rem', // 96px
 } as const;
 
+/**
+ * BORDER RADIUS TOKENS
+ * Single rule across the application:
+ * - Base radius is strictly 2px for all buttons, inputs, selects, textareas, cards, modals, alerts, and dropdowns.
+ * - 0px for book covers, photos, portfolio images.
+ * - 9999px (full) strictly for badges/pills, cart count bubbles, and avatars.
+ */
 export const radii = {
-  none: '0',
-  sm: 'calc(var(--radius) - 4px)', // 4px
-  md: 'calc(var(--radius) - 2px)', // 6px
-  lg: 'var(--radius)', // 8px
-  xl: 'calc(var(--radius) + 4px)', // 12px
-  '2xl': 'calc(var(--radius) + 8px)', // 16px
+  none: '0px',
+  sm: 'var(--radius)', // 2px
+  md: 'var(--radius)', // 2px
+  lg: 'var(--radius)', // 2px
+  xl: 'var(--radius)', // 2px
+  '2xl': 'var(--radius)', // 2px
   full: '9999px',
 } as const;
 
 export const shadows = {
   subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
   card: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
-  elevated: '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
-  goldGlow: '0 0 20px -3px rgba(197, 160, 89, 0.25)',
+  book: 'var(--shadow-book)',
 } as const;
 
 export const containers = {
@@ -147,10 +169,3 @@ export const breakpoints = {
   xl: '1280px', // Desktops
   '2xl': '1536px', // Large screens
 } as const;
-
-export const transitions = {
-  fast: '150ms cubic-bezier(0.4, 0, 0.2, 1)',
-  normal: '200ms cubic-bezier(0.4, 0, 0.2, 1)',
-  slow: '300ms cubic-bezier(0.4, 0, 0.2, 1)',
-} as const;
-

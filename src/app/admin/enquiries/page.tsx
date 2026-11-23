@@ -19,7 +19,7 @@ export default async function AdminEnquiriesPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Official Communications Desk
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -44,7 +44,7 @@ export default async function AdminEnquiriesPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {enquiries.length}
             </div>
-            <p className="text-[11px] text-muted-foreground">Logged communications</p>
+            <p className="text-xs text-muted-foreground">Logged communications</p>
           </CardContent>
         </Card>
 
@@ -59,7 +59,7 @@ export default async function AdminEnquiriesPage() {
             <div className="text-2xl font-bold font-serif text-amber-500">
               {newCount}
             </div>
-            <p className="text-[11px] text-muted-foreground">Awaiting initial review</p>
+            <p className="text-xs text-muted-foreground">Awaiting initial review</p>
           </CardContent>
         </Card>
 
@@ -74,7 +74,7 @@ export default async function AdminEnquiriesPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {inProgressCount}
             </div>
-            <p className="text-[11px] text-muted-foreground">Active email threads</p>
+            <p className="text-xs text-muted-foreground">Active email threads</p>
           </CardContent>
         </Card>
 
@@ -89,7 +89,7 @@ export default async function AdminEnquiriesPage() {
             <div className="text-2xl font-bold font-serif text-emerald-500">
               {resolvedCount}
             </div>
-            <p className="text-[11px] text-muted-foreground">Completed correspondence</p>
+            <p className="text-xs text-muted-foreground">Completed correspondence</p>
           </CardContent>
         </Card>
       </div>

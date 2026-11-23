@@ -133,7 +133,7 @@ export function DiscountsManagementView({
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -155,7 +155,7 @@ export function DiscountsManagementView({
                 placeholder="Search discount code (e.g. WELCOME10)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary uppercase text-foreground"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary uppercase text-foreground"
               />
             </div>
 
@@ -163,7 +163,7 @@ export function DiscountsManagementView({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by Status"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Promotions</option>
               <option value="active">Active Codes</option>
@@ -186,7 +186,7 @@ export function DiscountsManagementView({
           <span>
             Configured Codes: <strong className="text-foreground">{filteredDiscounts.length}</strong>
           </span>
-          <span className="font-mono text-[11px]">Applied During Server-Side Checkout</span>
+          <span className="font-mono text-xs">Applied During Server-Side Checkout</span>
         </div>
       </Card>
 
@@ -194,7 +194,7 @@ export function DiscountsManagementView({
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Coupon Code</th>
                 <th className="py-3 px-4">Discount Value</th>
@@ -226,7 +226,7 @@ export function DiscountsManagementView({
                     </td>
 
                     {/* Value */}
-                    <td className="py-3 px-4 font-serif font-bold text-primary text-sm">
+                    <td className="py-3 px-4 font-sans font-bold text-primary text-sm">
                       {d.type === 'PERCENTAGE' ? `${d.value}% OFF` : `${naira(d.value)} OFF`}
                     </td>
 
@@ -245,7 +245,7 @@ export function DiscountsManagementView({
                     </td>
 
                     {/* Validity Period */}
-                    <td className="py-3 px-4 font-mono text-[11px] text-muted-foreground">
+                    <td className="py-3 px-4 font-mono text-xs text-muted-foreground">
                       {d.expiresAt ? (
                         <span>Expires {new Date(d.expiresAt).toLocaleDateString()}</span>
                       ) : (
@@ -261,7 +261,7 @@ export function DiscountsManagementView({
                       >
                         <Badge
                           variant={d.isActive ? 'success' : 'outline'}
-                          className="cursor-pointer text-[10px]"
+                          className="cursor-pointer text-xs"
                         >
                           {d.isActive ? 'Active' : 'Paused'}
                         </Badge>
@@ -293,10 +293,10 @@ export function DiscountsManagementView({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
           <form
             onSubmit={handleCreateDiscount}
-            className="bg-card border border-border rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl"
+            className="bg-card border border-border rounded max-w-md w-full p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-serif font-bold text-base text-foreground">
+              <h3 className="font-sans font-bold text-base text-foreground">
                 Create Promotion Coupon
               </h3>
               <button
@@ -319,7 +319,7 @@ export function DiscountsManagementView({
                   }
                   required
                   placeholder="e.g. HERITAGE20"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono uppercase text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-mono uppercase text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 
@@ -334,7 +334,7 @@ export function DiscountsManagementView({
                         type: e.target.value as 'PERCENTAGE' | 'FIXED',
                       }))
                     }
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   >
                     <option value="PERCENTAGE">Percentage (%)</option>
                     <option value="FIXED">Fixed Amount (₦)</option>
@@ -352,7 +352,7 @@ export function DiscountsManagementView({
                     required
                     min="1"
                     placeholder={formData.type === 'PERCENTAGE' ? '10' : '2000'}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
               </div>
@@ -368,7 +368,7 @@ export function DiscountsManagementView({
                     }
                     min="0"
                     placeholder="0"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
 
@@ -382,7 +382,7 @@ export function DiscountsManagementView({
                     }
                     min="1"
                     placeholder="Leave empty for unlimited"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
               </div>
@@ -395,7 +395,7 @@ export function DiscountsManagementView({
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, expiresAt: e.target.value }))
                   }
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
             </div>

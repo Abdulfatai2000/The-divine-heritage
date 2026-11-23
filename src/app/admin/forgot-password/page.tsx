@@ -56,7 +56,7 @@ export default function AdminForgotPasswordPage() {
               {SITE_CONFIG.name}
             </span>
           </Link>
-          <p className="text-xs font-serif tracking-widest text-heritage-gold-400 uppercase font-semibold">
+          <p className="text-xs font-sans tracking-widest text-heritage-gold-400 uppercase font-semibold">
             Administrative Recovery
           </p>
         </div>
@@ -77,9 +77,9 @@ export default function AdminForgotPasswordPage() {
                 </Alert>
 
                 {debugToken && (
-                  <div className="rounded-lg border border-heritage-gold-500/30 bg-heritage-gold-500/10 p-3 text-xs">
+                  <div className="rounded border border-heritage-gold-500/30 bg-heritage-gold-500/10 p-3 text-xs">
                     <p className="font-semibold text-heritage-gold-400">Development Inspection Token:</p>
-                    <p className="mt-1 font-mono break-all text-[11px] text-muted-foreground">
+                    <p className="mt-1 font-mono break-all text-xs text-muted-foreground">
                       {debugToken}
                     </p>
                     <div className="mt-3">

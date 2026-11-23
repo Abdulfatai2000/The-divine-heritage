@@ -138,7 +138,7 @@ export function DigitalDeliveryManagementView() {
   return (
     <div className="space-y-6">
       {/* Zero Trust Notice */}
-      <div className="p-4 rounded-xl border border-primary/30 bg-primary/5 flex items-start gap-3">
+      <div className="p-4 rounded border border-primary/30 bg-primary/5 flex items-start gap-3">
         <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
         <div className="space-y-1">
           <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
@@ -152,7 +152,7 @@ export function DigitalDeliveryManagementView() {
       </div>
 
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -174,7 +174,7 @@ export function DigitalDeliveryManagementView() {
                 placeholder="Search by order ref, patron, or asset..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               />
             </div>
 
@@ -182,7 +182,7 @@ export function DigitalDeliveryManagementView() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by Token Status"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Token States</option>
               <option value="ACTIVE">Active & Valid</option>
@@ -197,7 +197,7 @@ export function DigitalDeliveryManagementView() {
           <span>
             Active Grants: <strong className="text-foreground">{filteredGrants.length}</strong>
           </span>
-          <span className="font-mono text-[11px]">Endpoint: /api/v1/downloads/[token]</span>
+          <span className="font-mono text-xs">Endpoint: /api/v1/downloads/[token]</span>
         </div>
       </Card>
 
@@ -205,7 +205,7 @@ export function DigitalDeliveryManagementView() {
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Order Ref & Token</th>
                 <th className="py-3 px-4">Patron Recipient</th>
@@ -231,7 +231,7 @@ export function DigitalDeliveryManagementView() {
                       <span className="font-mono font-bold text-foreground text-xs block">
                         {g.orderReference}
                       </span>
-                      <span className="font-mono text-[10px] text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {g.tokenHashPreview}
                       </span>
                     </td>
@@ -239,7 +239,7 @@ export function DigitalDeliveryManagementView() {
                     {/* Patron */}
                     <td className="py-3 px-4">
                       <div className="font-medium text-foreground">{g.customerName}</div>
-                      <div className="text-[11px] text-muted-foreground">{g.customerEmail}</div>
+                      <div className="text-xs text-muted-foreground">{g.customerEmail}</div>
                     </td>
 
                     {/* Asset */}
@@ -248,7 +248,7 @@ export function DigitalDeliveryManagementView() {
                         {g.assetTitle}
                       </span>
                       {g.lastDownloadedAt && (
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           Last claimed: {new Date(g.lastDownloadedAt).toLocaleDateString()}
                         </span>
                       )}
@@ -261,7 +261,7 @@ export function DigitalDeliveryManagementView() {
                     </td>
 
                     {/* Expiration */}
-                    <td className="py-3 px-4 font-mono text-[11px] text-muted-foreground">
+                    <td className="py-3 px-4 font-mono text-xs text-muted-foreground">
                       {new Date(g.expiresAt).toLocaleDateString()}
                     </td>
 
@@ -277,7 +277,7 @@ export function DigitalDeliveryManagementView() {
                             ? 'destructive'
                             : 'warning'
                         }
-                        className="text-[10px] font-mono"
+                        className="text-xs font-mono"
                       >
                         {g.status}
                       </Badge>

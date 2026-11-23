@@ -1,5 +1,9 @@
 import type { Config } from 'tailwindcss';
 
+function withOpacity(variableName: string): string {
+  return `rgb(var(${variableName}-rgb) / <alpha-value>)`;
+}
+
 const config: Config = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -11,47 +15,50 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
+        background: withOpacity('--background'),
+        foreground: withOpacity('--foreground'),
         card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
+          DEFAULT: withOpacity('--card'),
+          foreground: withOpacity('--card-foreground'),
         },
         popover: {
-          DEFAULT: 'var(--popover)',
-          foreground: 'var(--popover-foreground)',
+          DEFAULT: withOpacity('--popover'),
+          foreground: withOpacity('--popover-foreground'),
         },
         primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
-          hover: 'var(--primary-hover)',
+          DEFAULT: withOpacity('--primary'),
+          foreground: withOpacity('--primary-foreground'),
+          hover: withOpacity('--primary-hover'),
         },
         secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
+          DEFAULT: withOpacity('--secondary'),
+          foreground: withOpacity('--secondary-foreground'),
         },
         muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
+          DEFAULT: withOpacity('--muted'),
+          foreground: withOpacity('--muted-foreground'),
         },
         accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
+          DEFAULT: withOpacity('--accent'),
+          foreground: withOpacity('--accent-foreground'),
         },
         destructive: {
-          DEFAULT: 'var(--destructive)',
-          foreground: 'var(--destructive-foreground)',
+          DEFAULT: withOpacity('--destructive'),
+          foreground: withOpacity('--destructive-foreground'),
         },
-        border: 'var(--border)',
-        input: 'var(--input)',
-        ring: 'var(--ring)',
+        border: withOpacity('--border'),
+        input: withOpacity('--input'),
+        ring: withOpacity('--ring'),
         gold: {
-          DEFAULT: 'var(--gold)',
-          soft: 'var(--gold-soft)',
+          DEFAULT: withOpacity('--gold'),
+          soft: withOpacity('--gold-soft'),
+        },
+        brass: {
+          DEFAULT: withOpacity('--brass'),
         },
         ink: {
-          DEFAULT: 'var(--ink)',
-          foreground: 'var(--ink-foreground)',
+          DEFAULT: withOpacity('--ink'),
+          foreground: withOpacity('--ink-foreground'),
         },
         heritage: {
           gold: {
@@ -89,24 +96,62 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'Manrope', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', '"Cormorant Garamond"', 'Georgia', 'serif'],
-        editorial: ['var(--font-serif)', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', '"Playfair Display"', 'Georgia', 'serif'],
+        editorial: ['var(--font-editorial, var(--font-serif))', '"Playfair Display"', 'Georgia', 'serif'],
+        reading: ['var(--font-reading)', 'Lora', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        display: ['clamp(2.5rem, 5.5vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.02em', fontWeight: '600' }],
+        h1: ['clamp(2.25rem, 4.5vw, 3.5rem)', { lineHeight: '1.12', letterSpacing: '-0.02em', fontWeight: '600' }],
+        h2: ['clamp(1.875rem, 3.5vw, 2.75rem)', { lineHeight: '1.18', letterSpacing: '-0.015em', fontWeight: '600' }],
+        h3: ['clamp(1.375rem, 2vw, 1.75rem)', { lineHeight: '1.25', letterSpacing: '-0.01em', fontWeight: '600' }],
+        lead: ['clamp(1.125rem, 1.5vw, 1.25rem)', { lineHeight: '1.6', letterSpacing: '0' }],
+        body: ['clamp(1rem, 0.5vw + 0.9rem, 1.0625rem)', { lineHeight: '1.65', letterSpacing: '0' }],
+        'article-body': ['clamp(1.125rem, 1.2vw, 1.25rem)', { lineHeight: '1.7', letterSpacing: '0' }],
+        caption: ['0.875rem', { lineHeight: '1.5', letterSpacing: '0' }],
+        eyebrow: ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.2em', fontWeight: '600' }],
+        btn: ['0.8125rem', { lineHeight: '1', letterSpacing: '0.08em', fontWeight: '600' }],
+        input: ['1rem', { lineHeight: '1.5', letterSpacing: '0' }],
+        xs: ['0.75rem', { lineHeight: '1rem' }], // 12px minimum
+        sm: ['0.875rem', { lineHeight: '1.25rem' }], // 14px
+        base: ['1rem', { lineHeight: '1.65rem' }], // 16px
+        lg: ['1.125rem', { lineHeight: '1.75rem' }], // 18px
+        xl: ['1.25rem', { lineHeight: '1.75rem' }], // 20px
+        '2xl': ['1.5rem', { lineHeight: '2rem' }],
+        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
+        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
+        '5xl': ['3rem', { lineHeight: '1.16' }],
+        '6xl': ['3.75rem', { lineHeight: '1.1' }],
       },
       letterSpacing: {
         brand: '0.25em',
+        eyebrow: '0.2em',
+        btn: '0.08em',
       },
       borderRadius: {
+        none: '0px',
+        DEFAULT: 'var(--radius)',
+        sm: 'var(--radius)',
+        md: 'var(--radius)',
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        xl: 'var(--radius)',
+        '2xl': 'var(--radius)',
+        '3xl': 'var(--radius)',
+        full: '9999px',
       },
       boxShadow: {
         book: 'var(--shadow-book)',
         subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
         card: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
-        elevated: '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
-        goldGlow: '0 0 20px -3px rgba(197, 160, 89, 0.25)',
+      },
+      transitionDuration: {
+        fast: '200ms',
+        DEFAULT: '250ms',
+        slow: '300ms',
+      },
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0, 0, 0.2, 1)',
       },
       keyframes: {
         rise: {

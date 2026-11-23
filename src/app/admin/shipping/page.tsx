@@ -12,7 +12,7 @@ export default function AdminShippingPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Logistics Parameters & Rates
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -35,7 +35,7 @@ export default function AdminShippingPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-foreground">4</div>
-            <p className="text-[11px] text-muted-foreground">Domestic & digital regions</p>
+            <p className="text-xs text-muted-foreground">Domestic & digital regions</p>
           </CardContent>
         </Card>
 
@@ -48,7 +48,7 @@ export default function AdminShippingPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-primary">₦2,000</div>
-            <p className="text-[11px] text-muted-foreground">1-3 business days standard</p>
+            <p className="text-xs text-muted-foreground">1-3 business days standard</p>
           </CardContent>
         </Card>
 
@@ -61,7 +61,7 @@ export default function AdminShippingPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-foreground">₦4,500</div>
-            <p className="text-[11px] text-muted-foreground">3-5 business days across states</p>
+            <p className="text-xs text-muted-foreground">3-5 business days across states</p>
           </CardContent>
         </Card>
 
@@ -76,7 +76,7 @@ export default function AdminShippingPage() {
             <div className="text-xl font-bold font-serif text-foreground">
               GIG &bull; DHL &bull; FedEx
             </div>
-            <p className="text-[11px] text-muted-foreground">Waybill tracking enabled</p>
+            <p className="text-xs text-muted-foreground">Waybill tracking enabled</p>
           </CardContent>
         </Card>
       </div>

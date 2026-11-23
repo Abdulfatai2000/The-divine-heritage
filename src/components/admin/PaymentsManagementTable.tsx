@@ -92,7 +92,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
   return (
     <div className="space-y-6">
       {verifyMessage && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{verifyMessage}</span>
@@ -114,7 +114,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
                 placeholder="Search by Paystack ref, order, or email..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               />
             </div>
 
@@ -123,7 +123,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
                 value={channelFilter}
                 onChange={(e) => setChannelFilter(e.target.value)}
                 aria-label="Filter by Payment Channel"
-                className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               >
                 <option value="all">All Channels</option>
                 <option value="card">Card Payment</option>
@@ -135,7 +135,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by Settlement Status"
-                className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               >
                 <option value="all">All Statuses</option>
                 <option value="PAID">Settled / Paid</option>
@@ -160,7 +160,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
           <span>
             Ledger Entries: <strong className="text-foreground">{filteredTransactions.length}</strong>
           </span>
-          <span className="font-mono text-[11px]">Primary Settlement Currency: NGN (₦)</span>
+          <span className="font-mono text-xs">Primary Settlement Currency: NGN (₦)</span>
         </div>
       </Card>
 
@@ -168,7 +168,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Paystack Ref</th>
                 <th className="py-3 px-4">Associated Order</th>
@@ -194,7 +194,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
                       <span className="font-mono font-semibold text-foreground text-xs block">
                         {tx.paymentReference}
                       </span>
-                      <span className="font-mono text-[10px] text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {new Date(tx.paidAt).toLocaleString()}
                       </span>
                     </td>
@@ -212,19 +212,19 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
                     {/* Customer */}
                     <td className="py-3 px-4">
                       <div className="font-medium text-foreground">{tx.customerName}</div>
-                      <div className="text-[11px] text-muted-foreground">{tx.customerEmail}</div>
+                      <div className="text-xs text-muted-foreground">{tx.customerEmail}</div>
                     </td>
 
                     {/* Channel */}
                     <td className="py-3 px-4">
                       <span className="text-foreground">{tx.channel}</span>
-                      <span className="text-[10px] text-muted-foreground block">
+                      <span className="text-xs text-muted-foreground block">
                         Provider: {tx.gateway}
                       </span>
                     </td>
 
                     {/* Amount */}
-                    <td className="py-3 px-4 font-serif font-bold text-primary text-sm">
+                    <td className="py-3 px-4 font-sans font-bold text-primary text-sm">
                       {naira(tx.amount)}
                     </td>
 
@@ -232,7 +232,7 @@ export function PaymentsManagementTable({ orders }: PaymentsManagementTableProps
                     <td className="py-3 px-4">
                       <Badge
                         variant={tx.status === 'PAID' ? 'success' : tx.status === 'REFUNDED' ? 'outline' : 'warning'}
-                        className="font-mono text-[10px]"
+                        className="font-mono text-xs"
                       >
                         {tx.status}
                       </Badge>

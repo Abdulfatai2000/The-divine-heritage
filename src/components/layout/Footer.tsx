@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/lib/constants';
+import { Container } from '@/components/ui/Container';
 
 const explore = [
   { href: '/about', label: 'About' },
@@ -18,18 +19,18 @@ const legal = [
   { href: '/admin/login', label: 'Admin' },
 ] as const;
 
-const linkCls = 'opacity-80 transition hover:text-gold hover:opacity-100';
+const linkCls = 'text-ink-foreground/80 transition-colors hover:text-gold';
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-ink-foreground">
+    <footer className="bg-ink text-ink-foreground font-sans">
       <div className="h-px bg-gold" aria-hidden="true" />
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
+      <Container size="wide" className="grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="font-serif text-4xl leading-tight">
+          <p className="font-serif text-3xl sm:text-4xl leading-tight">
             The Divine <span className="italic text-gold">Heritage</span>
           </p>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed opacity-70">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-foreground/70">
             The home of Mr Emmanuel&apos;s work: books, creative projects and ideas built to last.
           </p>
         </div>
@@ -47,8 +48,8 @@ export function Footer() {
 
         <div className="md:col-span-4">
           <span className="eyebrow">Contact</span>
-          <p className="mt-6 text-sm opacity-80">office@thedivineheritage.com</p>
-          <p className="text-sm opacity-80">Lagos, Nigeria</p>
+          <p className="mt-6 text-sm text-ink-foreground/80">office@thedivineheritage.com</p>
+          <p className="text-sm text-ink-foreground/80">Lagos, Nigeria</p>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs">
             {legal.map((n) => (
               <li key={n.href}>
@@ -57,11 +58,13 @@ export function Footer() {
             ))}
           </ul>
         </div>
-      </div>
-      <div className="border-t border-gold/20">
-        <p className="mx-auto max-w-7xl px-6 py-6 text-xs opacity-50">
-          &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
-        </p>
+      </Container>
+      <div className="border-t border-border/20">
+        <Container size="wide">
+          <p className="py-6 text-xs text-ink-foreground/50">
+            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
+          </p>
+        </Container>
       </div>
     </footer>
   );

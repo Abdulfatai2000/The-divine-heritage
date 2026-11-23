@@ -114,7 +114,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <Card className="border border-border/80">
           <CardContent className="pt-4 pb-4">
-            <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono">
+            <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
               Total Log Entries
             </span>
             <div className="text-xl font-bold font-serif text-foreground mt-1">{logs.length}</div>
@@ -123,7 +123,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
 
         <Card className="border border-border/80">
           <CardContent className="pt-4 pb-4">
-            <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono">
+            <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
               Auth & Security
             </span>
             <div className="text-xl font-bold font-serif text-foreground mt-1">
@@ -134,7 +134,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
 
         <Card className="border border-border/80">
           <CardContent className="pt-4 pb-4">
-            <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono">
+            <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
               Store & Fulfillment
             </span>
             <div className="text-xl font-bold font-serif text-foreground mt-1">
@@ -145,7 +145,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
 
         <Card className="border border-border/80">
           <CardContent className="pt-4 pb-4">
-            <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono">
+            <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
               Audit Compliance
             </span>
             <div className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1.5">
@@ -162,7 +162,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base font-serif">Security Audit Logs</CardTitle>
+              <CardTitle className="text-base font-sans">Security Audit Logs</CardTitle>
             </div>
             <Button
               variant="outline"
@@ -184,14 +184,14 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
                 placeholder="Search audit trail by action, resource, admin, or target ID..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-background border border-border rounded focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
 
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3 py-1.5 text-xs bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
+              className="px-3 py-1.5 text-xs bg-background border border-border rounded focus:outline-none focus:ring-1 focus:ring-primary"
             >
               <option value="ALL">All Categories</option>
               <option value="AUTH">Authentication & Personnel</option>
@@ -203,7 +203,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
                 <tr>
                   <th className="py-2.5 px-4">Timestamp</th>
                   <th className="py-2.5 px-4">Action</th>
@@ -224,13 +224,13 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
                   filteredLogs.map((log) => (
                     <tr key={log.id} className="hover:bg-muted/20 transition-colors font-mono">
                       {/* Timestamp */}
-                      <td className="py-3 px-4 text-[11px] text-muted-foreground whitespace-nowrap">
+                      <td className="py-3 px-4 text-xs text-muted-foreground whitespace-nowrap">
                         {new Date(log.createdAt).toLocaleString()}
                       </td>
 
                       {/* Action */}
                       <td className="py-3 px-4">
-                        <Badge variant={getActionBadgeVariant(log.action)} className="text-[10px] py-0">
+                        <Badge variant={getActionBadgeVariant(log.action)} className="text-xs py-0">
                           {log.action}
                         </Badge>
                       </td>
@@ -241,12 +241,12 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
                       </td>
 
                       {/* Initiator */}
-                      <td className="py-3 px-4 font-sans text-muted-foreground text-[11px]">
+                      <td className="py-3 px-4 font-sans text-muted-foreground text-xs">
                         {log.administratorEmail || log.administratorId || 'System Kernel'}
                       </td>
 
                       {/* Target ID */}
-                      <td className="py-3 px-4 text-[11px] text-muted-foreground">
+                      <td className="py-3 px-4 text-xs text-muted-foreground">
                         {log.resourceId || '—'}
                       </td>
 
@@ -257,13 +257,13 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
                             variant="ghost"
                             size="sm"
                             onClick={() => setSelectedLog(log)}
-                            className="h-6 px-2 text-[10px] gap-1 font-sans"
+                            className="h-6 px-2 text-xs gap-1 font-sans"
                           >
                             <Code className="h-3 w-3" />
                             <span>Inspect</span>
                           </Button>
                         ) : (
-                          <span className="text-muted-foreground text-[11px] pr-2">—</span>
+                          <span className="text-muted-foreground text-xs pr-2">—</span>
                         )}
                       </td>
                     </tr>
@@ -286,20 +286,20 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
           <div className="space-y-4 pt-2 text-xs">
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="p-2 rounded bg-muted/30 border border-border">
-                <span className="text-muted-foreground block text-[10px]">Resource</span>
+                <span className="text-muted-foreground block text-xs">Resource</span>
                 <span className="font-semibold text-foreground">{selectedLog.resource}</span>
               </div>
               <div className="p-2 rounded bg-muted/30 border border-border">
-                <span className="text-muted-foreground block text-[10px]">Target ID</span>
+                <span className="text-muted-foreground block text-xs">Target ID</span>
                 <span className="font-mono text-foreground">{selectedLog.resourceId || 'N/A'}</span>
               </div>
             </div>
 
             <div>
-              <span className="text-[11px] font-semibold text-muted-foreground mb-1 block">
+              <span className="text-xs font-semibold text-muted-foreground mb-1 block">
                 Structured Event Metadata
               </span>
-              <pre className="p-3 bg-muted/60 border border-border rounded-lg text-[11px] font-mono overflow-x-auto text-foreground whitespace-pre-wrap">
+              <pre className="p-3 bg-muted/60 border border-border rounded text-xs font-mono overflow-x-auto text-foreground whitespace-pre-wrap">
                 {JSON.stringify(selectedLog.metadata, null, 2)}
               </pre>
             </div>

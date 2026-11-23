@@ -82,7 +82,7 @@ export function AdministratorDirectoryTable({
   return (
     <div className="space-y-4">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -98,7 +98,7 @@ export function AdministratorDirectoryTable({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <UserCheck className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base font-serif">Authorized Personnel Directory</CardTitle>
+              <CardTitle className="text-base font-sans">Authorized Personnel Directory</CardTitle>
             </div>
             <span className="text-xs font-mono text-muted-foreground">
               {admins.length} Staff {admins.length === 1 ? 'Record' : 'Records'}
@@ -108,7 +108,7 @@ export function AdministratorDirectoryTable({
         <CardContent>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
                 <tr>
                   <th className="py-2.5 px-4">Administrator</th>
                   <th className="py-2.5 px-4">Assigned Role</th>
@@ -126,19 +126,19 @@ export function AdministratorDirectoryTable({
                       <div className="font-semibold text-foreground flex items-center gap-1.5">
                         <span>{admin.fullName}</span>
                         {admin.id === currentUserId && (
-                          <Badge variant="outline" className="text-[9px] py-0">
+                          <Badge variant="outline" className="text-xs py-0">
                             You
                           </Badge>
                         )}
                       </div>
-                      <div className="font-mono text-[11px] text-muted-foreground">{admin.email}</div>
+                      <div className="font-mono text-xs text-muted-foreground">{admin.email}</div>
                     </td>
 
                     {/* Role */}
                     <td className="py-3 px-4">
                       <Badge
                         variant={admin.role === 'SUPER_ADMIN' ? 'default' : 'outline'}
-                        className="font-mono text-[10px]"
+                        className="font-mono text-xs"
                       >
                         {ROLE_LABELS[admin.role as AdminRole] || admin.role}
                       </Badge>
@@ -163,12 +163,12 @@ export function AdministratorDirectoryTable({
                     </td>
 
                     {/* Last Login */}
-                    <td className="py-3 px-4 font-mono text-[11px] text-muted-foreground">
+                    <td className="py-3 px-4 font-mono text-xs text-muted-foreground">
                       {admin.lastLoginAt ? new Date(admin.lastLoginAt).toLocaleString() : 'Never'}
                     </td>
 
                     {/* Created Date */}
-                    <td className="py-3 px-4 font-mono text-[11px] text-muted-foreground">
+                    <td className="py-3 px-4 font-mono text-xs text-muted-foreground">
                       {new Date(admin.createdAt).toLocaleDateString()}
                     </td>
 
@@ -195,7 +195,7 @@ export function AdministratorDirectoryTable({
                           </Button>
                         </div>
                       ) : (
-                        <span className="text-[11px] text-muted-foreground italic font-mono pr-2">
+                        <span className="text-xs text-muted-foreground italic font-mono pr-2">
                           Active Session
                         </span>
                       )}

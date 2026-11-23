@@ -104,7 +104,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+            <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
               CMS Editor
             </span>
             <span className="text-border">|</span>
@@ -139,7 +139,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
 
       {feedback && (
         <div
-          className={`p-3.5 rounded-lg border text-xs flex items-center justify-between ${
+          className={`p-3.5 rounded border text-xs flex items-center justify-between ${
             feedback.type === 'success'
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
               : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
@@ -162,7 +162,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
       {/* Mandate Statement */}
       <Card className="border border-border/80">
         <CardHeader>
-          <CardTitle className="text-base font-serif flex items-center gap-2">
+          <CardTitle className="text-base font-sans flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" />
             Core Mandate Statement
           </CardTitle>
@@ -174,9 +174,9 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
             rows={3}
             required
             placeholder="To inspire, equip, and anchor leaders in eternal truth..."
-            className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs italic font-serif text-sm"
+            className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs italic font-sans text-sm"
           />
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Featured at the top of the About page under the editorial portrait.
           </p>
         </CardContent>
@@ -185,7 +185,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
       {/* Biography Paragraphs */}
       <Card className="border border-border/80">
         <CardHeader className="flex flex-row items-center justify-between pb-3">
-          <CardTitle className="text-base font-serif flex items-center gap-2">
+          <CardTitle className="text-base font-sans flex items-center gap-2">
             <UserCheck className="h-4 w-4 text-primary" />
             Biographical Exposition
           </CardTitle>
@@ -202,7 +202,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
         </CardHeader>
         <CardContent className="space-y-4 text-xs">
           {formData.biographyNarrative.map((para, idx) => (
-            <div key={idx} className="space-y-1.5 p-3 rounded-lg border border-border/60 bg-muted/10">
+            <div key={idx} className="space-y-1.5 p-3 rounded border border-border/60 bg-muted/10">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-foreground">Paragraph {idx + 1}</span>
                 {formData.biographyNarrative.length > 1 && (
@@ -221,7 +221,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
                 onChange={(e) => handleParagraphChange(idx, e.target.value)}
                 rows={3}
                 required
-                className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
               />
             </div>
           ))}
@@ -231,33 +231,33 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
       {/* The 3 Ministerial Pillars */}
       <Card className="border border-border/80">
         <CardHeader>
-          <CardTitle className="text-base font-serif flex items-center gap-2">
+          <CardTitle className="text-base font-sans flex items-center gap-2">
             <Layers className="h-4 w-4 text-primary" />
             The 3 Pillars of Stewardship
           </CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           {formData.pillars.map((pillar, idx) => (
-            <div key={pillar.number} className="p-4 rounded-lg border border-border/60 bg-muted/20 space-y-3">
+            <div key={pillar.number} className="p-4 rounded border border-border/60 bg-muted/20 space-y-3">
               <span className="font-serif text-lg font-bold text-primary block">
                 {pillar.number}
               </span>
               <div className="space-y-1">
-                <label className="font-medium text-foreground block text-[11px]">Title</label>
+                <label className="font-medium text-foreground block text-xs">Title</label>
                 <input
                   type="text"
                   value={pillar.title}
                   onChange={(e) => handlePillarChange(idx, 'title', e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
               <div className="space-y-1">
-                <label className="font-medium text-foreground block text-[11px]">Summary</label>
+                <label className="font-medium text-foreground block text-xs">Summary</label>
                 <textarea
                   value={pillar.summary}
                   onChange={(e) => handlePillarChange(idx, 'summary', e.target.value)}
                   rows={3}
-                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
             </div>
@@ -268,30 +268,30 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
       {/* The 4 Core Values */}
       <Card className="border border-border/80">
         <CardHeader>
-          <CardTitle className="text-base font-serif flex items-center gap-2">
+          <CardTitle className="text-base font-sans flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-primary" />
             The 4 Core Values
           </CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           {formData.values.map((val, idx) => (
-            <div key={idx} className="p-3.5 rounded-lg border border-border/60 bg-muted/20 space-y-2.5">
+            <div key={idx} className="p-3.5 rounded border border-border/60 bg-muted/20 space-y-2.5">
               <div className="space-y-1">
-                <label className="font-medium text-foreground block text-[11px]">Value {idx + 1} Name</label>
+                <label className="font-medium text-foreground block text-xs">Value {idx + 1} Name</label>
                 <input
                   type="text"
                   value={val.title}
                   onChange={(e) => handleValueChange(idx, 'title', e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded-md font-serif font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded font-sans font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
               <div className="space-y-1">
-                <label className="font-medium text-foreground block text-[11px]">Description & Philosophy</label>
+                <label className="font-medium text-foreground block text-xs">Description & Philosophy</label>
                 <textarea
                   value={val.description}
                   onChange={(e) => handleValueChange(idx, 'description', e.target.value)}
                   rows={2}
-                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded-md text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-2.5 py-1.5 bg-background border border-border rounded text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
             </div>

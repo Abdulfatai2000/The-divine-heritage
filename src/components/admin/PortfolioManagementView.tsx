@@ -149,7 +149,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -171,7 +171,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                 placeholder="Search works by title, client, or category..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               />
             </div>
 
@@ -179,7 +179,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               aria-label="Filter by Category"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Creative Categories</option>
               {categories.map((c) => (
@@ -217,7 +217,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
             Creative Works: <strong className="text-foreground">{filteredWorks.length}</strong> of{' '}
             {works.length} items
           </span>
-          <span className="font-mono text-[11px]">Public Route: /portfolio</span>
+          <span className="font-mono text-xs">Public Route: /portfolio</span>
         </div>
       </Card>
 
@@ -225,7 +225,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Project & Visual</th>
                 <th className="py-3 px-4">Client / Organization</th>
@@ -255,7 +255,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                           <span className="font-semibold text-foreground text-xs block">
                             {w.title}
                           </span>
-                          <p className="text-[11px] text-muted-foreground line-clamp-1">
+                          <p className="text-xs text-muted-foreground line-clamp-1">
                             {w.summary}
                           </p>
                         </div>
@@ -269,7 +269,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
 
                     {/* Category */}
                     <td className="py-3 px-4">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-xs">
                         {w.category}
                       </Badge>
                     </td>
@@ -282,7 +282,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                       >
                         <Badge
                           variant={w.isFeatured ? 'secondary' : 'outline'}
-                          className={`cursor-pointer text-[10px] flex items-center gap-1 ${
+                          className={`cursor-pointer text-xs flex items-center gap-1 ${
                             w.isFeatured ? 'border-primary/40 text-primary' : 'text-muted-foreground'
                           }`}
                         >
@@ -300,7 +300,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                       >
                         <Badge
                           variant={w.status === 'PUBLISHED' ? 'success' : 'outline'}
-                          className="cursor-pointer text-[10px]"
+                          className="cursor-pointer text-xs"
                         >
                           {w.status}
                         </Badge>
@@ -348,10 +348,10 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
           <form
             onSubmit={handleSaveModal}
-            className="bg-card border border-border rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl"
+            className="bg-card border border-border rounded max-w-lg w-full p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-serif font-bold text-base text-foreground">
+              <h3 className="font-sans font-bold text-base text-foreground">
                 {editingItem.id ? `Edit: ${editingItem.title}` : 'Add New Portfolio Project'}
               </h3>
               <button
@@ -374,7 +374,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                   }
                   required
                   placeholder="e.g. Sunday Service Campaign"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 
@@ -389,7 +389,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                     }
                     required
                     placeholder="e.g. Church ministry"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
 
@@ -403,7 +403,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                     }
                     required
                     placeholder="e.g. Faith & Community"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
               </div>
@@ -417,7 +417,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                     setEditingItem((prev) => ({ ...prev, cover: e.target.value }))
                   }
                   placeholder="/images/profile/hero-study.jpg"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-[11px] text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -431,7 +431,7 @@ export function PortfolioManagementView({ initialWorks }: PortfolioManagementVie
                   rows={2}
                   required
                   placeholder="Concise overview for catalog grid..."
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 

@@ -3,8 +3,8 @@
 import React from 'react';
 import { ProgrammeEvent } from '@/features/programmes/types';
 import { Modal } from '@/components/ui/Modal';
-import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
 import { EventCountdown } from './EventCountdown';
 import {
   Calendar,
@@ -12,10 +12,9 @@ import {
   MapPin,
   Users,
   CheckCircle2,
-  BookOpen,
-  ArrowRight,
-  ExternalLink,
   MessageCircle,
+  ArrowRight,
+  BookOpen,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -39,18 +38,18 @@ export function ProgramDetailModal({
       isOpen={isOpen}
       onClose={onClose}
       title={programme.title}
-      description={`${programme.categoryLabel} • ${programme.duration}`}
+      className="max-w-2xl max-h-[90vh] overflow-y-auto font-sans"
     >
-      <div className="space-y-6 pt-2 text-foreground">
-        {/* Category & Status Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+      <div className="space-y-6 pt-2">
+        {/* Status & Fee Banner */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
           <div className="flex items-center gap-2">
-            <Badge variant="default" className="text-xs font-mono">
+            <Badge variant="outline" className="text-xs">
               {programme.categoryLabel}
             </Badge>
             <Badge
               variant={programme.status === 'UPCOMING' ? 'secondary' : programme.status === 'CURRENT' ? 'default' : 'outline'}
-              className="text-xs font-mono"
+              className="text-xs"
             >
               {programme.status === 'UPCOMING'
                 ? 'Upcoming Cohort'
@@ -59,7 +58,7 @@ export function ProgramDetailModal({
                 : 'Archived Programme'}
             </Badge>
           </div>
-          <span className="font-serif text-sm font-semibold text-gold">
+          <span className="font-sans text-sm font-bold text-brass lining-nums tabular-nums">
             {programme.fee.formattedPrice}
           </span>
         </div>
@@ -73,7 +72,7 @@ export function ProgramDetailModal({
         )}
 
         {/* Theme Highlight */}
-        <div className="rounded-lg border-l-4 border-gold bg-secondary/30 p-4">
+        <div className="rounded border-l-4 border-gold bg-secondary/30 p-4">
           <span className="eyebrow block">Programme Mandate & Theme</span>
           <p className="mt-1 font-serif text-lg italic text-primary leading-snug">
             &ldquo;{programme.theme}&rdquo;
@@ -82,16 +81,16 @@ export function ProgramDetailModal({
 
         {/* Schedule & Format Details */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="flex items-start gap-2.5 rounded-md border border-border/80 bg-muted/20 p-3">
-            <Calendar className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 rounded border border-border/80 bg-muted/20 p-3">
+            <Calendar className="h-4 w-4 text-brass shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
               <span className="font-semibold text-foreground block">Session Duration</span>
               <span className="text-muted-foreground">{programme.duration}</span>
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-md border border-border/80 bg-muted/20 p-3">
-            <MapPin className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 rounded border border-border/80 bg-muted/20 p-3">
+            <MapPin className="h-4 w-4 text-brass shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
               <span className="font-semibold text-foreground block">Venue & Transmission</span>
               <span className="text-muted-foreground">{programme.location}</span>
@@ -111,21 +110,21 @@ export function ProgramDetailModal({
         {programme.curriculum.length > 0 && (
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-gold" />
+              <BookOpen className="h-4 w-4 text-brass" strokeWidth={1.5} />
               <span className="eyebrow">Curriculum Syllabus</span>
             </div>
             <div className="space-y-2.5">
               {programme.curriculum.map((mod) => (
                 <div
                   key={mod.moduleNumber}
-                  className="rounded-lg border border-border bg-card/60 p-3.5 space-y-1 text-xs"
+                  className="rounded border border-border bg-card p-3.5 space-y-1 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-gold font-bold">
+                    <span className="text-xs uppercase tracking-wider text-brass font-bold">
                       {mod.moduleNumber}
                     </span>
                   </div>
-                  <h4 className="font-serif text-sm font-semibold text-primary">{mod.title}</h4>
+                  <h4 className="font-sans text-sm font-semibold text-primary">{mod.title}</h4>
                   <p className="text-muted-foreground leading-relaxed">{mod.description}</p>
                 </div>
               ))}
@@ -137,13 +136,13 @@ export function ProgramDetailModal({
         {programme.targetAudience.length > 0 && (
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-gold" />
+              <Users className="h-4 w-4 text-brass" strokeWidth={1.5} />
               <span className="eyebrow">Who Should Attend</span>
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {programme.targetAudience.map((audience, i) => (
                 <li key={i} className="flex items-center gap-2 text-foreground/80">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" strokeWidth={1.5} />
                   <span>{audience}</span>
                 </li>
               ))}
@@ -153,9 +152,9 @@ export function ProgramDetailModal({
 
         {/* Prerequisites */}
         {programme.prerequisites && (
-          <div className="rounded-lg border border-border/80 bg-muted/30 p-3.5 text-xs space-y-1.5">
+          <div className="rounded border border-border/80 bg-muted/30 p-3.5 text-xs space-y-1.5">
             <div className="flex items-center gap-1.5 font-semibold text-primary">
-              <ShieldCheck className="h-3.5 w-3.5 text-gold" />
+              <ShieldCheck className="h-3.5 w-3.5 text-brass" strokeWidth={1.5} />
               <span>Admission Requirements</span>
             </div>
             <ul className="list-disc list-inside space-y-1 text-muted-foreground pl-1">
@@ -172,9 +171,9 @@ export function ProgramDetailModal({
             href={programme.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded border border-emerald-600/50 bg-emerald-600/10 px-4 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-emerald-600/50 bg-emerald-600/10 px-5 py-2.5 text-btn font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors uppercase tracking-[0.08em]"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
             <span>Chat on WhatsApp</span>
           </a>
 
@@ -193,7 +192,7 @@ export function ProgramDetailModal({
                 className="gap-1.5"
               >
                 <span>Apply for Cohort</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Button>
             )}
           </div>
@@ -202,4 +201,3 @@ export function ProgramDetailModal({
     </Modal>
   );
 }
-

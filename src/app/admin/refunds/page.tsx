@@ -12,7 +12,7 @@ export default function AdminRefundsPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Order Governance & Dispute Resolution
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -35,7 +35,7 @@ export default function AdminRefundsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-amber-500">1</div>
-            <p className="text-[11px] text-muted-foreground">Requiring executive review</p>
+            <p className="text-xs text-muted-foreground">Requiring executive review</p>
           </CardContent>
         </Card>
 
@@ -48,7 +48,7 @@ export default function AdminRefundsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-foreground">0</div>
-            <p className="text-[11px] text-muted-foreground">Settled via Paystack reversal</p>
+            <p className="text-xs text-muted-foreground">Settled via Paystack reversal</p>
           </CardContent>
         </Card>
 
@@ -61,7 +61,7 @@ export default function AdminRefundsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-foreground">1</div>
-            <p className="text-[11px] text-muted-foreground">Policy non-compliant</p>
+            <p className="text-xs text-muted-foreground">Policy non-compliant</p>
           </CardContent>
         </Card>
 
@@ -74,7 +74,7 @@ export default function AdminRefundsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-xl font-bold font-serif text-primary">7-Day Return</div>
-            <p className="text-[11px] text-muted-foreground">Strict zero-return on digital</p>
+            <p className="text-xs text-muted-foreground">Strict zero-return on digital</p>
           </CardContent>
         </Card>
       </div>

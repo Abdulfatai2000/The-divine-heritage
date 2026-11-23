@@ -1,21 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CredentialCategory, CredentialItem } from '@/features/credentials/types';
 import { CREDENTIALS, EXECUTIVE_PROFILE } from '@/data/credentials';
 import { ExecutiveCvModal } from './ExecutiveCvModal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import {
-  GraduationCap,
-  Award,
   Download,
   FileText,
   ShieldCheck,
-  CheckCircle2,
   MessageCircle,
-  ExternalLink,
-  BookOpen,
 } from 'lucide-react';
 
 interface QualificationsCredentialsProps {
@@ -48,15 +42,15 @@ export function QualificationsCredentials({
       : CREDENTIALS.filter((c) => c.category === activeCategory);
 
   return (
-    <div className={`space-y-10 ${className}`}>
+    <div className={`space-y-10 font-sans ${className}`}>
       {/* Section Header with CV Download Callout */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 border-b border-border pb-8">
         <div>
           <p className="eyebrow">Academic & Professional Pedigree</p>
-          <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-bold tracking-tight text-primary">
+          <h2 className="mt-3 font-serif text-h2 text-primary">
             {title}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <p className="mt-3 max-w-2xl text-lead text-muted-foreground leading-relaxed">
             {subtitle}
           </p>
         </div>
@@ -68,18 +62,18 @@ export function QualificationsCredentials({
               variant="outline"
               size="sm"
               onClick={() => setIsCvModalOpen(true)}
-              className="gap-2 text-xs h-10 px-4"
+              className="gap-2"
             >
-              <FileText className="h-4 w-4 text-gold" />
+              <FileText className="h-4 w-4 text-brass" strokeWidth={1.5} />
               <span>View Executive CV</span>
             </Button>
 
             <a
               href={EXECUTIVE_PROFILE.cvDownloadUrl}
               download="mr-emmanuel-curriculum-vitae.pdf"
-              className="inline-flex items-center gap-2 rounded bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-all shadow-sm"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded bg-primary px-5 py-2.5 text-btn font-semibold text-primary-foreground hover:bg-primary-hover transition-all shadow-sm uppercase tracking-[0.08em]"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4" strokeWidth={1.5} />
               <span>Download CV (PDF)</span>
             </a>
 
@@ -87,9 +81,9 @@ export function QualificationsCredentials({
               href={EXECUTIVE_PROFILE.whatsAppDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded border border-emerald-600/50 bg-emerald-600/10 px-4 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded border border-emerald-600/50 bg-emerald-600/10 px-5 py-2.5 text-btn font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors uppercase tracking-[0.08em]"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
               <span>WhatsApp Inquiries</span>
             </a>
           </div>
@@ -97,7 +91,7 @@ export function QualificationsCredentials({
       </div>
 
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2" aria-label="Credentials category filters">
+      <div className="flex flex-wrap gap-2.5" aria-label="Credentials category filters">
         {categories.map((cat) => {
           const isSelected = activeCategory === cat.id;
           return (
@@ -105,7 +99,7 @@ export function QualificationsCredentials({
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`rounded-md border px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+              className={`min-h-[44px] rounded border px-4 py-2 text-btn uppercase tracking-[0.08em] font-semibold transition-all cursor-pointer select-none ${
                 isSelected
                   ? 'border-primary bg-primary text-primary-foreground shadow-sm'
                   : 'border-border bg-card text-muted-foreground hover:border-primary hover:text-foreground'
@@ -122,17 +116,17 @@ export function QualificationsCredentials({
         {filteredCredentials.map((cred) => (
           <div
             key={cred.id}
-            className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 space-y-4 hover:border-gold/60 transition-all shadow-sm hover:shadow-card group"
+            className="flex flex-col justify-between rounded border border-border bg-card p-6 space-y-4 hover:border-gold/60 transition-all shadow-subtle hover:shadow-card group"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between border-b border-border/60 pb-3">
-                <Badge variant="outline" className="font-mono text-[10px]">
+                <Badge variant="outline" className="text-xs">
                   {cred.categoryLabel}
                 </Badge>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-xs font-semibold text-gold">{cred.year}</span>
+                  <span className="text-xs font-semibold text-brass lining-nums tabular-nums">{cred.year}</span>
                   {cred.badgeText && (
-                    <span className="rounded bg-gold/15 px-1.5 py-0.5 text-[9px] font-bold text-gold uppercase tracking-wider">
+                    <span className="rounded bg-gold/15 px-1.5 py-0.5 text-xs font-bold text-brass uppercase tracking-wider">
                       {cred.badgeText}
                     </span>
                   )}
@@ -140,11 +134,11 @@ export function QualificationsCredentials({
               </div>
 
               <div>
-                <h4 className="font-serif text-lg font-bold text-primary group-hover:text-gold transition-colors leading-snug">
+                <h4 className="font-serif text-h3 text-primary group-hover:text-brass transition-colors leading-snug line-clamp-2">
                   {cred.title}
                 </h4>
                 {cred.subtitle && (
-                  <p className="text-xs font-serif italic text-muted-foreground mt-0.5">
+                  <p className="text-xs font-sans italic text-muted-foreground mt-0.5">
                     {cred.subtitle}
                   </p>
                 )}
@@ -153,7 +147,7 @@ export function QualificationsCredentials({
               <div className="space-y-1 text-xs">
                 <span className="font-semibold text-foreground block">{cred.conferringBody}</span>
                 {cred.location && (
-                  <span className="text-muted-foreground block text-[11px]">{cred.location}</span>
+                  <span className="text-muted-foreground block text-xs">{cred.location}</span>
                 )}
               </div>
 
@@ -164,13 +158,13 @@ export function QualificationsCredentials({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-border/60 pt-3 text-[11px]">
+            <div className="flex items-center justify-between border-t border-border/60 pt-3 text-xs">
               <span className="text-muted-foreground italic truncate max-w-[170px]">
                 {cred.field}
               </span>
               {cred.isVerified && (
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                <span className="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" strokeWidth={1.5} />
                   <span>Verified</span>
                 </span>
               )}
@@ -184,4 +178,3 @@ export function QualificationsCredentials({
     </div>
   );
 }
-

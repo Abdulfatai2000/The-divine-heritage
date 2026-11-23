@@ -40,7 +40,7 @@ export function Divider({
         {...props}
       >
         <div className="flex-grow border-t border-border" />
-        <span className="mx-4 flex-shrink text-xs font-serif tracking-widest text-muted-foreground uppercase">
+        <span className="mx-4 flex-shrink text-xs font-sans tracking-widest text-muted-foreground uppercase">
           {label}
         </span>
         <div className="flex-grow border-t border-border" />

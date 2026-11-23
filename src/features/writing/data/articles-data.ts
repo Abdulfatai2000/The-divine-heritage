@@ -13,6 +13,7 @@ export interface ArticleItem {
   readingTimeMinutes: number;
   publishedDate?: string;
   isEditorialFramework?: boolean;
+  isFeatured?: boolean;
 }
 
 export const ARTICLE_CATEGORIES = [

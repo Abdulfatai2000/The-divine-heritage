@@ -38,7 +38,7 @@ export default async function AdminAdministratorsPage() {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Access Control & RBAC
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -92,12 +92,12 @@ export default async function AdminAdministratorsPage() {
 
 function RoleCard({ role, title, description }: { role: string; title: string; description: string }) {
   return (
-    <div className="rounded-lg border border-border/80 bg-card p-3.5 space-y-1.5 hover:border-primary/40 transition-colors">
+    <div className="rounded border border-border/80 bg-card p-3.5 space-y-1.5 hover:border-primary/40 transition-colors">
       <div className="flex items-center gap-1.5">
         <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-        <h4 className="font-serif text-xs font-semibold text-foreground">{title}</h4>
+        <h4 className="font-sans text-xs font-semibold text-foreground">{title}</h4>
       </div>
-      <p className="text-[11px] text-muted-foreground leading-relaxed">{description}</p>
+      <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
     </div>
   );
 }

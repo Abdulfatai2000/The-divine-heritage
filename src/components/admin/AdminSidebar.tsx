@@ -126,11 +126,11 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
       <div className="p-5 border-b border-heritage-navy-800/80 bg-[#080E1A]">
         <Link href="/admin/dashboard" className="block group">
           <div className="flex items-center justify-between">
-            <span className="font-serif text-sm font-bold tracking-wider text-white uppercase group-hover:text-gold transition-colors">
+            <span className="font-sans text-sm font-bold tracking-wider text-white uppercase group-hover:text-gold transition-colors">
               The Divine <span className="text-gold italic">Heritage</span>
             </span>
           </div>
-          <span className="block text-[10px] tracking-widest text-gold uppercase font-mono mt-1">
+          <span className="block text-xs tracking-widest text-gold uppercase font-mono mt-1">
             Executive Portal
           </span>
         </Link>
@@ -154,7 +154,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
               <button
                 type="button"
                 onClick={() => toggleSection(section.title)}
-                className="w-full flex items-center justify-between px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors"
+                className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors"
               >
                 <span>{section.title}</span>
                 {isCollapsed ? (
@@ -188,7 +188,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
                           <span className="truncate">{item.label}</span>
                         </div>
                         {item.badge && (
-                          <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground">
+                          <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                             {item.badge}
                           </span>
                         )}
@@ -207,14 +207,14 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
         {user ? (
           <div className="px-3 py-2 rounded bg-white/5 border border-white/10 text-xs">
             <p className="font-medium text-white truncate">{user.fullName}</p>
-            <p className="font-mono text-[10px] text-gold truncate mt-0.5">
+            <p className="font-mono text-xs text-gold truncate mt-0.5">
               {ROLE_LABELS[user.role] || user.role}
             </p>
           </div>
         ) : (
           <div className="px-3 py-2 rounded bg-white/5 border border-white/10 text-xs">
             <p className="font-medium text-white truncate">Administrator Session</p>
-            <p className="font-mono text-[10px] text-gold truncate mt-0.5">Preview Mode</p>
+            <p className="font-mono text-xs text-gold truncate mt-0.5">Preview Mode</p>
           </div>
         )}
 
@@ -222,7 +222,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-gold transition-colors text-[11px]"
+            className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-gold transition-colors text-xs"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             Live Website
@@ -231,7 +231,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
           <form action="/api/v1/admin/auth/logout" method="POST">
             <button
               type="submit"
-              className="inline-flex items-center gap-1 text-neutral-400 hover:text-destructive transition-colors text-[11px]"
+              className="inline-flex items-center gap-1 text-neutral-400 hover:text-destructive transition-colors text-xs"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out

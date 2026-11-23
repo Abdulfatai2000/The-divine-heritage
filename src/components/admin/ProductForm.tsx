@@ -196,7 +196,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
       </div>
 
       {error && (
-        <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 rounded text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2">
           <AlertCircle className="h-4 w-4 flex-shrink-0" />
           <span>{error}</span>
         </div>
@@ -208,7 +208,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
           {/* General Information */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-primary" />
                 General Information
               </CardTitle>
@@ -223,10 +223,10 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   onChange={handleTitleChange}
                   placeholder="e.g. Final Year Chronicles"
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
                 {fieldErrors.title && (
-                  <p className="text-rose-500 text-[11px]">{fieldErrors.title[0]}</p>
+                  <p className="text-rose-500 text-xs">{fieldErrors.title[0]}</p>
                 )}
               </div>
 
@@ -238,7 +238,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   value={formData.subtitle}
                   onChange={handleChange}
                   placeholder="e.g. Navigating the Defining Season with Purpose, Faith, and Excellence"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -251,7 +251,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                     value={formData.slug}
                     onChange={handleChange}
                     placeholder="final-year-chronicles"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-[11px] text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
 
@@ -261,7 +261,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                     name="category"
                     value={formData.category}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>
@@ -283,10 +283,10 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   rows={3}
                   placeholder="Concise overview presented on catalog cards and previews..."
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
                 {fieldErrors.summary && (
-                  <p className="text-rose-500 text-[11px]">{fieldErrors.summary[0]}</p>
+                  <p className="text-rose-500 text-xs">{fieldErrors.summary[0]}</p>
                 )}
               </div>
 
@@ -298,7 +298,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   onChange={handleChange}
                   rows={5}
                   placeholder="Full literary exposition, chapter highlights, and endorsement excerpts..."
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
             </CardContent>
@@ -307,7 +307,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
           {/* Pricing & Stock Details */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <DollarSign className="h-4 w-4 text-primary" />
                 Pricing & Inventory
               </CardTitle>
@@ -325,10 +325,10 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                     min="0"
                     step="100"
                     required
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                   {fieldErrors.price && (
-                    <p className="text-rose-500 text-[11px]">{fieldErrors.price[0]}</p>
+                    <p className="text-rose-500 text-xs">{fieldErrors.price[0]}</p>
                   )}
                 </div>
 
@@ -342,7 +342,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                     placeholder="Optional promo price"
                     min="0"
                     step="100"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
               </div>
@@ -356,7 +356,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                     value={formData.sku}
                     onChange={handleChange}
                     placeholder="e.g. TDH-BK-101"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
 
@@ -369,7 +369,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                     onChange={handleChange}
                     min="0"
                     required
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
               </div>
@@ -382,7 +382,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
           {/* Status & Classification */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <Layers className="h-4 w-4 text-primary" />
                 Product Status
               </CardTitle>
@@ -394,7 +394,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   name="productType"
                   value={formData.productType}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 >
                   <option value="PHYSICAL">Physical Edition (Printed Book)</option>
                   <option value="DIGITAL">Digital Resource (PDF/ePub)</option>
@@ -402,10 +402,10 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                 </select>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-muted/20">
+              <div className="flex items-center justify-between p-3 rounded border border-border bg-muted/20">
                 <div className="space-y-0.5">
                   <span className="font-semibold text-foreground">Publish to Store</span>
-                  <p className="text-[11px] text-muted-foreground">Visible to public patrons</p>
+                  <p className="text-xs text-muted-foreground">Visible to public patrons</p>
                 </div>
                 <input
                   type="checkbox"
@@ -416,10 +416,10 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-muted/20">
+              <div className="flex items-center justify-between p-3 rounded border border-border bg-muted/20">
                 <div className="space-y-0.5">
                   <span className="font-semibold text-foreground">Flagship Publication</span>
-                  <p className="text-[11px] text-muted-foreground">Featured prominently on homepage</p>
+                  <p className="text-xs text-muted-foreground">Featured prominently on homepage</p>
                 </div>
                 <input
                   type="checkbox"
@@ -435,7 +435,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
           {/* Book / Asset Metadata */}
           <Card className="border border-border/80">
             <CardHeader>
-              <CardTitle className="text-base font-serif flex items-center gap-2">
+              <CardTitle className="text-base font-sans flex items-center gap-2">
                 <FileCheck className="h-4 w-4 text-primary" />
                 Metadata & Assets
               </CardTitle>
@@ -449,7 +449,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   value={formData.coverImage}
                   onChange={handleChange}
                   placeholder="/images/books-cover/final-year-chronicles.jpg"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-[11px] text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -461,7 +461,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   value={formData.format}
                   onChange={handleChange}
                   placeholder="Hardcover & Digital"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -473,7 +473,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   value={formData.isbn}
                   onChange={handleChange}
                   placeholder="978-978-980-01-2"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-[11px] text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -485,7 +485,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                   value={formData.year}
                   onChange={handleChange}
                   placeholder="2026"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-[11px] text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -498,9 +498,9 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
                     value={formData.digitalDownloadUrl}
                     onChange={handleChange}
                     placeholder="/assets/downloads/sample.epub"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-[11px] text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Served securely through signed tokens upon payment confirmation.
                   </p>
                 </div>

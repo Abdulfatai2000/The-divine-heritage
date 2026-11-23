@@ -87,7 +87,7 @@ export function ShippingZonesView() {
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -102,7 +102,7 @@ export function ShippingZonesView() {
       <Card className="border border-border/80 p-5 bg-card">
         <form onSubmit={handleSaveThreshold} className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="font-serif font-bold text-foreground text-sm flex items-center gap-2">
+            <span className="font-sans font-bold text-foreground text-sm flex items-center gap-2">
               <DollarSign className="h-4 w-4 text-primary" />
               Storewide Free Shipping Rule
             </span>
@@ -120,7 +120,7 @@ export function ShippingZonesView() {
                 type="number"
                 value={freeShippingThreshold}
                 onChange={(e) => setFreeShippingThreshold(e.target.value)}
-                className="w-36 pl-7 pr-3 py-1.5 text-xs bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-36 pl-7 pr-3 py-1.5 text-xs bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
             <Button type="submit" variant="primary" size="sm" className="text-xs">
@@ -136,10 +136,10 @@ export function ShippingZonesView() {
           <Card key={z.id} className="border border-border/80 p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-serif font-bold text-base text-foreground">
+                <span className="font-sans font-bold text-base text-foreground">
                   {z.name}
                 </span>
-                <Badge variant={z.isActive ? 'success' : 'outline'} className="text-[10px]">
+                <Badge variant={z.isActive ? 'success' : 'outline'} className="text-xs">
                   {z.isActive ? 'Active Zone' : 'Disabled'}
                 </Badge>
               </div>
@@ -154,7 +154,7 @@ export function ShippingZonesView() {
               </div>
 
               <div className="space-y-1 pt-1 border-t border-border/60">
-                <span className="text-[11px] font-semibold text-foreground block">
+                <span className="text-xs font-semibold text-foreground block">
                   Coverage Area:
                 </span>
                 <p className="text-xs text-muted-foreground">{z.coverage}</p>
@@ -181,10 +181,10 @@ export function ShippingZonesView() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
           <form
             onSubmit={handleSaveZone}
-            className="bg-card border border-border rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl"
+            className="bg-card border border-border rounded max-w-md w-full p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-serif font-bold text-base text-foreground">
+              <h3 className="font-sans font-bold text-base text-foreground">
                 Edit Zone: {editingZone.name}
               </h3>
               <button
@@ -206,7 +206,7 @@ export function ShippingZonesView() {
                     setEditingZone((prev) => (prev ? { ...prev, name: e.target.value } : null))
                   }
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export function ShippingZonesView() {
                     }
                     min="0"
                     required
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
 
@@ -239,7 +239,7 @@ export function ShippingZonesView() {
                     }
                     required
                     placeholder="e.g. 1-3 business days"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
               </div>
@@ -254,7 +254,7 @@ export function ShippingZonesView() {
                     )
                   }
                   rows={2}
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
             </div>

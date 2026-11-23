@@ -136,28 +136,28 @@ export function SettingsTabsView({
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Shield className="h-4 w-4 text-primary" />
-                <CardTitle className="text-base font-serif">Administrator Identity</CardTitle>
+                <CardTitle className="text-base font-sans">Administrator Identity</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                <div className="rounded-lg border border-border/60 bg-muted/30 p-3 space-y-1">
+                <div className="rounded border border-border/60 bg-muted/30 p-3 space-y-1">
                   <span className="text-muted-foreground">Full Name</span>
                   <p className="font-semibold text-foreground text-sm">{user.fullName || '—'}</p>
                 </div>
-                <div className="rounded-lg border border-border/60 bg-muted/30 p-3 space-y-1">
+                <div className="rounded border border-border/60 bg-muted/30 p-3 space-y-1">
                   <span className="text-muted-foreground">Registered Email</span>
                   <p className="font-mono text-foreground text-xs">{user.email || '—'}</p>
                 </div>
-                <div className="rounded-lg border border-border/60 bg-muted/30 p-3 space-y-1">
+                <div className="rounded border border-border/60 bg-muted/30 p-3 space-y-1">
                   <span className="text-muted-foreground">Access Privilege</span>
                   <div>
-                    <Badge variant="default" className="font-mono text-[10px] mt-0.5">
+                    <Badge variant="default" className="font-mono text-xs mt-0.5">
                       {ROLE_LABELS[user.role as AdminRole] || user.role}
                     </Badge>
                   </div>
                 </div>
-                <div className="rounded-lg border border-border/60 bg-muted/30 p-3 space-y-1">
+                <div className="rounded border border-border/60 bg-muted/30 p-3 space-y-1">
                   <span className="text-muted-foreground">Account Status</span>
                   <p className="font-semibold text-emerald-600 dark:text-emerald-400 capitalize">
                     {user.status.toLowerCase()}
@@ -171,7 +171,7 @@ export function SettingsTabsView({
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Key className="h-4 w-4 text-primary" />
-                <CardTitle className="text-base font-serif">Change Administrator Password</CardTitle>
+                <CardTitle className="text-base font-sans">Change Administrator Password</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
@@ -191,16 +191,16 @@ export function SettingsTabsView({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Globe className="h-4 w-4 text-primary" />
-                <CardTitle className="text-base font-serif">Platform Branding & Store Parameters</CardTitle>
+                <CardTitle className="text-base font-sans">Platform Branding & Store Parameters</CardTitle>
               </div>
-              <Badge variant="outline" className="font-mono text-[10px]">
+              <Badge variant="outline" className="font-mono text-xs">
                 Live Storefront
               </Badge>
             </div>
           </CardHeader>
           <CardContent>
             {platformSaved && (
-              <div className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center gap-2">
+              <div className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Platform settings successfully updated in active application memory.</span>
               </div>
@@ -292,7 +292,7 @@ export function SettingsTabsView({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Server className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-base font-serif">Infrastructure & Integrated Microservices</CardTitle>
+                  <CardTitle className="text-base font-sans">Infrastructure & Integrated Microservices</CardTitle>
                 </div>
                 <span className="text-xs font-mono text-muted-foreground">4 Active Subsystems</span>
               </div>
@@ -303,18 +303,18 @@ export function SettingsTabsView({
                 <div className="py-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                      <div className="p-2 bg-primary/10 rounded text-primary">
                         <Database className="h-4 w-4" />
                       </div>
                       <div>
                         <span className="font-semibold text-foreground text-sm">PostgreSQL Relational Engine</span>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           Neon Serverless PostgreSQL with Drizzle ORM query layer & schema migrations.
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant={initialDbConnected ? 'success' : 'warning'} className="font-mono text-[10px]">
+                      <Badge variant={initialDbConnected ? 'success' : 'warning'} className="font-mono text-xs">
                         {initialDbConnected ? 'PostgreSQL Connected' : 'Stateful Memory Fallback'}
                       </Badge>
                       <Button
@@ -333,7 +333,7 @@ export function SettingsTabsView({
                     </div>
                   </div>
                   {serviceFeedback.database && (
-                    <p className="text-[11px] text-emerald-600 dark:text-emerald-400 pl-11">
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400 pl-11">
                       {serviceFeedback.database}
                     </p>
                   )}
@@ -343,18 +343,18 @@ export function SettingsTabsView({
                 <div className="py-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                      <div className="p-2 bg-primary/10 rounded text-primary">
                         <CreditCard className="h-4 w-4" />
                       </div>
                       <div>
                         <span className="font-semibold text-foreground text-sm">Paystack Payment Processor</span>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           PCI-DSS Level 1 compliant checkout, card processing, USSD, and bank transfers (NGN/USD).
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant={hasPaystackKey ? 'success' : 'outline'} className="font-mono text-[10px]">
+                      <Badge variant={hasPaystackKey ? 'success' : 'outline'} className="font-mono text-xs">
                         {hasPaystackKey ? 'Secret Key Configured' : 'Dev Simulation Mode'}
                       </Badge>
                       <Button
@@ -373,7 +373,7 @@ export function SettingsTabsView({
                     </div>
                   </div>
                   {serviceFeedback.paystack && (
-                    <p className="text-[11px] text-emerald-600 dark:text-emerald-400 pl-11">
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400 pl-11">
                       {serviceFeedback.paystack}
                     </p>
                   )}
@@ -383,18 +383,18 @@ export function SettingsTabsView({
                 <div className="py-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                      <div className="p-2 bg-primary/10 rounded text-primary">
                         <Mail className="h-4 w-4" />
                       </div>
                       <div>
                         <span className="font-semibold text-foreground text-sm">Brevo (Sendinblue) Dispatcher</span>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           Transactional receipts, dispatch notifications, password recovery & subscriber lists.
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant={hasBrevoKey ? 'success' : 'outline'} className="font-mono text-[10px]">
+                      <Badge variant={hasBrevoKey ? 'success' : 'outline'} className="font-mono text-xs">
                         {hasBrevoKey ? 'Brevo API Active' : 'Dev Simulation Mode'}
                       </Badge>
                       <Button
@@ -413,7 +413,7 @@ export function SettingsTabsView({
                     </div>
                   </div>
                   {serviceFeedback.brevo && (
-                    <p className="text-[11px] text-emerald-600 dark:text-emerald-400 pl-11">
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400 pl-11">
                       {serviceFeedback.brevo}
                     </p>
                   )}
@@ -423,18 +423,18 @@ export function SettingsTabsView({
                 <div className="py-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                      <div className="p-2 bg-primary/10 rounded text-primary">
                         <HardDrive className="h-4 w-4" />
                       </div>
                       <div>
                         <span className="font-semibold text-foreground text-sm">Digital Asset Vault & Token Delivery</span>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           Zero-Trust cryptographic access tokens for protected ePUB and PDF book downloads.
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant="success" className="font-mono text-[10px]">
+                      <Badge variant="success" className="font-mono text-xs">
                         Zero-Trust Active
                       </Badge>
                       <Button
@@ -453,7 +453,7 @@ export function SettingsTabsView({
                     </div>
                   </div>
                   {serviceFeedback.tokens && (
-                    <p className="text-[11px] text-emerald-600 dark:text-emerald-400 pl-11">
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400 pl-11">
                       {serviceFeedback.tokens}
                     </p>
                   )}
@@ -473,14 +473,14 @@ export function SettingsTabsView({
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Shield className="h-4 w-4 text-amber-500" />
-                  <CardTitle className="text-sm font-serif">Brute-Force Lockout Defense</CardTitle>
+                  <CardTitle className="text-sm font-sans">Brute-Force Lockout Defense</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="text-xs space-y-3">
                 <p className="text-muted-foreground leading-relaxed">
                   Accounts are protected by automated lockouts. After <strong>5 consecutive failed login attempts</strong>, the target account is automatically frozen for <strong>15 minutes</strong> with an audit security event logged.
                 </p>
-                <div className="p-2.5 rounded bg-muted/40 font-mono text-[11px] text-foreground flex justify-between">
+                <div className="p-2.5 rounded bg-muted/40 font-mono text-xs text-foreground flex justify-between">
                   <span>Threshold: 5 attempts</span>
                   <span className="text-emerald-600 dark:text-emerald-400">STATUS: ENFORCED</span>
                 </div>
@@ -492,14 +492,14 @@ export function SettingsTabsView({
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Lock className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-sm font-serif">Session Duration & Token Revocation</CardTitle>
+                  <CardTitle className="text-sm font-sans">Session Duration & Token Revocation</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="text-xs space-y-3">
                 <p className="text-muted-foreground leading-relaxed">
                   Administrator sessions expire after <strong>8 hours</strong> of inactivity. Signing out, changing passwords, or administrator account suspension immediately destroys the server session record.
                 </p>
-                <div className="p-2.5 rounded bg-muted/40 font-mono text-[11px] text-foreground flex justify-between">
+                <div className="p-2.5 rounded bg-muted/40 font-mono text-xs text-foreground flex justify-between">
                   <span>TTL: 28,800 seconds (8 hrs)</span>
                   <span className="text-emerald-600 dark:text-emerald-400">STATUS: ENFORCED</span>
                 </div>
@@ -511,14 +511,14 @@ export function SettingsTabsView({
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Key className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-sm font-serif">Argon2id Key Derivation</CardTitle>
+                  <CardTitle className="text-sm font-sans">Argon2id Key Derivation</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="text-xs space-y-3">
                 <p className="text-muted-foreground leading-relaxed">
                   All administrative passwords are stored using memory-hard <strong>Argon2id</strong> cryptographic algorithms with independent random salts to protect against GPU brute-force attacks.
                 </p>
-                <div className="p-2.5 rounded bg-muted/40 font-mono text-[11px] text-foreground flex justify-between">
+                <div className="p-2.5 rounded bg-muted/40 font-mono text-xs text-foreground flex justify-between">
                   <span>Algorithm: Argon2id v13</span>
                   <span className="text-emerald-600 dark:text-emerald-400">STATUS: ENFORCED</span>
                 </div>
@@ -530,14 +530,14 @@ export function SettingsTabsView({
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <FileCheck className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-sm font-serif">Transport & Cookie Hardening</CardTitle>
+                  <CardTitle className="text-sm font-sans">Transport & Cookie Hardening</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="text-xs space-y-3">
                 <p className="text-muted-foreground leading-relaxed">
                   Authentication tokens are stored exclusively in <code>HttpOnly</code> cookies with <code>SameSite=Lax</code> and <code>Secure</code> flags in production, preventing Cross-Site Scripting (XSS) leaks.
                 </p>
-                <div className="p-2.5 rounded bg-muted/40 font-mono text-[11px] text-foreground flex justify-between">
+                <div className="p-2.5 rounded bg-muted/40 font-mono text-xs text-foreground flex justify-between">
                   <span>Cookie: __tdh_session</span>
                   <span className="text-emerald-600 dark:text-emerald-400">STATUS: ENFORCED</span>
                 </div>

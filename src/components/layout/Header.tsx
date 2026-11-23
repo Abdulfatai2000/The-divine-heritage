@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/lib/cart';
 import { cn } from '@/lib/utils';
+import { Container } from '@/components/ui/Container';
 import { MobileNav } from './MobileNav';
 
 const NAV_LINKS = [
@@ -24,17 +25,27 @@ export function Header() {
   const pathname = usePathname();
   const { count } = useCart();
 
-  useEffect(() => setMobileMenuOpen(false), [pathname]);
-
+  // Close mobile drawer on route transition
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Track scroll for subtle header border/shadow
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
     return () => {
       document.body.style.overflow = '';
     };
@@ -44,12 +55,12 @@ export function Header() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 border-b bg-background transition-shadow',
-          scrolled ? 'border-border shadow-[0_8px_24px_-16px_rgba(13,19,31,0.35)]' : 'border-transparent'
+          'sticky top-0 z-40 border-b bg-background transition-shadow duration-200',
+          scrolled ? 'border-border shadow-subtle' : 'border-transparent'
         )}
       >
         <div className="h-[3px] bg-gold" aria-hidden="true" />
-        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-6">
+        <Container size="wide" className="flex h-[4.5rem] items-center justify-between">
           <Link href="/" className="font-serif text-[1.65rem] leading-none tracking-wide text-primary">
             The Divine <span className="brass italic">Heritage</span>
           </Link>
@@ -74,25 +85,25 @@ export function Header() {
             <Link
               href="/cart"
               aria-label={`Cart, ${count} items`}
-              className="card-link relative inline-flex h-11 w-11 items-center justify-center border border-border text-primary transition-colors hover:border-primary"
+              className="card-link relative inline-flex h-11 w-11 items-center justify-center rounded border border-border text-primary transition-colors hover:border-primary"
             >
-              <ShoppingBag className="h-[1.15rem] w-[1.15rem]" />
+              <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
               {count > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-accent-foreground">
+                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-accent-foreground font-sans">
                   {count}
                 </span>
               )}
             </Link>
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center border border-border text-primary lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded border border-border text-primary lg:hidden"
               aria-label="Open mobile menu"
               onClick={() => setMobileMenuOpen(true)}
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
             </button>
           </div>
-        </div>
+        </Container>
       </header>
 
       <MobileNav isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} pathname={pathname} links={NAV_LINKS} />

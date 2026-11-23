@@ -4,10 +4,10 @@ import React, { useState, useEffect } from 'react';
 import { Clock, Sparkles } from 'lucide-react';
 
 interface EventCountdownProps {
-  targetDate: string;
+  targetDate: string; // ISO 8601 date string
   label?: string;
-  className?: string;
   onConcludedLabel?: string;
+  className?: string;
 }
 
 interface TimeRemaining {
@@ -20,9 +20,9 @@ interface TimeRemaining {
 
 export function EventCountdown({
   targetDate,
-  label = 'Cohort Intake Commences In',
+  label = 'Next Cohort Intake',
+  onConcludedLabel = 'Cohort in Session / Registration Live',
   className = '',
-  onConcludedLabel = 'Intake Active / In Session',
 }: EventCountdownProps) {
   const [mounted, setMounted] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState<TimeRemaining>({
@@ -36,10 +36,10 @@ export function EventCountdown({
   useEffect(() => {
     setMounted(true);
 
-    function calculateTime() {
-      const target = new Date(targetDate).getTime();
+    const calculateTime = () => {
+      const targetTime = new Date(targetDate).getTime();
       const now = new Date().getTime();
-      const difference = target - now;
+      const difference = targetTime - now;
 
       if (difference <= 0) {
         setTimeRemaining({
@@ -64,7 +64,7 @@ export function EventCountdown({
         seconds,
         isConcluded: false,
       });
-    }
+    };
 
     calculateTime();
     const interval = setInterval(calculateTime, 1000);
@@ -75,16 +75,16 @@ export function EventCountdown({
   // SSR skeleton placeholder to prevent hydration mismatch
   if (!mounted) {
     return (
-      <div className={`rounded-lg border border-gold/30 bg-secondary/30 p-4 ${className}`}>
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold">
-          <Clock className="h-3.5 w-3.5" />
+      <div className={`rounded border border-gold/30 bg-secondary/30 p-4 font-sans ${className}`}>
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brass">
+          <Clock className="h-4 w-4" strokeWidth={1.5} />
           <span>{label}</span>
         </div>
         <div className="mt-3 grid grid-cols-4 gap-2 text-center">
           {['Days', 'Hours', 'Mins', 'Secs'].map((unit) => (
             <div key={unit} className="rounded bg-background/80 p-2.5 border border-border/60">
-              <span className="font-serif text-2xl font-bold text-primary">--</span>
-              <span className="block text-[10px] uppercase tracking-wider text-muted-foreground mt-0.5">
+              <span className="font-serif text-2xl font-bold text-primary lining-nums tabular-nums">--</span>
+              <span className="block text-xs uppercase tracking-wider text-muted-foreground mt-0.5">
                 {unit}
               </span>
             </div>
@@ -96,9 +96,9 @@ export function EventCountdown({
 
   if (timeRemaining.isConcluded) {
     return (
-      <div className={`rounded-lg border border-gold/50 bg-gold/10 p-4 text-center ${className}`}>
-        <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold">
-          <Sparkles className="h-4 w-4" />
+      <div className={`rounded border border-gold/50 bg-gold/10 p-4 text-center font-sans ${className}`}>
+        <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-brass">
+          <Sparkles className="h-4 w-4" strokeWidth={1.5} />
           <span>{onConcludedLabel}</span>
         </div>
         <p className="text-xs text-muted-foreground mt-1">
@@ -109,13 +109,13 @@ export function EventCountdown({
   }
 
   return (
-    <div className={`rounded-lg border border-gold/40 bg-card/90 p-4 shadow-sm ${className}`}>
+    <div className={`rounded border border-gold/40 bg-card p-4 shadow-subtle font-sans ${className}`}>
       <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-brand text-gold">
-          <Clock className="h-3.5 w-3.5 text-gold animate-pulse" />
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brass">
+          <Clock className="h-4 w-4 text-brass" strokeWidth={1.5} />
           <span>{label}</span>
         </div>
-        <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+        <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
           Intake Open
         </span>
       </div>
@@ -140,18 +140,17 @@ function TimeUnit({
   highlight?: boolean;
 }) {
   return (
-    <div className="flex flex-col rounded-md border border-border/80 bg-background/90 p-2.5 shadow-sm">
+    <div className="flex flex-col rounded border border-border/80 bg-background/90 p-2.5 shadow-subtle">
       <span
-        className={`font-serif text-2xl sm:text-3xl font-bold tracking-tight transition-all ${
-          highlight ? 'text-gold' : 'text-primary'
+        className={`font-serif text-2xl sm:text-3xl font-bold tracking-tight lining-nums tabular-nums transition-all ${
+          highlight ? 'text-brass' : 'text-primary'
         }`}
       >
         {String(value).padStart(2, '0')}
       </span>
-      <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mt-0.5">
+      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-0.5">
         {label}
       </span>
     </div>
   );
 }
-

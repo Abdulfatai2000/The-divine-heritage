@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { works } from '@/data/catalog';
 import { PORTFOLIO_ITEMS } from '@/features/portfolio/data/portfolio-data';
+import { Container } from '@/components/ui/Container';
 
 interface PortfolioDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -41,82 +42,84 @@ export default async function PortfolioDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
-      {/* Return Link */}
-      <Link
-        href="/portfolio"
-        className="text-sm text-muted-foreground hover:text-primary transition-colors inline-block"
-      >
-        &larr; All work
-      </Link>
+    <div className="section bg-background font-sans">
+      <Container size="wide">
+        {/* Return Link */}
+        <Link
+          href="/portfolio"
+          className="inline-flex min-h-[44px] items-center text-sm font-semibold uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
+        >
+          &larr; All work
+        </Link>
 
-      {/* Main Engagement Showcase */}
-      <div className="mt-10 grid gap-14 md:grid-cols-12 md:items-center">
-        <div className="md:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden bg-muted shadow-card">
-            <img
-              src={cover}
-              alt={title}
-              className="h-full w-full object-cover"
-            />
+        {/* Main Engagement Showcase */}
+        <div className="mt-8 grid gap-14 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-5">
+            <div className="relative aspect-portrait overflow-hidden bg-muted shadow-card">
+              <img
+                src={cover}
+                alt={title}
+                className="h-full w-full object-cover rounded-none"
+              />
+            </div>
           </div>
-        </div>
 
-        <div className="rise md:col-span-7 space-y-6">
-          <p className="eyebrow">
-            {category} &bull; {client}
-          </p>
-          <h1 className="text-4xl font-serif text-primary sm:text-5xl md:text-6xl">
-            {title}
-          </h1>
-          <p className="text-lg leading-relaxed text-foreground/90">
-            {summary}
-          </p>
-
-          <div className="rounded-lg border border-border bg-card p-6 space-y-3 text-sm">
-            <h3 className="font-serif text-base font-semibold text-primary">
-              Stewardship & Objectives
-            </h3>
-            <p className="text-muted-foreground leading-relaxed text-xs">
-              Every initiative under The Divine Heritage portfolio is approached with a commitment to enduring depth, aesthetic dignity, and transformative impact for participants and institutional audiences.
+          <div className="rise md:col-span-7 space-y-6">
+            <p className="eyebrow">
+              {category} &bull; {client}
             </p>
-          </div>
+            <h1 className="font-serif text-h1 text-primary">
+              {title}
+            </h1>
+            <p className="text-lead leading-relaxed text-foreground/90">
+              {summary}
+            </p>
 
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              className="inline-block bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
-            >
-              Inquire About Similar Engagements
-            </Link>
+            <div className="rounded border border-border bg-card p-6 space-y-2 text-sm">
+              <h3 className="font-sans font-semibold text-base text-primary">
+                Stewardship & Objectives
+              </h3>
+              <p className="text-muted-foreground leading-relaxed text-sm">
+                Every initiative under The Divine Heritage portfolio is approached with a commitment to enduring depth, aesthetic dignity, and transformative impact for participants and institutional audiences.
+              </p>
+            </div>
+
+            <div className="pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-[44px] items-center rounded bg-primary px-8 py-3 text-btn font-semibold text-primary-foreground hover:bg-primary-hover shadow-sm uppercase tracking-[0.08em] transition-all"
+              >
+                Inquire About Similar Engagements
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Related Portfolio Projects */}
-      {relatedWorks.length > 0 && (
-        <section className="mt-28 border-t border-border pt-16">
-          <h2 className="text-3xl font-serif text-primary md:text-4xl">Related projects</h2>
-          <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {relatedWorks.map((w) => (
-              <Link key={w.slug} href={`/portfolio/${w.slug}`} className="group block">
-                <div className="aspect-[4/5] overflow-hidden bg-muted shadow-card">
-                  <img
-                    src={w.cover}
-                    alt={w.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <p className="eyebrow mt-4">{w.category}</p>
-                <h3 className="mt-1 font-serif text-xl text-primary group-hover:text-gold transition-colors">
-                  {w.title}
-                </h3>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+        {/* Related Portfolio Projects */}
+        {relatedWorks.length > 0 && (
+          <section className="mt-28 border-t border-border pt-16">
+            <h2 className="font-serif text-h2 text-primary">Related projects</h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-3">
+              {relatedWorks.map((w) => (
+                <Link key={w.slug} href={`/portfolio/${w.slug}`} className="group block">
+                  <div className="aspect-portrait overflow-hidden bg-muted shadow-card">
+                    <img
+                      src={w.cover}
+                      alt={w.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 rounded-none"
+                    />
+                  </div>
+                  <p className="eyebrow mt-4">{w.category}</p>
+                  <h3 className="mt-2 font-serif text-h3 text-primary group-hover:text-brass transition-colors line-clamp-2">
+                    {w.title}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </Container>
     </div>
   );
 }

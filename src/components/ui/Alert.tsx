@@ -24,7 +24,7 @@ export function Alert({
   return (
     <div
       role="alert"
-      className={cn('relative w-full rounded-lg border p-4 text-sm', variants[variant], className)}
+      className={cn('relative w-full rounded border p-4 text-sm font-sans', variants[variant], className)}
       {...props}
     >
       {children}
@@ -39,7 +39,7 @@ export function AlertTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h5
-      className={cn('font-serif font-bold tracking-tight mb-1 text-foreground', className)}
+      className={cn('font-sans font-semibold text-sm tracking-tight mb-1 text-foreground', className)}
       {...props}
     >
       {children}
@@ -54,11 +54,10 @@ export function AlertDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <div
-      className={cn('text-xs leading-relaxed text-muted-foreground', className)}
+      className={cn('text-sm leading-relaxed text-muted-foreground', className)}
       {...props}
     >
       {children}
     </div>
   );
 }
-

@@ -43,7 +43,7 @@ export default async function AdminAuditLogsPage() {
     <div className="space-y-6 max-w-7xl">
       {/* Page Header */}
       <div className="border-b border-border pb-6">
-        <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+        <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
           Security & Traceability
         </span>
         <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">

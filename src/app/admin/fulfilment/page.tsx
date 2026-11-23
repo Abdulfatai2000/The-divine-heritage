@@ -21,7 +21,7 @@ export default async function AdminFulfilmentPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Logistics & Warehousing Operations
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -46,7 +46,7 @@ export default async function AdminFulfilmentPage() {
             <div className="text-2xl font-bold font-serif text-amber-500">
               {pendingCount}
             </div>
-            <p className="text-[11px] text-muted-foreground">Confirmed paid orders</p>
+            <p className="text-xs text-muted-foreground">Confirmed paid orders</p>
           </CardContent>
         </Card>
 
@@ -61,7 +61,7 @@ export default async function AdminFulfilmentPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {inTransitCount}
             </div>
-            <p className="text-[11px] text-muted-foreground">Handed over to couriers</p>
+            <p className="text-xs text-muted-foreground">Handed over to couriers</p>
           </CardContent>
         </Card>
 
@@ -76,7 +76,7 @@ export default async function AdminFulfilmentPage() {
             <div className="text-2xl font-bold font-serif text-emerald-500">
               {deliveredCount}
             </div>
-            <p className="text-[11px] text-muted-foreground">Signed & delivered</p>
+            <p className="text-xs text-muted-foreground">Signed & delivered</p>
           </CardContent>
         </Card>
 
@@ -91,7 +91,7 @@ export default async function AdminFulfilmentPage() {
             <div className="text-xl font-bold font-serif text-foreground">
               Gold-Foil Seal
             </div>
-            <p className="text-[11px] text-muted-foreground">With signature ribbon & card</p>
+            <p className="text-xs text-muted-foreground">With signature ribbon & card</p>
           </CardContent>
         </Card>
       </div>

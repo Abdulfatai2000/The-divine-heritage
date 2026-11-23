@@ -51,7 +51,7 @@ export default async function AdminDashboardPage() {
       {/* Welcome Banner */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Executive Operations Center
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -63,7 +63,7 @@ export default async function AdminDashboardPage() {
               {user ? ROLE_LABELS[user.role] : 'Unauthenticated'}
             </span>
             {user?.lastLoginAt && (
-              <span className="ml-3 font-mono text-[11px] text-muted-foreground">
+              <span className="ml-3 font-mono text-xs text-muted-foreground">
                 Last authenticated: {new Date(user.lastLoginAt).toLocaleString()}
               </span>
             )}
@@ -105,7 +105,7 @@ export default async function AdminDashboardPage() {
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Settled Revenue
             </span>
-            <span className="p-2 rounded-lg bg-primary/10 text-primary">
+            <span className="p-2 rounded bg-primary/10 text-primary">
               <ShoppingBag className="h-4 w-4" />
             </span>
           </CardHeader>
@@ -113,7 +113,7 @@ export default async function AdminDashboardPage() {
             <div className="text-2xl font-bold font-serif text-primary">
               {naira(metrics.totalRevenue)}
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               From verified Paystack transactions
             </p>
           </CardContent>
@@ -124,7 +124,7 @@ export default async function AdminDashboardPage() {
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Total Orders
             </span>
-            <span className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+            <span className="p-2 rounded bg-blue-500/10 text-blue-400">
               <Package className="h-4 w-4" />
             </span>
           </CardHeader>
@@ -132,7 +132,7 @@ export default async function AdminDashboardPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {metrics.totalOrders}
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {metrics.pendingOrders} pending fulfilment &bull; {metrics.fulfilledOrders} delivered
             </p>
           </CardContent>
@@ -143,7 +143,7 @@ export default async function AdminDashboardPage() {
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Active Patrons
             </span>
-            <span className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <span className="p-2 rounded bg-emerald-500/10 text-emerald-400">
               <Users className="h-4 w-4" />
             </span>
           </CardHeader>
@@ -151,7 +151,7 @@ export default async function AdminDashboardPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {metrics.totalCustomers}
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Registered customers & purchasers
             </p>
           </CardContent>
@@ -168,7 +168,7 @@ export default async function AdminDashboardPage() {
             <div className="text-2xl font-bold font-serif text-emerald-500">
               Healthy
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {dbHealth.configured ? 'Neon PostgreSQL connected' : 'Local preview engine active'}
             </p>
           </CardContent>
@@ -195,7 +195,7 @@ export default async function AdminDashboardPage() {
           <Card className="border border-border/80 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+                <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
                   <tr>
                     <th className="py-3 px-4">Order Ref</th>
                     <th className="py-3 px-4">Customer</th>
@@ -212,7 +212,7 @@ export default async function AdminDashboardPage() {
                       </td>
                       <td className="py-3 px-4">
                         <div className="font-medium text-foreground">{ord.customerName}</div>
-                        <div className="text-[11px] text-muted-foreground">{ord.customerEmail}</div>
+                        <div className="text-xs text-muted-foreground">{ord.customerEmail}</div>
                       </td>
                       <td className="py-3 px-4 font-serif font-semibold text-primary">
                         {naira(ord.totalAmount)}
@@ -226,7 +226,7 @@ export default async function AdminDashboardPage() {
                               ? 'secondary'
                               : 'warning'
                           }
-                          className="font-mono text-[10px]"
+                          className="font-mono text-xs"
                         >
                           {ord.orderStatus}
                         </Badge>
@@ -263,11 +263,11 @@ export default async function AdminDashboardPage() {
               lowStockProducts.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between p-2.5 rounded-lg border border-border/60 bg-muted/20"
+                  className="flex items-center justify-between p-2.5 rounded border border-border/60 bg-muted/20"
                 >
                   <div className="space-y-0.5">
                     <p className="text-xs font-semibold text-foreground">{p.title}</p>
-                    <p className="text-[11px] text-muted-foreground">SKU: {p.sku}</p>
+                    <p className="text-xs text-muted-foreground">SKU: {p.sku}</p>
                   </div>
                   <div className="text-right">
                     <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-amber-500">
@@ -294,7 +294,7 @@ export default async function AdminDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border/60">
             <div className="flex items-center gap-2">
               <Inbox className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base font-serif">Recent Enquiries</CardTitle>
+              <CardTitle className="text-base font-sans">Recent Enquiries</CardTitle>
             </div>
             <Link href="/admin/enquiries">
               <Button variant="ghost" size="sm" className="h-7 text-xs text-primary">
@@ -307,7 +307,7 @@ export default async function AdminDashboardPage() {
               <div key={enq.id} className="py-2.5 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-xs text-foreground">{enq.fullName}</span>
-                  <Badge variant={enq.status === 'NEW' ? 'warning' : 'outline'} className="text-[10px]">
+                  <Badge variant={enq.status === 'NEW' ? 'warning' : 'outline'} className="text-xs">
                     {enq.status}
                   </Badge>
                 </div>
@@ -322,7 +322,7 @@ export default async function AdminDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border/60">
             <div className="flex items-center gap-2">
               <Shield className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base font-serif">Security Audit Trail</CardTitle>
+              <CardTitle className="text-base font-sans">Security Audit Trail</CardTitle>
             </div>
             <Link href="/admin/audit-logs">
               <Button variant="ghost" size="sm" className="h-7 text-xs text-primary">
@@ -338,9 +338,9 @@ export default async function AdminDashboardPage() {
                 <div key={log.id} className="py-2.5 flex items-center justify-between text-xs">
                   <div className="space-y-0.5">
                     <span className="font-mono font-medium text-foreground">{log.action}</span>
-                    <p className="text-[11px] text-muted-foreground">Resource: {log.resource}</p>
+                    <p className="text-xs text-muted-foreground">Resource: {log.resource}</p>
                   </div>
-                  <span className="font-mono text-[10px] text-muted-foreground">
+                  <span className="font-mono text-xs text-muted-foreground">
                     {new Date(log.createdAt).toLocaleTimeString()}
                   </span>
                 </div>

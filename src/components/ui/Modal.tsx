@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import { X } from 'lucide-react';
 
 export interface ModalProps {
   isOpen: boolean;
@@ -46,7 +47,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans"
       role="dialog"
       aria-modal="true"
       aria-labelledby={title ? 'modal-title' : undefined}
@@ -54,7 +55,7 @@ export function Modal({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-heritage-navy-950/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-ink/80 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -63,7 +64,7 @@ export function Modal({
       <div
         ref={modalRef}
         className={cn(
-          'relative z-10 w-full max-w-lg rounded-lg border border-border bg-card p-6 shadow-elevated transition-all sm:p-8',
+          'relative z-10 w-full max-w-lg rounded border border-border bg-card p-6 shadow-card transition-all sm:p-8',
           className
         )}
       >
@@ -72,7 +73,7 @@ export function Modal({
             {title && (
               <h3
                 id="modal-title"
-                className="font-serif text-xl font-bold tracking-tight text-foreground"
+                className="font-serif text-h3 font-semibold tracking-tight text-foreground"
               >
                 {title}
               </h3>
@@ -80,7 +81,7 @@ export function Modal({
             {description && (
               <p
                 id="modal-description"
-                className="mt-1 text-xs text-muted-foreground"
+                className="mt-1 text-sm text-muted-foreground leading-relaxed"
               >
                 {description}
               </p>
@@ -88,22 +89,10 @@ export function Modal({
           </div>
           <button
             onClick={onClose}
-            className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-11 w-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0"
             aria-label="Close dialog"
           >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <X className="h-5 w-5" strokeWidth={1.5} />
           </button>
         </div>
 
@@ -112,4 +101,3 @@ export function Modal({
     </div>
   );
 }
-

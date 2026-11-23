@@ -89,7 +89,7 @@ export function ProductManagementTable({
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <span>{feedback}</span>
           <button onClick={() => setFeedback(null)} className="font-bold ml-2">
             &times;
@@ -107,7 +107,7 @@ export function ProductManagementTable({
               placeholder="Search by title, SKU, or category..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
@@ -116,7 +116,7 @@ export function ProductManagementTable({
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               aria-label="Filter by Category"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Categories</option>
               {categories.map((c) => (
@@ -130,7 +130,7 @@ export function ProductManagementTable({
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
               aria-label="Filter by Product Type"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Types</option>
               <option value="PHYSICAL">Physical Edition</option>
@@ -142,7 +142,7 @@ export function ProductManagementTable({
               value={stockFilter}
               onChange={(e) => setStockFilter(e.target.value)}
               aria-label="Filter by Stock Status"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Stock Statuses</option>
               <option value="in_stock">In Stock (&gt;80)</option>
@@ -173,7 +173,7 @@ export function ProductManagementTable({
             Showing <strong className="text-foreground">{filteredProducts.length}</strong> of{' '}
             {products.length} products
           </span>
-          <span className="font-mono text-[11px]">
+          <span className="font-mono text-xs">
             Pricing Currency: NGN (₦)
           </span>
         </div>
@@ -183,7 +183,7 @@ export function ProductManagementTable({
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Publication / Item</th>
                 <th className="py-3 px-4">SKU & Category</th>
@@ -227,13 +227,13 @@ export function ProductManagementTable({
                               <Link href={`/admin/products/${p.id}`}>{p.title}</Link>
                             </span>
                             {p.isFlagship && (
-                              <Badge variant="outline" className="text-[9px] px-1 py-0 text-amber-500 border-amber-500/40">
+                              <Badge variant="outline" className="text-xs px-1 py-0 text-amber-500 border-amber-500/40">
                                 Flagship
                               </Badge>
                             )}
                           </div>
                           {p.subtitle && (
-                            <p className="text-[11px] text-muted-foreground truncate">
+                            <p className="text-xs text-muted-foreground truncate">
                               {p.subtitle}
                             </p>
                           )}
@@ -243,8 +243,8 @@ export function ProductManagementTable({
 
                     {/* SKU & Category */}
                     <td className="py-3 px-4">
-                      <div className="font-mono text-[11px] text-foreground">{p.sku}</div>
-                      <div className="text-[11px] text-muted-foreground">{p.category}</div>
+                      <div className="font-mono text-xs text-foreground">{p.sku}</div>
+                      <div className="text-xs text-muted-foreground">{p.category}</div>
                     </td>
 
                     {/* Type Badge */}
@@ -257,7 +257,7 @@ export function ProductManagementTable({
                             ? 'outline'
                             : 'default'
                         }
-                        className="text-[10px]"
+                        className="text-xs"
                       >
                         {p.productType}
                       </Badge>
@@ -265,11 +265,11 @@ export function ProductManagementTable({
 
                     {/* Price */}
                     <td className="py-3 px-4">
-                      <div className="font-serif font-semibold text-primary text-sm">
+                      <div className="font-sans font-semibold text-primary text-sm">
                         {naira(p.price)}
                       </div>
                       {p.salePrice && (
-                        <div className="text-[10px] text-muted-foreground line-through">
+                        <div className="text-xs text-muted-foreground line-through">
                           {naira(p.salePrice)}
                         </div>
                       )}
@@ -291,7 +291,7 @@ export function ProductManagementTable({
                           {p.stockCount} units
                         </span>
                       </div>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {p.stockCount === 0
                           ? 'Out of stock'
                           : p.stockCount <= 80
@@ -308,7 +308,7 @@ export function ProductManagementTable({
                       >
                         <Badge
                           variant={p.isPublished ? 'success' : 'outline'}
-                          className="cursor-pointer text-[10px]"
+                          className="cursor-pointer text-xs"
                         >
                           {p.isPublished ? 'Live on Store' : 'Draft'}
                         </Badge>

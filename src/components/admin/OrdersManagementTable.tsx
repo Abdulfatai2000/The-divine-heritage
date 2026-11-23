@@ -79,7 +79,7 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
                 placeholder="Search by order ref, patron name, or tracking..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               />
             </div>
 
@@ -88,7 +88,7 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by Order Status"
-                className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               >
                 <option value="all">All Order Statuses</option>
                 <option value="PENDING">Pending</option>
@@ -104,7 +104,7 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
                 value={paymentFilter}
                 onChange={(e) => setPaymentFilter(e.target.value)}
                 aria-label="Filter by Payment Status"
-                className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+                className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
               >
                 <option value="all">All Payments</option>
                 <option value="PAID">Paid / Verified</option>
@@ -131,7 +131,7 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
             Displaying <strong className="text-foreground">{filteredOrders.length}</strong> of{' '}
             {orders.length} total orders
           </span>
-          <span className="font-mono text-[11px]">Payment Gateway: Paystack</span>
+          <span className="font-mono text-xs">Payment Gateway: Paystack</span>
         </div>
       </Card>
 
@@ -139,7 +139,7 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Order Reference</th>
                 <th className="py-3 px-4">Customer Details</th>
@@ -168,7 +168,7 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
                       >
                         {ord.orderReference}
                       </Link>
-                      <span className="font-mono text-[10px] text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {new Date(ord.createdAt).toLocaleDateString('en-GB', {
                           day: 'numeric',
                           month: 'short',
@@ -180,15 +180,15 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
                     {/* Customer */}
                     <td className="py-3 px-4">
                       <div className="font-medium text-foreground">{ord.customerName}</div>
-                      <div className="text-[11px] text-muted-foreground">{ord.customerEmail}</div>
-                      <div className="font-mono text-[10px] text-muted-foreground">{ord.customerPhone}</div>
+                      <div className="text-xs text-muted-foreground">{ord.customerEmail}</div>
+                      <div className="font-mono text-xs text-muted-foreground">{ord.customerPhone}</div>
                     </td>
 
                     {/* Items */}
                     <td className="py-3 px-4">
                       <div className="space-y-0.5 max-w-xs">
                         {ord.items.map((item, idx) => (
-                          <div key={idx} className="text-[11px] text-foreground truncate">
+                          <div key={idx} className="text-xs text-foreground truncate">
                             <span className="font-mono font-semibold">{item.quantity}x</span>{' '}
                             {item.productTitle}
                           </div>
@@ -198,11 +198,11 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
 
                     {/* Total Amount */}
                     <td className="py-3 px-4">
-                      <div className="font-serif font-bold text-primary text-sm">
+                      <div className="font-sans font-bold text-primary text-sm">
                         {naira(ord.totalAmount)}
                       </div>
                       {ord.discountAmount > 0 && (
-                        <div className="text-[10px] text-emerald-600 dark:text-emerald-400">
+                        <div className="text-xs text-emerald-600 dark:text-emerald-400">
                           - {naira(ord.discountAmount)} discount
                         </div>
                       )}
@@ -218,11 +218,11 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
                             ? 'outline'
                             : 'warning'
                         }
-                        className="text-[10px] font-mono"
+                        className="text-xs font-mono"
                       >
                         {ord.paymentStatus}
                       </Badge>
-                      <div className="text-[10px] text-muted-foreground mt-0.5">
+                      <div className="text-xs text-muted-foreground mt-0.5">
                         {ord.paymentMethod}
                       </div>
                     </td>
@@ -239,12 +239,12 @@ export function OrdersManagementTable({ initialOrders }: OrdersManagementTablePr
                             ? 'destructive'
                             : 'warning'
                         }
-                        className="text-[10px] font-mono"
+                        className="text-xs font-mono"
                       >
                         {ord.orderStatus}
                       </Badge>
                       {ord.trackingNumber && (
-                        <div className="text-[10px] font-mono text-muted-foreground mt-0.5">
+                        <div className="text-xs font-mono text-muted-foreground mt-0.5">
                           {ord.trackingNumber}
                         </div>
                       )}

@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 space-y-5 rounded-lg border border-border bg-card p-8 shadow-sm"
+        className="mt-6 space-y-5 rounded border border-border bg-card p-8 shadow-sm"
       >
         <div className="space-y-2">
           <label
@@ -107,7 +107,7 @@ export default function AdminLoginPage() {
 
         <div className="flex items-center justify-between text-xs">
           <span className="text-muted-foreground">Bypass Enabled</span>
-          <span className="font-mono text-[11px] text-gold">Preview Access</span>
+          <span className="font-mono text-xs text-gold">Preview Access</span>
         </div>
 
         <button

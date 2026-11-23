@@ -18,7 +18,7 @@ export default async function AdminDiscountsPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Store Marketing & Promotions
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -43,7 +43,7 @@ export default async function AdminDiscountsPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {discounts.length}
             </div>
-            <p className="text-[11px] text-muted-foreground">Promo codes created</p>
+            <p className="text-xs text-muted-foreground">Promo codes created</p>
           </CardContent>
         </Card>
 
@@ -58,7 +58,7 @@ export default async function AdminDiscountsPage() {
             <div className="text-2xl font-bold font-serif text-emerald-500">
               {activeCount}
             </div>
-            <p className="text-[11px] text-muted-foreground">Currently valid at checkout</p>
+            <p className="text-xs text-muted-foreground">Currently valid at checkout</p>
           </CardContent>
         </Card>
 
@@ -73,7 +73,7 @@ export default async function AdminDiscountsPage() {
             <div className="text-2xl font-bold font-serif text-foreground">
               {totalRedemptions}
             </div>
-            <p className="text-[11px] text-muted-foreground">Checkout discount uses</p>
+            <p className="text-xs text-muted-foreground">Checkout discount uses</p>
           </CardContent>
         </Card>
 
@@ -88,7 +88,7 @@ export default async function AdminDiscountsPage() {
             <div className="text-xl font-bold font-serif text-foreground">
               Zero-Trust Server
             </div>
-            <p className="text-[11px] text-muted-foreground">Evaluated strictly on backend</p>
+            <p className="text-xs text-muted-foreground">Evaluated strictly on backend</p>
           </CardContent>
         </Card>
       </div>

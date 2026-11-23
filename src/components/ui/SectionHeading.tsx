@@ -28,9 +28,9 @@ export function SectionHeading({
   };
 
   const titleSizes = {
-    sm: 'text-xl sm:text-2xl font-serif font-bold',
-    md: 'text-2xl sm:text-4xl font-serif font-bold',
-    lg: 'text-3xl sm:text-5xl lg:text-6xl font-serif font-extrabold',
+    sm: 'text-h3 font-serif font-semibold',
+    md: 'text-h2 font-serif font-semibold',
+    lg: 'text-h1 font-serif font-semibold',
   };
 
   const maxContentWidths = {
@@ -50,7 +50,7 @@ export function SectionHeading({
       {...props}
     >
       {eyebrow && (
-        <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+        <span className="eyebrow">
           {eyebrow}
         </span>
       )}
@@ -63,11 +63,10 @@ export function SectionHeading({
         {title}
       </Component>
       {description && (
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base text-pretty mt-2">
+        <p className="mt-3 text-lead text-muted-foreground leading-relaxed text-balance">
           {description}
         </p>
       )}
     </div>
   );
 }
-

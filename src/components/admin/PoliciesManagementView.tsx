@@ -96,7 +96,7 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -120,7 +120,7 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
                 key={p.id}
                 type="button"
                 onClick={() => handleSelectPolicy(p)}
-                className={`w-full text-left p-3.5 rounded-lg border transition-all ${
+                className={`w-full text-left p-3.5 rounded border transition-all ${
                   isActive
                     ? 'bg-card border-primary/60 shadow-xs'
                     : 'bg-muted/20 border-border/60 hover:bg-muted/40'
@@ -128,20 +128,20 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`font-serif font-bold text-sm block ${
+                    className={`font-sans font-bold text-sm block ${
                       isActive ? 'text-primary' : 'text-foreground'
                     }`}
                   >
                     {p.title}
                   </span>
-                  <Badge variant={isActive ? 'secondary' : 'outline'} className="text-[9px]">
+                  <Badge variant={isActive ? 'secondary' : 'outline'} className="text-xs">
                     /{p.slug}
                   </Badge>
                 </div>
-                <p className="text-[11px] text-muted-foreground line-clamp-1 mt-1">
+                <p className="text-xs text-muted-foreground line-clamp-1 mt-1">
                   {p.summary}
                 </p>
-                <span className="font-mono text-[10px] text-muted-foreground/80 block mt-2">
+                <span className="font-mono text-xs text-muted-foreground/80 block mt-2">
                   Updated: {p.lastUpdated}
                 </span>
               </button>
@@ -190,7 +190,7 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
                         onChange={(e) =>
                           setEditingPolicy({ ...editingPolicy, title: e.target.value })
                         }
-                        className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                        className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                       />
                     </div>
                     <div className="space-y-1">
@@ -202,7 +202,7 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
                           setEditingPolicy({ ...editingPolicy, lastUpdated: e.target.value })
                         }
                         placeholder="March 2026"
-                        className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                        className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                       />
                     </div>
                   </div>
@@ -215,7 +215,7 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
                         setEditingPolicy({ ...editingPolicy, summary: e.target.value })
                       }
                       rows={2}
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                      className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                     />
                   </div>
 
@@ -240,14 +240,14 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
                     {editingPolicy.sections.map((sec, idx) => (
                       <div
                         key={idx}
-                        className="p-3.5 rounded-lg border border-border/60 bg-muted/20 space-y-2.5"
+                        className="p-3.5 rounded border border-border/60 bg-muted/20 space-y-2.5"
                       >
                         <div className="flex items-center justify-between">
                           <input
                             type="text"
                             value={sec.heading}
                             onChange={(e) => handleSectionChange(idx, 'heading', e.target.value)}
-                            className="font-serif font-bold text-xs bg-background border border-border px-2.5 py-1.5 rounded-md text-foreground w-3/4 focus:outline-none focus:ring-1 focus:ring-primary"
+                            className="font-sans font-bold text-xs bg-background border border-border px-2.5 py-1.5 rounded text-foreground w-3/4 focus:outline-none focus:ring-1 focus:ring-primary"
                           />
                           {editingPolicy.sections.length > 1 && (
                             <button
@@ -264,7 +264,7 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
                           value={sec.body}
                           onChange={(e) => handleSectionChange(idx, 'body', e.target.value)}
                           rows={3}
-                          className="w-full px-3 py-2 bg-background border border-border rounded-md text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs leading-relaxed"
+                          className="w-full px-3 py-2 bg-background border border-border rounded text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs leading-relaxed"
                         />
                       </div>
                     ))}

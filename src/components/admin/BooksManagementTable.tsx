@@ -103,7 +103,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <span>{feedback}</span>
           <button onClick={() => setFeedback(null)} className="font-bold ml-2">
             &times;
@@ -121,7 +121,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
               placeholder="Search books by title, ISBN, or theme..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-background border border-border focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               aria-label="Filter by Theme"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Literary Themes</option>
               {categories.map((c) => (
@@ -144,7 +144,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
               value={selectedFormat}
               onChange={(e) => setSelectedFormat(e.target.value)}
               aria-label="Filter by Format"
-              className="text-xs bg-background border border-border rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
+              className="text-xs bg-background border border-border rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary text-foreground"
             >
               <option value="all">All Formats</option>
               <option value="hardcover">Hardcover</option>
@@ -175,7 +175,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
             Curated Volumes: <strong className="text-foreground">{filteredBooks.length}</strong> of{' '}
             {books.length} publications
           </span>
-          <span className="font-mono text-[11px]">Editorial Imprint: The Divine Heritage</span>
+          <span className="font-mono text-xs">Editorial Imprint: The Divine Heritage</span>
         </div>
       </Card>
 
@@ -183,7 +183,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
       <Card className="border border-border/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase text-xs tracking-wider font-semibold">
               <tr>
                 <th className="py-3 px-4">Publication Details</th>
                 <th className="py-3 px-4">Theme & Year</th>
@@ -224,12 +224,12 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
                         <div className="space-y-0.5 max-w-sm">
                           <Link
                             href={`/admin/books/${b.id}`}
-                            className="font-serif font-bold text-foreground text-sm hover:text-primary transition-colors block"
+                            className="font-sans font-bold text-foreground text-sm hover:text-primary transition-colors block"
                           >
                             {b.title}
                           </Link>
                           {b.subtitle && (
-                            <p className="text-[11px] text-muted-foreground line-clamp-1">
+                            <p className="text-xs text-muted-foreground line-clamp-1">
                               {b.subtitle}
                             </p>
                           )}
@@ -240,7 +240,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
                     {/* Theme & Year */}
                     <td className="py-3 px-4">
                       <div className="font-medium text-foreground">{b.category}</div>
-                      <div className="text-[11px] text-muted-foreground flex items-center gap-1">
+                      <div className="text-xs text-muted-foreground flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
                         <span>{b.year || '2026'}</span>
                       </div>
@@ -249,18 +249,18 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
                     {/* Binding & ISBN */}
                     <td className="py-3 px-4">
                       <div className="text-foreground">{b.format}</div>
-                      <div className="font-mono text-[10px] text-muted-foreground">
+                      <div className="font-mono text-xs text-muted-foreground">
                         {b.isbn || 'Pending ISBN'}
                       </div>
                     </td>
 
                     {/* Price */}
                     <td className="py-3 px-4">
-                      <div className="font-serif font-semibold text-primary text-sm">
+                      <div className="font-sans font-semibold text-primary text-sm">
                         {naira(b.price)}
                       </div>
                       {b.salePrice && (
-                        <div className="text-[10px] text-muted-foreground line-through">
+                        <div className="text-xs text-muted-foreground line-through">
                           {naira(b.salePrice)}
                         </div>
                       )}
@@ -274,7 +274,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
                       >
                         <Badge
                           variant={b.isFlagship ? 'secondary' : 'outline'}
-                          className={`cursor-pointer text-[10px] flex items-center gap-1 ${
+                          className={`cursor-pointer text-xs flex items-center gap-1 ${
                             b.isFlagship ? 'border-primary/40 text-primary' : 'text-muted-foreground'
                           }`}
                         >
@@ -292,7 +292,7 @@ export function BooksManagementTable({ initialBooks }: BooksManagementTableProps
                       >
                         <Badge
                           variant={b.isPublished ? 'success' : 'outline'}
-                          className="cursor-pointer text-[10px]"
+                          className="cursor-pointer text-xs"
                         >
                           {b.isPublished ? 'Published' : 'Draft'}
                         </Badge>

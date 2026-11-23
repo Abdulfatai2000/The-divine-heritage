@@ -55,14 +55,17 @@ export interface ProgrammeEvent {
 
 export interface ProgrammeApplicationInput {
   programmeId: string;
-  programmeTitle: string;
+  programmeTitle?: string;
   fullName: string;
   email: string;
-  phone: string;
-  city: string;
-  country: string;
-  organization: string;
-  designation: string;
+  phone?: string;
+  phoneOrWhatsApp?: string;
+  city?: string;
+  country?: string;
+  organization?: string;
+  organizationOrInstitution?: string;
+  designation?: string;
+  currentRole?: string;
   attendanceMode: 'IN_PERSON' | 'VIRTUAL';
   statementOfIntent: string;
 }

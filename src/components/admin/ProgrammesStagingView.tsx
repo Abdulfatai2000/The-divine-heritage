@@ -107,7 +107,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
   return (
     <div className="space-y-6">
       {/* Strict Internal Warning Banner */}
-      <div className="p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 flex items-start gap-3">
+      <div className="p-4 rounded border border-amber-500/40 bg-amber-500/10 flex items-start gap-3">
         <ShieldAlert className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
         <div className="space-y-1">
           <h4 className="text-xs font-bold uppercase tracking-wider text-amber-500">
@@ -122,7 +122,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
       </div>
 
       {feedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
@@ -168,11 +168,11 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
           <Card key={p.id} className="border border-border/80 flex flex-col justify-between p-5 space-y-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Badge variant="outline" className="font-mono text-[10px] text-amber-500 border-amber-500/40">
+                <Badge variant="outline" className="font-mono text-xs text-amber-500 border-amber-500/40">
                   <Lock className="h-2.5 w-2.5 mr-1" />
                   {p.status}
                 </Badge>
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
                   {p.duration}
                 </span>
               </div>
@@ -185,12 +185,12 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
 
               {p.curriculumModules.length > 0 && (
                 <div className="space-y-1.5 pt-2 border-t border-border/60">
-                  <span className="text-[11px] font-semibold text-foreground block">
+                  <span className="text-xs font-semibold text-foreground block">
                     Curriculum Modules:
                   </span>
                   <ul className="space-y-1">
                     {p.curriculumModules.map((mod, idx) => (
-                      <li key={idx} className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+                      <li key={idx} className="text-xs text-muted-foreground flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0" />
                         <span>{mod}</span>
                       </li>
@@ -200,7 +200,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
               )}
 
               {p.internalNotes && (
-                <div className="p-2.5 bg-muted/20 rounded-md border border-border/40 text-[11px] text-muted-foreground italic">
+                <div className="p-2.5 bg-muted/20 rounded border border-border/40 text-xs text-muted-foreground italic">
                   <strong>Notes:</strong> {p.internalNotes}
                 </div>
               )}
@@ -246,10 +246,10 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
           <form
             onSubmit={handleSaveModal}
-            className="bg-card border border-border rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="bg-card border border-border rounded max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-serif font-bold text-base text-foreground">
+              <h3 className="font-sans font-bold text-base text-foreground">
                 {editingItem.id ? `Edit: ${editingItem.title}` : 'Stage New Cohort / Masterclass'}
               </h3>
               <button
@@ -272,7 +272,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
                   }
                   required
                   placeholder="e.g. Generational Leaders Fellowship"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md font-serif text-sm font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-3 py-2 bg-background border border-border rounded font-sans text-sm font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -287,7 +287,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
                     }
                     required
                     placeholder="e.g. Cohort IV (Staging)"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
 
@@ -301,7 +301,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
                     }
                     required
                     placeholder="e.g. 12 Weeks"
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                    className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                   />
                 </div>
               </div>
@@ -315,7 +315,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
                     setEditingItem((prev) => (prev ? { ...prev, targetAudience: e.target.value } : null))
                   }
                   placeholder="e.g. Graduating Scholars & Emerging Executives"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 
@@ -329,7 +329,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
                   rows={2}
                   required
                   placeholder="Scope, objectives, and theological emphasis..."
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 
@@ -344,7 +344,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
                   }
                   rows={3}
                   placeholder="Module 1: The Architecture of Moral Authority&#10;Module 2: Generational Wealth vs Consumer Mindset"
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs font-mono"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs font-mono"
                 />
               </div>
 
@@ -357,7 +357,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
                   }
                   rows={2}
                   placeholder="Internal review status, faculty assignments..."
-                  className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
             </div>

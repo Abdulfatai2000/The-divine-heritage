@@ -2,77 +2,65 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Lock, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Lock, ShieldCheck, AlertCircle } from 'lucide-react';
 import { useCart } from '@/lib/cart';
+import { priceOrder, NIGERIAN_STATES } from '@/lib/pricing';
 import { naira } from '@/data/catalog';
-import { NIGERIAN_STATES, priceOrder } from '@/lib/pricing';
 import { PageHeader } from '@/components/site/PageHeader';
+import { Container } from '@/components/ui/Container';
 
 export default function CheckoutPage() {
   const { lines } = useCart();
-  const [state, setState] = useState('');
+  const [state, setState] = useState<string>('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  let priced: ReturnType<typeof priceOrder> | null = null;
-  try {
-    priced = lines.length ? priceOrder(lines, state || null) : null;
-  } catch {
-    priced = null;
-  }
-
   const field =
-    'w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold';
+    'w-full min-h-[44px] rounded border border-input bg-card px-4 py-2.5 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold focus:ring-1 focus:ring-gold';
 
-  if (!priced || lines.length === 0) {
+  if (lines.length === 0) {
     return (
-      <div className="pb-24">
+      <div className="font-sans">
         <PageHeader
           eyebrow="Checkout"
-          title={
-            <>
-              Your cart is <em className="text-gold italic">empty</em>
-            </>
-          }
-          intro="Please select publications or items from our catalogue before proceeding to checkout."
+          title="Your selection is empty"
+          intro="Please add items to your cart before proceeding to checkout."
         />
-        <div className="mx-auto max-w-xl px-6 py-20 text-center">
-          <Link
-            href="/books"
-            className="inline-flex items-center gap-2 rounded-none bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-          >
-            Browse the Books
-            <ArrowRight className="h-4 w-4 text-gold" />
-          </Link>
+        <div className="section bg-background">
+          <Container size="default" className="text-center">
+            <Link
+              href="/books"
+              className="inline-flex min-h-[44px] items-center rounded bg-primary px-7 py-3 text-btn font-semibold text-primary-foreground hover:bg-primary-hover uppercase tracking-[0.08em] shadow-sm transition-colors"
+            >
+              Browse the Books
+            </Link>
+          </Container>
         </div>
       </div>
     );
   }
+
+  const priced = priceOrder(lines, state || null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
     setBusy(true);
 
-    const f = new FormData(e.currentTarget);
-    const fullName = String(f.get('name') || '').trim();
-    const nameParts = fullName.split(' ');
-    const firstName = nameParts[0] || 'Customer';
-    const lastName = nameParts.slice(1).join(' ') || 'Client';
-
+    const fd = new FormData(e.currentTarget);
     const payload = {
-      email: String(f.get('email') || '').trim(),
-      name: fullName,
-      firstName,
-      lastName,
-      phone: String(f.get('phone') || '').trim(),
-      items: lines.map((l) => ({ slug: l.slug, quantity: l.qty })),
+      customer: {
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+      },
       shippingAddress: {
-        addressLine1: String(f.get('address') || '').trim(),
-        city: String(f.get('city') || '').trim(),
-        state: String(f.get('state') || '').trim(),
+        street: String(fd.get('address') || '').trim(),
+        city: String(fd.get('city') || '').trim(),
+        state: String(fd.get('state') || '').trim(),
         country: 'Nigeria',
       },
+      items: lines.map((l) => ({ slug: l.slug, quantity: l.qty })),
     };
 
     try {
@@ -98,159 +86,163 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="pb-24">
+    <div className="font-sans">
       <PageHeader
         eyebrow="Checkout"
         title={
           <>
-            Delivery & <em className="text-gold italic">payment</em>
+            Delivery & <em className="text-gold italic font-serif">payment</em>
           </>
         }
         intro="Provide your delivery details. All transactions are securely routed through Paystack."
       />
 
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-5">
-        {/* Checkout Form */}
-        <form onSubmit={onSubmit} className="space-y-6 md:col-span-3" noValidate>
-          <div>
-            <p className="eyebrow">Your Details</p>
-            <div className="mt-4 space-y-4">
-              <input
-                name="name"
-                required
-                minLength={2}
-                placeholder="Full name *"
-                className={field}
-                autoComplete="name"
-              />
-              <div className="grid gap-4 md:grid-cols-2">
+      <div className="section bg-background">
+        <Container size="wide" className="grid gap-12 md:grid-cols-5">
+          {/* Checkout Form */}
+          <form onSubmit={onSubmit} className="space-y-6 md:col-span-3" noValidate>
+            <div>
+              <p className="eyebrow">Your Details</p>
+              <div className="mt-4 space-y-4">
                 <input
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="Email address *"
-                  className={field}
-                  autoComplete="email"
-                />
-                <input
-                  name="phone"
-                  type="tel"
-                  required
-                  minLength={7}
-                  placeholder="Phone number *"
-                  className={field}
-                  autoComplete="tel"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-4">
-            <p className="eyebrow">Delivery Address</p>
-            <div className="mt-4 space-y-4">
-              <input
-                name="address"
-                required
-                minLength={5}
-                placeholder="Street address *"
-                className={field}
-                autoComplete="street-address"
-              />
-              <div className="grid gap-4 md:grid-cols-2">
-                <input
-                  name="city"
+                  name="name"
                   required
                   minLength={2}
-                  placeholder="City / Town *"
+                  placeholder="Full name *"
                   className={field}
-                  autoComplete="address-level2"
+                  autoComplete="name"
                 />
-                <select
-                  name="state"
-                  required
-                  value={state}
-                  onChange={(e) => setState(e.target.value)}
-                  className={field}
-                >
-                  <option value="" disabled>
-                    Select state *
-                  </option>
-                  {NIGERIAN_STATES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="Email address *"
+                    className={field}
+                    autoComplete="email"
+                  />
+                  <input
+                    name="phone"
+                    type="tel"
+                    required
+                    minLength={7}
+                    placeholder="Phone number *"
+                    className={field}
+                    autoComplete="tel"
+                  />
+                </div>
               </div>
             </div>
-          </div>
 
-          {error && (
-            <div className="flex items-start gap-3 rounded border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{error}</span>
+            <div className="pt-4">
+              <p className="eyebrow">Delivery Address</p>
+              <div className="mt-4 space-y-4">
+                <input
+                  name="address"
+                  required
+                  minLength={5}
+                  placeholder="Street address *"
+                  className={field}
+                  autoComplete="street-address"
+                />
+                <div className="grid gap-4 md:grid-cols-2">
+                  <input
+                    name="city"
+                    required
+                    minLength={2}
+                    placeholder="City / Town *"
+                    className={field}
+                    autoComplete="address-level2"
+                  />
+                  <select
+                    name="state"
+                    required
+                    value={state}
+                    onChange={(e) => setState(e.target.value)}
+                    className={field}
+                  >
+                    <option value="" disabled>
+                      Select state *
+                    </option>
+                    {NIGERIAN_STATES.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </div>
-          )}
 
-          <div className="pt-2">
-            <button
-              type="submit"
-              disabled={busy || !state}
-              className="flex w-full items-center justify-center gap-2.5 rounded-none bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors"
-            >
-              <Lock className="h-4 w-4 text-gold" />
-              {busy
-                ? 'Connecting to Paystack…'
-                : !state
-                ? 'Select a delivery state to continue'
-                : `Pay ${naira(priced.total)} Securely`}
-            </button>
-            <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-gold" />
-                Paystack 256-bit encryption
-              </span>
-              <span>
-                By paying you agree to our{' '}
-                <Link href="/terms" className="underline hover:text-foreground">
-                  terms of sale
-                </Link>
-                .
-              </span>
-            </div>
-          </div>
-        </form>
+            {error && (
+              <div className="flex items-start gap-3 rounded border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive">
+                <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                <span>{error}</span>
+              </div>
+            )}
 
-        {/* Order Summary Sidebar */}
-        <aside className="h-fit rounded-lg border border-border bg-card p-6 md:col-span-2 shadow-sm">
-          <p className="eyebrow">Order Summary</p>
-          <ul className="mt-4 space-y-3 text-sm divide-y divide-border/60">
-            {priced.items.map((i) => (
-              <li key={i.slug} className="flex justify-between gap-4 pt-3 first:pt-0">
-                <span className="text-foreground">
-                  {i.title} <strong className="font-mono font-normal text-muted-foreground">× {i.qty}</strong>
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={busy || !state}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded bg-primary px-8 py-3 text-btn font-semibold text-primary-foreground uppercase tracking-[0.08em] shadow-sm hover:bg-primary-hover disabled:opacity-60 transition-colors cursor-pointer select-none"
+              >
+                <Lock className="h-4 w-4 text-gold" strokeWidth={1.5} />
+                <span>
+                  {busy
+                    ? 'Connecting to Paystack…'
+                    : !state
+                    ? 'Select a delivery state to continue'
+                    : `Pay ${naira(priced.total)} Securely`}
                 </span>
-                <span className="font-mono font-medium text-primary">{naira(i.lineTotal)}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 space-y-2 border-t border-border pt-4 text-sm">
-            <div className="flex justify-between text-muted-foreground">
-              <span>Subtotal</span>
-              <span className="font-mono text-foreground">{naira(priced.subtotal)}</span>
+              </button>
+              <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-brass" strokeWidth={1.5} />
+                  Paystack 256-bit encryption
+                </span>
+                <span>
+                  By paying you agree to our{' '}
+                  <Link href="/terms" className="underline hover:text-foreground">
+                    terms of sale
+                  </Link>
+                  .
+                </span>
+              </div>
             </div>
-            <div className="flex justify-between text-muted-foreground">
-              <span>Delivery</span>
-              <span className="font-mono text-foreground">
-                {state ? naira(priced.deliveryFee) : 'Select state above'}
-              </span>
+          </form>
+
+          {/* Order Summary Sidebar */}
+          <aside className="h-fit rounded border border-border bg-card p-6 md:col-span-2 shadow-subtle">
+            <p className="eyebrow">Order Summary</p>
+            <ul className="mt-4 space-y-3 text-sm divide-y divide-border/60">
+              {priced.items.map((i) => (
+                <li key={i.slug} className="flex justify-between gap-4 pt-3 first:pt-0">
+                  <span className="text-foreground">
+                    {i.title} <strong className="font-normal text-muted-foreground">× {i.qty}</strong>
+                  </span>
+                  <span className="price font-medium text-primary lining-nums tabular-nums">{naira(i.lineTotal)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 space-y-2 border-t border-border pt-4 text-sm">
+              <div className="flex justify-between text-muted-foreground">
+                <span>Subtotal</span>
+                <span className="price text-foreground lining-nums tabular-nums">{naira(priced.subtotal)}</span>
+              </div>
+              <div className="flex justify-between text-muted-foreground">
+                <span>Delivery</span>
+                <span className="price text-foreground lining-nums tabular-nums">
+                  {state ? naira(priced.deliveryFee) : 'Select state above'}
+                </span>
+              </div>
+              <div className="flex justify-between pt-3 font-serif text-2xl text-primary border-t border-border/80">
+                <span>Total</span>
+                <span className="price font-bold text-primary lining-nums tabular-nums">{naira(priced.total)}</span>
+              </div>
             </div>
-            <div className="flex justify-between pt-3 font-serif text-2xl text-primary border-t border-border/80">
-              <span>Total</span>
-              <span className="font-mono font-bold text-primary">{naira(priced.total)}</span>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </Container>
       </div>
     </div>
   );

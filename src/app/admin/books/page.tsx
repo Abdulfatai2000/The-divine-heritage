@@ -26,7 +26,7 @@ export default async function AdminBooksPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
-          <span className="font-serif text-xs font-semibold tracking-brand text-primary uppercase">
+          <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Literary Works & Imprint
           </span>
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
@@ -56,7 +56,7 @@ export default async function AdminBooksPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-foreground">{totalVolumes}</div>
-            <p className="text-[11px] text-muted-foreground">In active circulation & archives</p>
+            <p className="text-xs text-muted-foreground">In active circulation & archives</p>
           </CardContent>
         </Card>
 
@@ -68,10 +68,10 @@ export default async function AdminBooksPage() {
             <Sparkles className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-base font-bold font-serif text-primary truncate">
+            <div className="text-base font-bold font-sans text-primary truncate">
               {flagshipBook?.title || 'None designated'}
             </div>
-            <p className="text-[11px] text-muted-foreground">Featured on hero storefront</p>
+            <p className="text-xs text-muted-foreground">Featured on hero storefront</p>
           </CardContent>
         </Card>
 
@@ -84,7 +84,7 @@ export default async function AdminBooksPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-foreground">{digitalEditions}</div>
-            <p className="text-[11px] text-muted-foreground">PDF & ePub editions ready</p>
+            <p className="text-xs text-muted-foreground">PDF & ePub editions ready</p>
           </CardContent>
         </Card>
 
@@ -97,7 +97,7 @@ export default async function AdminBooksPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-serif text-emerald-500">{publishedCount}</div>
-            <p className="text-[11px] text-muted-foreground">Live on public bookstore</p>
+            <p className="text-xs text-muted-foreground">Live on public bookstore</p>
           </CardContent>
         </Card>
       </div>
