@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
 import { books, works, naira } from '@/data/catalog';
 import { BookCover } from '@/components/site/BookCover';
+import { ProgrammesSection } from '@/features/programmes/components/ProgrammesSection';
 
 export const metadata = {
   title: 'The Divine Heritage — Books, Work & Ideas of Mr Emmanuel',
@@ -43,7 +44,7 @@ export default function HomePage() {
         <div className="relative md:col-span-5">
           <div className="absolute -left-4 -top-4 h-full w-full border border-gold" />
           <img
-            src="/images/profile/hero-study.jpg"
+            src="/images/profile/Emmanuel-pic.jpg"
             alt="Portrait placeholder for Mr Emmanuel"
             className="relative aspect-[4/5] w-full object-cover"
           />
@@ -121,7 +122,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* V · Call to Action Banner */}
+      {/* V · Programmes & Executive Formations Section */}
+      <section className="border-t border-border bg-card/40 py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <ProgrammesSection
+            title="Programmes & Formations"
+            subtitle="Equipping leaders, authors, and scholars through rigorous masterclasses, cohorts, and theological intensives convened by Mr Emmanuel."
+            limitUpcoming={2}
+          />
+          <div className="mt-12 text-center">
+            <Link
+              href="/programmes"
+              className="inline-flex items-center gap-2 border border-primary px-8 py-3.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              <span>View All Programmes & Cohorts</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* VI · Call to Action Banner */}
       <section className="bg-secondary py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center">
           <h2 className="max-w-2xl text-4xl font-serif text-primary md:text-5xl">

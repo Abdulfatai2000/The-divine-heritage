@@ -1,8 +1,9 @@
 import { PageHeader } from '@/components/site/PageHeader';
+import { QualificationsCredentials } from '@/features/credentials/components/QualificationsCredentials';
 
 export const metadata = {
   title: 'About Mr Emmanuel — The Divine Heritage',
-  description: 'The story, vision and values behind Mr Emmanuel and The Divine Heritage.',
+  description: 'The story, qualifications, vision and values behind Mr Emmanuel and The Divine Heritage.',
 };
 
 const values = [
@@ -58,9 +59,13 @@ export default function AboutPage() {
           <p className="text-foreground/80">
             Guided by a mandate of stewardship and divine excellence, his literary and creative publications aim to provide clarity, moral courage, and actionable wisdom for individuals stepping into their defining seasons.
           </p>
-          <div className="rounded-md border-l-2 border-gold bg-secondary/40 p-4 text-xs italic text-muted-foreground">
-            Biographical note: Formal academic credentials, timeline milestones, and accredited memoirs are undergoing archival compilation with Mr Emmanuel.
-          </div>
+        </div>
+      </section>
+
+      {/* Qualifications & Credentials Section */}
+      <section className="border-t border-border bg-secondary/20 py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <QualificationsCredentials />
         </div>
       </section>
 

@@ -1,42 +1,67 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
+import React from 'react';
+import { PageHeader } from '@/components/site/PageHeader';
+import { ProgrammesSection } from '@/features/programmes/components/ProgrammesSection';
+import { MessageCircle, ShieldCheck, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 export const metadata = {
-  title: 'Programmes & Mentorship',
-  description: 'Leadership development, cohorts, and training programmes by Mr Emmanuel.',
+  title: 'Programmes, Cohorts & Masterclasses — The Divine Heritage',
+  description:
+    'Executive leadership masterclasses, theological intensives, and transition cohorts convened by Mr Emmanuel.',
 };
 
 export default function ProgrammesPage() {
   return (
-    <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="border-b border-border pb-8">
-        <span className="font-serif text-xs font-semibold tracking-widest text-primary uppercase">
-          Empowerment & Formation
-        </span>
-        <h1 className="mt-2 font-serif text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-          Programmes & Mentorship
-        </h1>
-        <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-          Structured intensives designed to equip emerging and seasoned leaders with clarity and mastery.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        eyebrow="Formation & Stewardship"
+        title={
+          <>
+            Programmes & <em className="text-gold italic">Mentorship</em>
+          </>
+        }
+        intro="Intensive cohorts, theological masterclasses, and executive formations convened by Mr. Emmanuel to equip emerging and seasoned leaders with generational clarity."
+      />
 
-      <div className="mt-12">
-        <Card className="border-dashed p-8 text-center">
-          <CardHeader>
-            <span className="font-serif text-xs font-bold text-muted-foreground uppercase tracking-wider">
-              Programme Schedule Pending Confirmation
-            </span>
-            <CardTitle className="mt-2 text-lg">Leadership & Mentorship Offerings</CardTitle>
-            <CardDescription className="max-w-lg mx-auto">
-              Cohort details, curriculum outlines, and registration schedules are subject to stakeholder
-              confirmation prior to initial launch.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            No simulated cohorts or unconfirmed registration intakes are displayed.
-          </CardContent>
-        </Card>
+      <div className="mx-auto max-w-7xl px-6 py-16 space-y-20">
+        {/* Master Programmes Component */}
+        <ProgrammesSection />
+
+        {/* Corporate & Institutional Consultations Banner */}
+        <section className="rounded-xl border border-gold/40 bg-ink p-8 sm:p-12 text-ink-foreground shadow-card">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <span className="eyebrow">Institutional Partnerships</span>
+              <h3 className="font-serif text-3xl sm:text-4xl font-bold text-ink-foreground">
+                Inquire for Bespoke Corporate or Ministerial Formations
+              </h3>
+              <p className="text-sm text-ink-foreground/80 leading-relaxed">
+                Mr. Emmanuel facilitates customized leadership retreats, board governance sessions, and transition masterclasses for corporate boards, universities, and church presbyteries globally.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <a
+                href="https://wa.me/2348031234567?text=Hello%20Mr%20Emmanuel%20Secretariat,%20our%20institution%20wishes%20to%20inquire%20about%20a%20bespoke%20executive%20formation%20engagement."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded bg-emerald-600 px-6 py-3.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Chat on WhatsApp</span>
+              </a>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded border border-gold/60 px-6 py-3.5 text-xs font-semibold text-gold hover:bg-gold/10 transition-colors"
+              >
+                <span>Submit Speaking Invitation</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
+    </>
   );
 }
