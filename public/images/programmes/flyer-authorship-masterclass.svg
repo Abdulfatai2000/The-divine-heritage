@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-authorship" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121826" />
+      <stop offset="60%" stop-color="#1A2234" />
+      <stop offset="100%" stop-color="#222C42" />
+    </linearGradient>
+    <linearGradient id="brass-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9B565" />
+      <stop offset="50%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#86611D" />
+    </linearGradient>
+    <radialGradient id="parchment-glow" cx="80%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#121826" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg-authorship)" />
+  <circle cx="640" cy="100" r="280" fill="url(#parchment-glow)" />
+
+  <!-- Borders -->
+  <rect x="24" y="24" width="752" height="452" fill="none" stroke="url(#brass-foil)" stroke-width="1.5" />
+  <rect x="32" y="32" width="736" height="436" fill="none" stroke="#C5A059" stroke-opacity="0.3" stroke-width="0.75" />
+
+  <!-- Header -->
+  <g transform="translate(60, 68)">
+    <rect x="0" y="0" width="160" height="26" fill="#C5A059" fill-opacity="0.15" stroke="#C5A059" stroke-width="1" />
+    <text x="80" y="17" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#D9B565" text-anchor="middle">LITERARY LAB</text>
+  </g>
+  <text x="740" y="86" font-family="'Inter', sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#C5A059" text-anchor="end">HERITAGE PRESS</text>
+
+  <!-- Title & Theme -->
+  <text x="60" y="145" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="#FCFBF9" letter-spacing="-0.5">
+    Authorship &amp; Literary Mandate
+  </text>
+  <text x="60" y="190" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="url(#brass-foil)" font-style="italic" letter-spacing="-0.5">
+    Masterclass <tspan font-style="normal" font-weight="400" fill="#D9B565" font-size="22">(2-Weekend Lab)</tspan>
+  </text>
+
+  <line x1="60" y1="218" x2="330" y2="218" stroke="#C5A059" stroke-width="1.5" />
+
+  <text x="60" y="250" font-family="'Playfair Display', Georgia, serif" font-size="17" font-style="italic" fill="#D9B565">
+    &ldquo;Discerning, Crafting and Publishing Books of Enduring Weight&rdquo;
+  </text>
+
+  <text x="60" y="285" font-family="'Inter', sans-serif" font-size="13" fill="#A0AEC0">
+    A rigorous manuscript architecture and publishing clinic for authors and theologians.
+  </text>
+
+  <!-- Convener Badge -->
+  <g transform="translate(60, 340)">
+    <circle cx="28" cy="28" r="26" fill="#121826" stroke="url(#brass-foil)" stroke-width="1.5" />
+    <text x="28" y="34" font-family="'Playfair Display', Georgia, serif" font-size="15" font-weight="700" fill="#D9B565" text-anchor="middle">ME</text>
+    <text x="68" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#86611D">EDITOR-IN-CHIEF</text>
+    <text x="68" y="42" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="600" fill="#FCFBF9">Mr. Emmanuel</text>
+  </g>
+
+  <!-- Meta Info -->
+  <g transform="translate(480, 335)">
+    <rect x="0" y="0" width="260" height="95" fill="#121826" fill-opacity="0.9" stroke="#C5A059" stroke-width="0.75" />
+    <text x="18" y="26" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#C5A059">LOCATION</text>
+    <text x="18" y="44" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#FCFBF9">Live Interactive Studio &amp; Lab</text>
+    
+    <text x="18" y="66" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#C5A059">ENROLLMENT</text>
+    <text x="18" y="84" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#D9B565">40 Delegates · Registration Open</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-forum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B1207" />
+      <stop offset="50%" stop-color="#261A0A" />
+      <stop offset="100%" stop-color="#0F0A04" />
+    </linearGradient>
+    <linearGradient id="rich-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE7B0" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#997A15" />
+    </linearGradient>
+    <radialGradient id="gold-radial" cx="30%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#1B1207" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg-forum)" />
+  <circle cx="240" cy="180" r="260" fill="url(#gold-radial)" />
+
+  <!-- Borders -->
+  <rect x="24" y="24" width="752" height="452" fill="none" stroke="url(#rich-gold)" stroke-width="1.5" />
+  <rect x="32" y="32" width="736" height="436" fill="none" stroke="#D4AF37" stroke-opacity="0.3" stroke-width="0.75" />
+
+  <!-- Header -->
+  <g transform="translate(60, 68)">
+    <rect x="0" y="0" width="170" height="26" fill="#D4AF37" fill-opacity="0.15" stroke="#D4AF37" stroke-width="1" />
+    <text x="85" y="17" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#FCE7B0" text-anchor="middle">NATIONAL FORUM</text>
+  </g>
+  <text x="740" y="86" font-family="'Inter', sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#D4AF37" text-anchor="end">SUMMIT ARCHIVE</text>
+
+  <!-- Title & Theme -->
+  <text x="60" y="145" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="#FCFBF9" letter-spacing="-0.5">
+    The Rich Beggar: Economic
+  </text>
+  <text x="60" y="190" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="url(#rich-gold)" font-style="italic" letter-spacing="-0.5">
+    Stewardship &amp; Wealth Forum
+  </text>
+
+  <line x1="60" y1="218" x2="330" y2="218" stroke="#D4AF37" stroke-width="1.5" />
+
+  <text x="60" y="250" font-family="'Playfair Display', Georgia, serif" font-size="16" font-style="italic" fill="#FCE7B0">
+    &ldquo;Unlocking the Riches Within and Around You for Community Transformation&rdquo;
+  </text>
+
+  <text x="60" y="285" font-family="'Inter', sans-serif" font-size="13" fill="#C4B59D">
+    A historic 3-day conference examining wealth creation, capital allocation, and biblical economics.
+  </text>
+
+  <!-- Convener Badge -->
+  <g transform="translate(60, 340)">
+    <circle cx="28" cy="28" r="26" fill="#1B1207" stroke="url(#rich-gold)" stroke-width="1.5" />
+    <text x="28" y="34" font-family="'Playfair Display', Georgia, serif" font-size="15" font-weight="700" fill="#FCE7B0" text-anchor="middle">ME</text>
+    <text x="68" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#D4AF37">KEYNOTE SPEAKER</text>
+    <text x="68" y="42" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="600" fill="#FCFBF9">Mr. Emmanuel</text>
+  </g>
+
+  <!-- Meta Info -->
+  <g transform="translate(480, 335)">
+    <rect x="0" y="0" width="260" height="95" fill="#1B1207" fill-opacity="0.9" stroke="#D4AF37" stroke-width="0.75" />
+    <text x="18" y="26" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#D4AF37">CONFERENCE VENUE</text>
+    <text x="18" y="44" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#FCFBF9">Muson Centre, Onikan, Lagos</text>
+    
+    <text x="18" y="66" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#D4AF37">COMMUNITY IMPACT</text>
+    <text x="18" y="84" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#FCE7B0">420 Attendees · 80 Endowments</text>
+  </g>
+</svg>

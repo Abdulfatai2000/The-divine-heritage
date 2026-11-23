@@ -63,6 +63,17 @@ export function ProgramDetailModal({
           </span>
         </div>
 
+        {/* Official Programme Flyer */}
+        {programme.flyerImage && (
+          <div className="overflow-hidden rounded border border-border/80 shadow-subtle bg-ink">
+            <img
+              src={programme.flyerImage}
+              alt={`${programme.title} Official Flyer`}
+              className="w-full aspect-[16/10] object-cover"
+            />
+          </div>
+        )}
+
         {/* Live Countdown for Upcoming Events */}
         {programme.status === 'UPCOMING' && (
           <EventCountdown

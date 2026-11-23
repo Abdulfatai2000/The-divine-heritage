@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-cohort" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B13" />
+      <stop offset="50%" stop-color="#0B1321" />
+      <stop offset="100%" stop-color="#141E30" />
+    </linearGradient>
+    <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C778" />
+      <stop offset="50%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#8C6B2D" />
+    </linearGradient>
+    <linearGradient id="gold-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="heritage-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#C5A059" stroke-width="0.5" stroke-opacity="0.08" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg-cohort)" />
+  <rect width="800" height="500" fill="url(#heritage-grid)" />
+  <circle cx="700" cy="80" r="220" fill="url(#gold-glow)" />
+
+  <!-- Outer & Inner Gold Borders -->
+  <rect x="24" y="24" width="752" height="452" fill="none" stroke="url(#gold-foil)" stroke-width="1.5" />
+  <rect x="32" y="32" width="736" height="436" fill="none" stroke="#C5A059" stroke-width="0.75" stroke-opacity="0.4" />
+
+  <!-- Corner Flourishes -->
+  <path d="M 24 44 L 44 44 L 44 24" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+  <path d="M 776 44 L 756 44 L 756 24" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+  <path d="M 24 456 L 44 456 L 44 476" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+  <path d="M 776 456 L 756 456 L 756 476" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+
+  <!-- Header Seal & Category -->
+  <g transform="translate(60, 68)">
+    <rect x="0" y="0" width="170" height="26" fill="#C5A059" fill-opacity="0.15" stroke="#C5A059" stroke-width="1" />
+    <text x="85" y="17" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#E5C778" text-anchor="middle">EXECUTIVE FORMATION</text>
+  </g>
+  <text x="740" y="86" font-family="'Inter', sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#8C6B2D" text-anchor="end">THE DIVINE HERITAGE</text>
+
+  <!-- Title & Theme -->
+  <text x="60" y="145" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="#FCFBF9" letter-spacing="-0.5">
+    The Generational Leadership
+  </text>
+  <text x="60" y="190" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="url(#gold-foil)" font-style="italic" letter-spacing="-0.5">
+    Masterclass <tspan font-style="normal" font-weight="400" fill="#E5C778" font-size="24">(Cohort IV)</tspan>
+  </text>
+
+  <line x1="60" y1="218" x2="320" y2="218" stroke="#C5A059" stroke-width="1.5" />
+
+  <text x="60" y="250" font-family="'Playfair Display', Georgia, serif" font-size="17" font-style="italic" fill="#E5C778">
+    &ldquo;Building Institutions and Deposits That Outlive Transient Seasons&rdquo;
+  </text>
+
+  <text x="60" y="285" font-family="'Inter', sans-serif" font-size="13" fill="#A0AEC0" max-width="500">
+    A 4-week executive intensive for senior pastors, authors, executives, and generational visionaries.
+  </text>
+
+  <!-- Convener Badge -->
+  <g transform="translate(60, 340)">
+    <circle cx="28" cy="28" r="26" fill="#0B1321" stroke="url(#gold-foil)" stroke-width="1.5" />
+    <text x="28" y="34" font-family="'Playfair Display', Georgia, serif" font-size="15" font-weight="700" fill="#E5C778" text-anchor="middle">ME</text>
+    <text x="68" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#8C6B2D">CONVENER &amp; LECTURER</text>
+    <text x="68" y="42" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="600" fill="#FCFBF9">Mr. Emmanuel</text>
+  </g>
+
+  <!-- Event Key Metadata Footer -->
+  <g transform="translate(480, 335)">
+    <rect x="0" y="0" width="260" height="95" fill="#060B13" fill-opacity="0.8" stroke="#C5A059" stroke-width="0.75" />
+    <text x="18" y="26" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#C5A059">LOCATION &amp; FORMAT</text>
+    <text x="18" y="44" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#FCFBF9">Victoria Island, Lagos + Virtual</text>
+    
+    <text x="18" y="66" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#C5A059">INTAKE STATUS</text>
+    <text x="18" y="84" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#E5C778">35 Seats Only · Intake Open</text>
+  </g>
+</svg>

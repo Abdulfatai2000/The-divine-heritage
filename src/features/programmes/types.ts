@@ -41,6 +41,7 @@ export interface ProgrammeEvent {
     note?: string;
   };
   whatsappUrl: string;
+  flyerImage?: string;
   featured?: boolean;
   registrationOpen: boolean;
   registrationDeadline?: string;
