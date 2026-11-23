@@ -39,3 +39,4 @@ export function GlobalScrollReveal() {
 
   return null;
 }
+
