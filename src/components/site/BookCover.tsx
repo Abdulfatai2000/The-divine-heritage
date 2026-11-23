@@ -10,18 +10,8 @@ export interface BookCoverProps {
 
 export function BookCover({ src, alt, className = '', priority = false }: BookCoverProps) {
   return (
-    <div
-      className={cn(
-        'overflow-hidden bg-muted shadow-[var(--shadow-book)] transition-all duration-300',
-        className
-      )}
-    >
-      <img
-        src={src}
-        alt={alt}
-        loading={priority ? 'eager' : 'lazy'}
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
+    <div className={cn('book-cover overflow-hidden bg-muted shadow-[var(--shadow-book)]', className)}>
+      <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
     </div>
   );
 }

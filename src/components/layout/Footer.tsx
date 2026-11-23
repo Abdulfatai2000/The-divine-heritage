@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/lib/constants';
 
-const nav = [
+const explore = [
   { href: '/about', label: 'About' },
   { href: '/books', label: 'Books' },
   { href: '/store', label: 'Store' },
@@ -11,52 +11,57 @@ const nav = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
+const legal = [
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/policies', label: 'Policies' },
+  { href: '/admin/login', label: 'Admin' },
+] as const;
+
+const linkCls = 'opacity-80 transition hover:text-gold hover:opacity-100';
+
 export function Footer() {
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3">
-        <div>
-          <p className="font-serif text-3xl">
+      <div className="h-px bg-gold" aria-hidden="true" />
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <p className="font-serif text-4xl leading-tight">
             The Divine <span className="italic text-gold">Heritage</span>
           </p>
-          <p className="mt-4 max-w-xs text-sm text-ink-foreground/70 leading-relaxed">
-            The home of Mr Emmanuel&apos;s work — books, creative projects and ideas built to last.
+          <p className="mt-5 max-w-sm text-sm leading-relaxed opacity-70">
+            The home of Mr Emmanuel&apos;s work: books, creative projects and ideas built to last.
           </p>
         </div>
-        <div className="flex flex-col gap-3 text-sm">
+
+        <div className="md:col-span-3">
           <span className="eyebrow">Explore</span>
-          {nav.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className="text-ink-foreground/80 hover:text-gold transition-colors"
-            >
-              {n.label}
-            </Link>
-          ))}
+          <ul className="mt-6 grid gap-3 text-sm">
+            {explore.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className={linkCls}>{n.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="text-sm text-ink-foreground/70">
+
+        <div className="md:col-span-4">
           <span className="eyebrow">Contact</span>
-          <p className="mt-3">office@thedivineheritage.com</p>
-          <p>Lagos, Nigeria</p>
-          <div className="mt-4 flex gap-4 text-xs">
-            <Link href="/privacy" className="hover:text-gold transition-colors">
-              Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-gold transition-colors">
-              Terms
-            </Link>
-            <Link href="/policies" className="hover:text-gold transition-colors">
-              Policies
-            </Link>
-            <Link href="/admin/login" className="hover:text-gold transition-colors">
-              Admin
-            </Link>
-          </div>
-          <p className="mt-6 text-xs text-ink-foreground/50">
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
-          </p>
+          <p className="mt-6 text-sm opacity-80">office@thedivineheritage.com</p>
+          <p className="text-sm opacity-80">Lagos, Nigeria</p>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            {legal.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className={linkCls}>{n.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+      <div className="border-t border-gold/20">
+        <p className="mx-auto max-w-7xl px-6 py-6 text-xs opacity-50">
+          &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
+        </p>
       </div>
     </footer>
   );

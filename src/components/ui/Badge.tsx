@@ -12,7 +12,7 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variants = {
-    default: 'bg-primary/10 text-primary-foreground border-transparent',
+    default: 'bg-secondary text-primary border-border',
     secondary: 'bg-secondary text-secondary-foreground border-transparent',
     outline: 'border border-border text-foreground',
     success: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',

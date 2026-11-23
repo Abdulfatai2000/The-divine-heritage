@@ -20,21 +20,21 @@ const NAV_LINKS = [
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { count } = useCart();
 
-  // Close mobile drawer on route transition
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+  useEffect(() => setMobileMenuOpen(false), [pathname]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -42,31 +42,27 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          {/* Brand Logo */}
-          <Link
-            href="/"
-            className="font-serif text-2xl tracking-wide text-primary transition-opacity hover:opacity-90"
-          >
-            The Divine <span className="text-gold italic">Heritage</span>
+      <header
+        className={cn(
+          'sticky top-0 z-40 border-b bg-background transition-shadow',
+          scrolled ? 'border-border shadow-[0_8px_24px_-16px_rgba(13,19,31,0.35)]' : 'border-transparent'
+        )}
+      >
+        <div className="h-[3px] bg-gold" aria-hidden="true" />
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-6">
+          <Link href="/" className="font-serif text-[1.65rem] leading-none tracking-wide text-primary">
+            The Divine <span className="brass italic">Heritage</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-10 md:flex" aria-label="Main Navigation">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main Navigation">
             {NAV_LINKS.map((item) => {
-              const isActive =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={cn(
-                    'text-sm tracking-wide transition-colors',
-                    isActive
-                      ? 'font-semibold text-primary'
-                      : 'text-muted-foreground hover:text-primary'
-                  )}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn('nav-link', active ? 'text-primary' : 'text-muted-foreground hover:text-primary')}
                 >
                   {item.label}
                 </Link>
@@ -74,40 +70,32 @@ export function Header() {
             })}
           </nav>
 
-          {/* Header Actions: Cart & Mobile Toggle */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3">
             <Link
               href="/cart"
               aria-label={`Cart, ${count} items`}
-              className="relative text-primary transition-transform hover:scale-105"
+              className="card-link relative inline-flex h-11 w-11 items-center justify-center border border-border text-primary transition-colors hover:border-primary"
             >
-              <ShoppingBag className="h-5 w-5" />
+              <ShoppingBag className="h-[1.15rem] w-[1.15rem]" />
               {count > 0 && (
                 <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-accent-foreground">
                   {count}
                 </span>
               )}
             </Link>
-
             <button
               type="button"
-              className="p-1 text-primary md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center border border-border text-primary lg:hidden"
               aria-label="Open mobile menu"
               onClick={() => setMobileMenuOpen(true)}
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Fullscreen Mobile Navigation Drawer (Lovable ink aesthetic) */}
-      <MobileNav
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-        pathname={pathname}
-        links={NAV_LINKS}
-      />
+      <MobileNav isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} pathname={pathname} links={NAV_LINKS} />
     </>
   );
 }
