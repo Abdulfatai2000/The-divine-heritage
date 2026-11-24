@@ -14,8 +14,8 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = 'rgba(197, 154, 71, 0.12)',
-  borderColor = 'rgba(197, 154, 71, 0.45)',
+  spotlightColor = 'rgba(0, 147, 177, 0.14)',
+  borderColor = 'rgba(0, 147, 177, 0.45)',
   size = 350,
   ...props
 }: SpotlightCardProps) {

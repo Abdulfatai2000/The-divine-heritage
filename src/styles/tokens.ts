@@ -7,6 +7,32 @@
  */
 
 export const colors = {
+  // Monochromatic Core & Web UI Palette (#0093b1)
+  monochrome: {
+    base: '#0093b1',
+    background: '#f2fafc',
+    card: '#e1f3f7',
+    border: '#b3dfe8',
+    secondaryText: '#1a535e',
+    tints: {
+      20: '#33a9c1',
+      40: '#66bed0',
+      60: '#99d4e0',
+      80: '#cce9ef',
+    },
+    shades: {
+      20: '#00768e',
+      40: '#00586a',
+      60: '#003b47',
+      80: '#001d23',
+    },
+    tones: {
+      20: '#1a8fa7',
+      40: '#338b9d',
+      60: '#4d8894',
+      80: '#66848a',
+    },
+  },
   // Brand Palette
   heritage: {
     navy: {
