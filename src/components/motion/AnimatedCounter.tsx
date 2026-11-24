@@ -70,3 +70,4 @@ export function AnimatedCounter({
     </span>
   );
 }
+

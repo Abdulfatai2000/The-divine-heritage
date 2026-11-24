@@ -117,16 +117,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* III · Executive Bento Grid: Credentials, Qualifications & Access */}
-      <ExecutiveBentoGrid />
-
-      {/* IV · Publications Section */}
+      {/* III · Publications Section */}
       <section className="bg-ink section text-ink-foreground">
         <Container size="wide">
           <ScrollReveal direction="up" distance={20}>
             <div className="flex items-end justify-between gap-6">
               <div>
-                <p className="eyebrow">IV · Publications</p>
+                <p className="eyebrow">III · Publications</p>
                 <h2 className="mt-4 font-serif text-h2 text-ink-foreground">
                   Featured books
                 </h2>
@@ -157,6 +154,9 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      {/* IV · Executive Bento Grid: Credentials, Qualifications & Access */}
+      <ExecutiveBentoGrid />
 
       {/* V · Vision Quote Section */}
       <section className="relative section overflow-hidden bg-background/50 text-center">

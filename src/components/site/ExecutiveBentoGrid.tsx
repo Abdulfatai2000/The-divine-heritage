@@ -89,7 +89,7 @@ export function ExecutiveBentoGrid() {
         {/* Header */}
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">Pedigree · Formations · Direct Access</p>
+            <p className="eyebrow">IV · Pedigree &amp; Formations</p>
             <h2 className="mt-3 font-serif text-h2 text-primary">
               Credentials &amp; <span className="italic text-brass font-normal">Stewardship</span>
             </h2>
@@ -363,3 +363,4 @@ export function ExecutiveBentoGrid() {
     </section>
   );
 }
+
