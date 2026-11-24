@@ -19,8 +19,14 @@ export default function HomePage() {
   return (
     <div className="flex flex-col font-sans">
       {/* I · Hero Section */}
-      <section className="section bg-background overflow-hidden">
-        <Container size="wide" className="grid items-center gap-14 md:grid-cols-12">
+      <section className="relative section bg-background overflow-hidden">
+        {/* Ambient Heritage Study Texture */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.06] dark:opacity-[0.1] mix-blend-multiply dark:mix-blend-luminosity filter blur-[0.4px]"
+          style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
+        />
+        <Container size="wide" className="relative z-10 grid items-center gap-14 md:grid-cols-12">
           <div className="md:col-span-7">
             <ScrollReveal direction="up" distance={24} delayMs={50}>
               <p className="eyebrow">I · A legacy in words and work</p>
@@ -122,8 +128,13 @@ export default function HomePage() {
       </section>
 
       {/* IV · Vision Quote Section */}
-      <section className="section bg-background text-center">
-        <Container size="narrow">
+      <section className="relative section overflow-hidden bg-background text-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.045] dark:opacity-[0.08] mix-blend-multiply dark:mix-blend-luminosity filter blur-[0.4px]"
+          style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
+        />
+        <Container size="narrow" className="relative z-10">
           <ScrollReveal direction="up" distance={24} delayMs={80}>
             <p className="eyebrow">IV · Vision</p>
             <blockquote className="mt-8 font-serif text-2xl sm:text-3xl md:text-4xl italic leading-snug text-primary">
@@ -168,8 +179,13 @@ export default function HomePage() {
       </section>
 
       {/* VI · Call to Action Banner */}
-      <section className="bg-secondary py-16 md:py-24 border-t border-border">
-        <Container size="wide">
+      <section className="relative overflow-hidden bg-secondary py-16 md:py-24 border-t border-border">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.05] dark:opacity-[0.08] mix-blend-multiply dark:mix-blend-luminosity filter blur-[0.4px]"
+          style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
+        />
+        <Container size="wide" className="relative z-10">
           <ScrollReveal direction="up" distance={24}>
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
               <h2 className="max-w-2xl font-serif text-h2 text-primary">
