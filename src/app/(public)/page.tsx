@@ -34,12 +34,17 @@ export default function HomePage() {
   return (
     <div className="flex flex-col font-sans">
       {/* I · Hero Section */}
-      <section className="relative section bg-background/60 overflow-hidden">
+      <section className="relative section bg-ink/10 dark:bg-black/40 overflow-hidden">
         {/* Ambient Heritage Study Texture */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.22] dark:opacity-[0.28] mix-blend-multiply dark:mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.35] dark:opacity-[0.45] mix-blend-multiply dark:mix-blend-luminosity"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
+        />
+        {/* Dark Vignette Overlay for Depth */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-black/20 via-transparent to-black/30"
         />
         <Container size="wide" className="relative z-10 grid items-center gap-14 md:grid-cols-12">
           <div className="md:col-span-7">

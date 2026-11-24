@@ -61,7 +61,7 @@ export function Modal({
     >
       {/* Full-viewport Backdrop */}
       <div
-        className="fixed inset-0 bg-ink/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
