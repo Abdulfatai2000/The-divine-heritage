@@ -13,7 +13,7 @@ export default function PublicLayout({
         {/* Ambient Classical Heritage Study & Library Site-Wide Backdrop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-[0.045] dark:opacity-[0.07] mix-blend-multiply dark:mix-blend-luminosity filter blur-[0.3px]"
+          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-[0.18] dark:opacity-[0.25] mix-blend-multiply dark:mix-blend-luminosity"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
         />
         <Header />

@@ -19,11 +19,11 @@ export default function HomePage() {
   return (
     <div className="flex flex-col font-sans">
       {/* I · Hero Section */}
-      <section className="relative section bg-background overflow-hidden">
+      <section className="relative section bg-background/60 overflow-hidden">
         {/* Ambient Heritage Study Texture */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.06] dark:opacity-[0.1] mix-blend-multiply dark:mix-blend-luminosity filter blur-[0.4px]"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.22] dark:opacity-[0.28] mix-blend-multiply dark:mix-blend-luminosity"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
         />
         <Container size="wide" className="relative z-10 grid items-center gap-14 md:grid-cols-12">
@@ -69,7 +69,7 @@ export default function HomePage() {
       </section>
 
       {/* II · Programmes & Executive Formations Section */}
-      <section className="section border-t border-border bg-secondary/30">
+      <section className="section border-t border-border bg-secondary/40 backdrop-blur-[2px]">
         <Container size="wide">
           <ScrollReveal direction="up" distance={28}>
             <ProgrammesSection
@@ -130,10 +130,10 @@ export default function HomePage() {
       </section>
 
       {/* IV · Vision Quote Section */}
-      <section className="relative section overflow-hidden bg-background text-center">
+      <section className="relative section overflow-hidden bg-background/50 text-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.045] dark:opacity-[0.08] mix-blend-multiply dark:mix-blend-luminosity filter blur-[0.4px]"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.20] dark:opacity-[0.26] mix-blend-multiply dark:mix-blend-luminosity"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
         />
         <Container size="narrow" className="relative z-10">
@@ -150,7 +150,7 @@ export default function HomePage() {
       </section>
 
       {/* V · Selected Work Section */}
-      <section className="section border-t border-border bg-background">
+      <section className="section border-t border-border bg-background/70 backdrop-blur-[2px]">
         <Container size="wide">
           <ScrollReveal direction="up" distance={20}>
             <p className="eyebrow">V · Selected work</p>
@@ -183,10 +183,10 @@ export default function HomePage() {
       </section>
 
       {/* VI · Call to Action Banner */}
-      <section className="relative overflow-hidden bg-secondary py-16 md:py-24 border-t border-border">
+      <section className="relative overflow-hidden bg-secondary/80 py-16 md:py-24 border-t border-border">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.05] dark:opacity-[0.08] mix-blend-multiply dark:mix-blend-luminosity filter blur-[0.4px]"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.20] dark:opacity-[0.26] mix-blend-multiply dark:mix-blend-luminosity"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
         />
         <Container size="wide" className="relative z-10">

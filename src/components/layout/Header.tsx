@@ -54,7 +54,7 @@ export function Header() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 border-b bg-background transition-shadow duration-200',
+          'sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md transition-shadow duration-200',
           scrolled ? 'border-border shadow-subtle' : 'border-transparent'
         )}
       >
