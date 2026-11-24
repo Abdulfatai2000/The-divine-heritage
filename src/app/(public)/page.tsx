@@ -149,14 +149,13 @@ export default function HomePage() {
       </section>
 
       {/* II · Programmes & Executive Formations Section */}
-      <section className="section border-t border-border bg-secondary/40 backdrop-blur-[2px]">
+      <section className="section border-t border-white/10 bg-transparent backdrop-blur-[2px]">
         <Container size="wide">
           <ScrollReveal direction="up" distance={28}>
             <ProgrammesSection
               eyebrow="II · Programmes & Formations"
               title="Programmes & Formations"
               subtitle="Equipping leaders, authors, and scholars through rigorous masterclasses, cohorts, and theological intensives convened by Mr Emmanuel."
-              limitUpcoming={2}
             />
             <div className="mt-14 text-center">
               <MagneticButton strength={0.2}>

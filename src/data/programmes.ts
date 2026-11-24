@@ -4,6 +4,8 @@ import { ProgrammeEvent } from '@/features/programmes/types';
 const now = new Date();
 const targetCohortIV = new Date(now.getTime() + 21 * 24 * 60 * 60 * 1000 + 14 * 60 * 60 * 1000);
 const targetWorkshop = new Date(now.getTime() + 45 * 24 * 60 * 60 * 1000 + 9 * 60 * 60 * 1000);
+const targetSummit = new Date(now.getTime() + 35 * 24 * 60 * 60 * 1000 + 10 * 60 * 60 * 1000);
+const targetAcademy = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000 + 18 * 60 * 60 * 1000);
 
 export const WHATSAPP_CONTACT_NUMBER = '+2348031234567'; // Mr Emmanuel's Secretariat Desk
 
@@ -89,7 +91,7 @@ export const PROGRAMMES: ProgrammeEvent[] = [
       note: 'Partial tuition scholarships available for young ministers and scholars under 30.',
     },
     whatsappUrl: getWhatsAppProgrammeUrl('The Generational Leadership Masterclass (Cohort IV)'),
-    flyerImage: '/images/programmes/flyer-generational-leadership.svg',
+    flyerImage: '/images/programmes/flyer-generational-leadership.jpg',
     featured: true,
     registrationOpen: true,
     registrationDeadline: 'Limited to 35 Confirmed Delegates per Cohort',
@@ -150,7 +152,7 @@ export const PROGRAMMES: ProgrammeEvent[] = [
       note: 'Cohort is actively underway. Late observer registrations available upon secretariat approval.',
     },
     whatsappUrl: getWhatsAppProgrammeUrl('The Young Ministers & Scholars Transition Intensive'),
-    flyerImage: '/images/programmes/flyer-young-ministers.svg',
+    flyerImage: '/images/programmes/flyer-young-ministers.jpg',
     featured: true,
     registrationOpen: true,
     registrationDeadline: 'Limited observer seats open',
@@ -210,12 +212,128 @@ export const PROGRAMMES: ProgrammeEvent[] = [
       scholarshipAvailable: false,
     },
     whatsappUrl: getWhatsAppProgrammeUrl('Authorship & Literary Mandate Masterclass'),
-    flyerImage: '/images/programmes/flyer-authorship-masterclass.svg',
+    flyerImage: '/images/programmes/flyer-authorship-masterclass.jpg',
     featured: false,
     registrationOpen: true,
     registrationDeadline: 'Registration closes 1 week before commencement',
     cohortCapacity: 40,
     enrolledCount: 14,
+  },
+  {
+    id: 'prog-006',
+    slug: 'kingdom-economics-endowment-summit',
+    title: 'Kingdom Economics & Generational Endowment Summit',
+    theme: 'Building Sovereign Assets, Capital Discipline & Lasting Family Endowments',
+    category: 'MINISTERIAL_SUMMIT',
+    categoryLabel: 'Economic Summit',
+    status: 'UPCOMING',
+    startDate: targetSummit.toISOString(),
+    endDate: new Date(targetSummit.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+    countdownTarget: targetSummit.toISOString(),
+    duration: '3-Day National Executive Summit · Hybrid',
+    format: 'HYBRID',
+    location: 'Civic Centre, Victoria Island, Lagos & Encrypted Global Stream',
+    summary:
+      'A high-level executive and theological summit exploring generational wealth creation, capital allocation, institutional governance, and sovereign endowments.',
+    fullDescription: [
+      'Convened by Mr Emmanuel, this 3-day executive summit brings together kingdom leaders, Christian entrepreneurs, and institutional trustees to redefine stewardship beyond consumerism.',
+      'Drawing from the core frameworks of "The Rich Beggar", sessions dissect the transition from personal income to multi-generational family and institutional endowments, ethical capital deployment, and kingdom wealth creation.',
+    ],
+    curriculum: [
+      {
+        moduleNumber: 'Day 01',
+        title: 'The Theology of Capital: From Scarcity to Generational Abundance',
+        description: 'Redefining wealth through covenantal theology and institutional architecture.',
+      },
+      {
+        moduleNumber: 'Day 02',
+        title: 'Building Sovereign Family & Ministerial Endowments',
+        description: 'Practical governance structures, legal frameworks, and long-term asset custody.',
+      },
+      {
+        moduleNumber: 'Day 03',
+        title: 'Venture Stewardship & Community Economic Multipliers',
+        description: 'Deploying capital for community transformation and generational legacy.',
+      },
+    ],
+    targetAudience: [
+      'Entrepreneurs & Institutional Founders',
+      'Trustees, Board Members & Senior Pastors',
+      'High-Net-Worth Stewards & Philanthropists',
+    ],
+    fee: {
+      amount: 85000,
+      currency: 'NGN',
+      formattedPrice: '₦85,000 / $130',
+      isFree: false,
+      scholarshipAvailable: true,
+      note: 'Early bird registration open. Group passes available for institutional leadership boards.',
+    },
+    whatsappUrl: getWhatsAppProgrammeUrl('Kingdom Economics & Generational Endowment Summit'),
+    flyerImage: '/images/programmes/flyer-kingdom-economics.jpg',
+    featured: false,
+    registrationOpen: true,
+    registrationDeadline: 'Limited to 120 In-Person Executive Delegates',
+    cohortCapacity: 120,
+    enrolledCount: 68,
+  },
+  {
+    id: 'prog-007',
+    slug: 'systematic-hermeneutics-biblical-exegesis-academy',
+    title: 'Systematic Hermeneutics & Biblical Exegesis Academy',
+    theme: 'Mastering the Sacred Text: Original Context, Grammar and Theological Rigour',
+    category: 'EXECUTIVE_INTENSIVE',
+    categoryLabel: 'Theological Academy',
+    status: 'UPCOMING',
+    startDate: targetAcademy.toISOString(),
+    endDate: new Date(targetAcademy.getTime() + 42 * 24 * 60 * 60 * 1000).toISOString(),
+    countdownTarget: targetAcademy.toISOString(),
+    duration: '6-Week Advanced Intensive (Tuesdays & Thursdays WAT)',
+    format: 'VIRTUAL',
+    location: 'The Divine Heritage Virtual Seminary & Research Syndicate',
+    summary:
+      'A rigorous academic and spiritual formation academy on biblical hermeneutics, grammatical-historical exegesis, and covenantal systematic theology.',
+    fullDescription: [
+      'Designed for teachers of the Word, scholars, and ministers who desire to handle the scriptures with uncompromising intellectual integrity and spiritual depth.',
+      'Participants study biblical languages in translation, historical-cultural contexts, redemptive-historical interpretation, and how to construct Christocentric sermons and treatises.',
+    ],
+    curriculum: [
+      {
+        moduleNumber: 'Module 01',
+        title: 'Foundations of Biblical Hermeneutics: History & Methods',
+        description: 'Navigating literal, historical, and grammatical frameworks without eisegesis.',
+      },
+      {
+        moduleNumber: 'Module 02',
+        title: 'Syntax, Discourse Analysis & Contextual Boundaries',
+        description: 'Extracting authorial intent across Old and New Testament canonical genres.',
+      },
+      {
+        moduleNumber: 'Module 03',
+        title: 'Systematic Exegesis to Homiletic Proclamation',
+        description: 'Translating rigorous exegetical work into transformative, prophetic preaching.',
+      },
+    ],
+    targetAudience: [
+      'Pastors, Teachers & Seminary Scholars',
+      'Bible Study Leaders & Fellowship Ministers',
+      'Theological Writers & Apologists',
+    ],
+    fee: {
+      amount: 60000,
+      currency: 'NGN',
+      formattedPrice: '₦60,000 / $95',
+      isFree: false,
+      scholarshipAvailable: true,
+      note: 'Partial bursary grants available for full-time campus ministers.',
+    },
+    whatsappUrl: getWhatsAppProgrammeUrl('Systematic Hermeneutics & Biblical Exegesis Academy'),
+    flyerImage: '/images/programmes/flyer-hermeneutics-academy.jpg',
+    featured: false,
+    registrationOpen: true,
+    registrationDeadline: 'Limited to 45 Enrolled Fellows',
+    cohortCapacity: 45,
+    enrolledCount: 29,
   },
   {
     id: 'prog-004',

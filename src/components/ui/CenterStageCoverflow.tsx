@@ -100,9 +100,9 @@ export function CenterStageCoverflow({
         type="button"
         onClick={handlePrev}
         aria-label="Previous Slide"
-        className="absolute left-2 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-background/80 text-primary border border-primary/30 backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-white"
+        className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/60 text-[#E5B342] border border-[#E5B342]/40 backdrop-blur-md shadow-xl transition-all duration-300 hover:scale-110 hover:bg-[#E5B342] hover:text-[#080f14] hover:shadow-[0_0_20px_rgba(229,179,66,0.5)] cursor-pointer"
       >
-        <ChevronLeft className="h-7 w-7 sm:h-8 sm:w-8 stroke-[2.5]" />
+        <ChevronLeft className="h-6 w-6 sm:h-7 sm:w-7 stroke-[2.5]" />
       </button>
 
       {/* Navigation Arrow: Right (>) */}
@@ -110,9 +110,9 @@ export function CenterStageCoverflow({
         type="button"
         onClick={handleNext}
         aria-label="Next Slide"
-        className="absolute right-2 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-background/80 text-primary border border-primary/30 backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-white"
+        className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/60 text-[#E5B342] border border-[#E5B342]/40 backdrop-blur-md shadow-xl transition-all duration-300 hover:scale-110 hover:bg-[#E5B342] hover:text-[#080f14] hover:shadow-[0_0_20px_rgba(229,179,66,0.5)] cursor-pointer"
       >
-        <ChevronRight className="h-7 w-7 sm:h-8 sm:w-8 stroke-[2.5]" />
+        <ChevronRight className="h-6 w-6 sm:h-7 sm:w-7 stroke-[2.5]" />
       </button>
 
       {/* 3D Coverflow Stage Container */}
@@ -137,9 +137,9 @@ export function CenterStageCoverflow({
               }}
               className={cn(
                 'absolute w-[72%] sm:w-[58%] md:w-[48%] max-w-[480px] h-[88%] rounded-2xl overflow-hidden shadow-2xl cursor-pointer will-change-transform',
-                isCenter && 'z-30 scale-100 sm:scale-105 opacity-100 shadow-[0_25px_50px_-12px_rgba(0,147,177,0.35)] border-2 border-primary/40 animate-float-subtle',
-                isLeft && 'z-10 -translate-x-[52%] sm:-translate-x-[62%] scale-80 sm:scale-85 opacity-55 hover:opacity-75 filter blur-[0.4px] brightness-90 border border-border/60',
-                isRight && 'z-10 translate-x-[52%] sm:translate-x-[62%] scale-80 sm:scale-85 opacity-55 hover:opacity-75 filter blur-[0.4px] brightness-90 border border-border/60',
+                isCenter && 'z-30 scale-100 sm:scale-105 opacity-100 shadow-[0_25px_60px_-10px_rgba(0,0,0,0.8),0_0_25px_rgba(229,179,66,0.25)] border-2 border-[#E5B342]/60 animate-float-subtle',
+                isLeft && 'z-10 -translate-x-[52%] sm:-translate-x-[62%] scale-80 sm:scale-85 opacity-60 hover:opacity-85 filter blur-[0.2px] brightness-90 border border-white/20',
+                isRight && 'z-10 translate-x-[52%] sm:translate-x-[62%] scale-80 sm:scale-85 opacity-60 hover:opacity-85 filter blur-[0.2px] brightness-90 border border-white/20',
                 status === 'hidden' && 'opacity-0 scale-75 pointer-events-none'
               )}
             >
@@ -149,18 +149,18 @@ export function CenterStageCoverflow({
                 style={{ backgroundImage: `url('${item.image}')` }}
               />
 
-              {/* Cinematic Vignette & Bottom Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/15 pointer-events-none" />
+              {/* Cinematic Bottom Gradient Overlay (Leaves top scenic region open and vibrant like IMUN showcase) */}
+              <div className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-black/95 via-black/55 to-transparent pointer-events-none" />
 
               {/* Top Badges (Category & Year / Price) */}
               <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2 z-20 pointer-events-none">
                 {item.categoryBadge && (
-                  <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-white border border-white/20 backdrop-blur-sm">
+                  <span className="rounded-full bg-black/70 px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-white border border-white/20 backdrop-blur-md">
                     {item.categoryBadge}
                   </span>
                 )}
                 {item.extraBadge && (
-                  <span className="rounded-full bg-primary/90 px-3 py-1 text-[11px] font-mono font-bold tracking-wider text-white shadow-sm backdrop-blur-sm">
+                  <span className="rounded-full bg-[#E5B342] text-[#080f14] px-3.5 py-1 text-[11px] font-mono font-bold tracking-wider shadow-md backdrop-blur-sm">
                     {item.extraBadge}
                   </span>
                 )}
@@ -187,7 +187,7 @@ export function CenterStageCoverflow({
                       onClick={(e) => {
                         if (!isCenter) e.preventDefault(); // only navigate if clicked on center card
                       }}
-                      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-gradient-to-r from-[#F5B544] to-[#E59828] hover:from-[#f7bf5b] hover:to-[#ebaa42] px-6 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-black shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
+                      className="shimmer-btn inline-flex min-h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#E5B342] to-[#B8861E] hover:from-[#F3C456] hover:to-[#C99728] px-7 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#080f14] shadow-[0_4px_20px_rgba(229,179,66,0.35)] transition-all hover:scale-105 active:scale-95"
                     >
                       {item.buttonLabel || 'Know More'}
                     </Link>
@@ -199,7 +199,7 @@ export function CenterStageCoverflow({
                         e.stopPropagation();
                         if (item.onButtonClick) item.onButtonClick();
                       }}
-                      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-gradient-to-r from-[#F5B544] to-[#E59828] hover:from-[#f7bf5b] hover:to-[#ebaa42] px-6 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-black shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                      className="shimmer-btn inline-flex min-h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#E5B342] to-[#B8861E] hover:from-[#F3C456] hover:to-[#C99728] px-7 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#080f14] shadow-[0_4px_20px_rgba(229,179,66,0.35)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
                     >
                       {item.buttonLabel || 'Know More'}
                     </button>
@@ -213,7 +213,7 @@ export function CenterStageCoverflow({
                         onClick={(e) => {
                           if (!isCenter) e.preventDefault();
                         }}
-                        className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white font-semibold uppercase tracking-wider px-5 py-2 text-xs sm:text-sm border border-white/30 backdrop-blur-md shadow transition-transform duration-200 hover:scale-105 active:scale-95"
+                        className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-black/50 hover:bg-black/75 text-white hover:text-[#E5B342] font-bold uppercase tracking-wider px-6 py-2.5 text-xs sm:text-sm border border-white/25 hover:border-[#E5B342]/50 backdrop-blur-md shadow transition-all hover:scale-105 active:scale-95"
                       >
                         {item.secondaryButtonLabel}
                       </Link>
@@ -225,7 +225,7 @@ export function CenterStageCoverflow({
                           e.stopPropagation();
                           if (item.onSecondaryButtonClick) item.onSecondaryButtonClick();
                         }}
-                        className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white font-semibold uppercase tracking-wider px-5 py-2 text-xs sm:text-sm border border-white/30 backdrop-blur-md shadow transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                        className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-black/50 hover:bg-black/75 text-white hover:text-[#E5B342] font-bold uppercase tracking-wider px-6 py-2.5 text-xs sm:text-sm border border-white/25 hover:border-[#E5B342]/50 backdrop-blur-md shadow transition-all hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         {item.secondaryButtonLabel}
                       </button>
@@ -249,8 +249,8 @@ export function CenterStageCoverflow({
             className={cn(
               'h-2.5 rounded-full transition-all duration-300',
               dotIdx === activeIndex
-                ? 'w-9 bg-primary'
-                : 'w-2.5 bg-primary/25 hover:bg-primary/50'
+                ? 'w-8 bg-[#E5B342]'
+                : 'w-2.5 bg-white/20 hover:bg-white/40'
             )}
           />
         ))}
