@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 
 interface ProgrammesSectionProps {
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   showAllTabs?: boolean;
@@ -27,6 +28,7 @@ interface ProgrammesSectionProps {
 }
 
 export function ProgrammesSection({
+  eyebrow = 'Formation & Mentorship',
   title = 'Programmes & Executive Cohorts',
   subtitle = 'Rigorous formation masterclasses, theological intensives, and leadership summits convened by Mr. Emmanuel.',
   showAllTabs = true,
@@ -50,7 +52,7 @@ export function ProgrammesSection({
       {/* Header & Tabs */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-border pb-8">
         <div>
-          <p className="eyebrow">Formation & Mentorship</p>
+          <p className="eyebrow">{eyebrow}</p>
           <h2 className="mt-3 font-serif text-h2 text-primary">
             {title}
           </h2>

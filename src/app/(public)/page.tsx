@@ -62,13 +62,36 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* II · Publications Section */}
+      {/* II · Programmes & Executive Formations Section */}
+      <section className="section border-t border-border bg-secondary/30">
+        <Container size="wide">
+          <ScrollReveal direction="up" distance={28}>
+            <ProgrammesSection
+              eyebrow="II · Programmes & Formations"
+              title="Programmes & Formations"
+              subtitle="Equipping leaders, authors, and scholars through rigorous masterclasses, cohorts, and theological intensives convened by Mr Emmanuel."
+              limitUpcoming={2}
+            />
+            <div className="mt-14 text-center">
+              <Link
+                href="/programmes"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-primary px-8 py-3.5 text-btn font-semibold text-primary transition-all hover:bg-primary hover:text-primary-foreground shadow-sm group"
+              >
+                <span>View All Programmes & Cohorts</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+              </Link>
+            </div>
+          </ScrollReveal>
+        </Container>
+      </section>
+
+      {/* III · Publications Section */}
       <section className="bg-ink section text-ink-foreground">
         <Container size="wide">
           <ScrollReveal direction="up" distance={20}>
             <div className="flex items-end justify-between gap-6">
               <div>
-                <p className="eyebrow">II · Publications</p>
+                <p className="eyebrow">III · Publications</p>
                 <h2 className="mt-4 font-serif text-h2 text-ink-foreground">
                   Featured books
                 </h2>
@@ -98,11 +121,11 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* III · Vision Quote Section */}
+      {/* IV · Vision Quote Section */}
       <section className="section bg-background text-center">
         <Container size="narrow">
           <ScrollReveal direction="up" distance={24} delayMs={80}>
-            <p className="eyebrow">III · Vision</p>
+            <p className="eyebrow">IV · Vision</p>
             <blockquote className="mt-8 font-serif text-2xl sm:text-3xl md:text-4xl italic leading-snug text-primary">
               &ldquo;Every gift we carry is an inheritance — meant to be multiplied, shared and passed on.&rdquo;
             </blockquote>
@@ -113,11 +136,11 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* IV · Selected Work Section */}
+      {/* V · Selected Work Section */}
       <section className="section border-t border-border bg-background">
         <Container size="wide">
           <ScrollReveal direction="up" distance={20}>
-            <p className="eyebrow">IV · Selected work</p>
+            <p className="eyebrow">V · Selected work</p>
             <h2 className="mt-4 font-serif text-h2 text-primary">
               Creative portfolio
             </h2>
@@ -141,28 +164,6 @@ export default function HomePage() {
               </Link>
             ))}
           </ScrollStagger>
-        </Container>
-      </section>
-
-      {/* V · Programmes & Executive Formations Section */}
-      <section className="section border-t border-border bg-secondary/30">
-        <Container size="wide">
-          <ScrollReveal direction="up" distance={28}>
-            <ProgrammesSection
-              title="Programmes & Formations"
-              subtitle="Equipping leaders, authors, and scholars through rigorous masterclasses, cohorts, and theological intensives convened by Mr Emmanuel."
-              limitUpcoming={2}
-            />
-            <div className="mt-14 text-center">
-              <Link
-                href="/programmes"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-primary px-8 py-3.5 text-btn font-semibold text-primary transition-all hover:bg-primary hover:text-primary-foreground shadow-sm group"
-              >
-                <span>View All Programmes & Cohorts</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-              </Link>
-            </div>
-          </ScrollReveal>
         </Container>
       </section>
 
