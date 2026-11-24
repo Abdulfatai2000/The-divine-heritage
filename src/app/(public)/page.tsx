@@ -10,7 +10,7 @@ import { Tilt3D } from '@/components/motion/Tilt3D';
 import { MagneticButton } from '@/components/motion/MagneticButton';
 import { KineticText } from '@/components/motion/KineticText';
 import { ExecutiveBentoGrid } from '@/components/site/ExecutiveBentoGrid';
-import { BooksCarousel } from '@/components/site/BooksCarousel';
+import { CenterStageCoverflow, CoverflowCardItem } from '@/components/ui/CenterStageCoverflow';
 
 export const metadata = {
   title: 'The Divine Heritage — Books, Work & Ideas of Mr Emmanuel',
@@ -18,8 +18,18 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  const featuredBooks = books.slice(0, 4);
   const featuredWorks = works.slice(0, 3);
+
+  const bookCoverflowItems: CoverflowCardItem[] = books.map((b) => ({
+    id: b.slug,
+    title: b.title,
+    subtitle: b.subtitle,
+    categoryBadge: b.category,
+    extraBadge: naira(b.price),
+    image: b.cover,
+    buttonLabel: 'Know More',
+    href: `/books/${b.slug}`,
+  }));
 
   return (
     <div className="flex flex-col font-sans">
@@ -118,7 +128,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* III · Publications Section: 2-Book Interactive Showcase Slider */}
+      {/* III · Publications Section: 3D Center-Stage Showcase */}
       <section className="bg-ink section text-ink-foreground overflow-hidden">
         <Container size="wide">
           <ScrollReveal direction="up" distance={20}>
@@ -138,7 +148,11 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
 
-          <BooksCarousel books={books} autoPlayIntervalMs={3000} />
+          <CenterStageCoverflow
+            items={bookCoverflowItems}
+            autoPlayIntervalMs={3500}
+            cardHeightClass="h-[380px] sm:h-[440px] md:h-[480px]"
+          />
         </Container>
       </section>
 

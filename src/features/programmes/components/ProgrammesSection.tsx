@@ -9,6 +9,7 @@ import { ProgramApplicationModal } from './ProgramApplicationModal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Tilt3D } from '@/components/motion/Tilt3D';
+import { CenterStageCoverflow, CoverflowCardItem } from '@/components/ui/CenterStageCoverflow';
 import {
   MapPin,
   Users,
@@ -47,6 +48,17 @@ export function ProgrammesSection({
 
   const upcomingProgrammes = limitUpcoming ? rawUpcoming.slice(0, limitUpcoming) : rawUpcoming;
   const pastProgrammes = rawPast;
+
+  const programmeCoverflowItems: CoverflowCardItem[] = rawUpcoming.map((prog) => ({
+    id: prog.id,
+    title: prog.title,
+    subtitle: `${prog.duration} · ${prog.location}`,
+    categoryBadge: prog.categoryLabel,
+    extraBadge: prog.fee.formattedPrice,
+    image: prog.flyerImage || '/images/general/heritage-study-bg.jpg',
+    buttonLabel: 'Know More',
+    onButtonClick: () => setSelectedProgram(prog),
+  }));
 
   return (
     <div className={`space-y-12 font-sans ${className}`}>
@@ -90,118 +102,42 @@ export function ProgrammesSection({
 
       {/* UPCOMING & ACTIVE TAB */}
       {activeTab === 'UPCOMING' && (
-        <div className="space-y-10">
-          {/* Flagship Featured Masterclass Showcase Card */}
+        <div className="space-y-12">
+          {/* 3D Center-Stage Coverflow Slider for Event Programmes */}
+          <CenterStageCoverflow items={programmeCoverflowItems} autoPlayIntervalMs={3500} />
+
+          {/* Major Flagship Countdown & Direct Intake Bar */}
           {flagship && (
-            <div className="relative overflow-hidden rounded border border-gold/40 bg-card p-6 sm:p-10 shadow-card">
-              <div className="absolute top-0 right-0 bg-gold px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink font-sans rounded-bl shadow-sm">
-                Flagship Masterclass
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-6 p-6 sm:p-8 rounded-2xl border border-primary/30 bg-card shadow-sm">
+              <div className="space-y-1.5 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs text-primary font-mono">
+                  <span>Admissions Open</span>
+                </div>
+                <h4 className="font-serif text-2xl sm:text-3xl text-primary font-bold">{flagship.title}</h4>
+                <p className="text-sm text-muted-foreground">{flagship.duration} · {flagship.location}</p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <Badge variant="default" className="text-xs">
-                      {flagship.categoryLabel}
-                    </Badge>
-                    <span className="text-muted-foreground font-sans text-xs">
-                      {flagship.duration}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-h2 text-primary leading-tight">
-                    {flagship.title}
-                  </h3>
-
-                  <p className="font-serif text-xl italic text-brass leading-snug">
-                    &ldquo;{flagship.theme}&rdquo;
-                  </p>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
-                    {flagship.summary}
-                  </p>
-
-                  {/* Highlights */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs">
-                    <div className="flex items-center gap-2 text-foreground/80">
-                      <MapPin className="h-4 w-4 text-brass shrink-0" strokeWidth={1.5} />
-                      <span>{flagship.location}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-foreground/80">
-                      <Users className="h-4 w-4 text-brass shrink-0" strokeWidth={1.5} />
-                      <span>{flagship.cohortCapacity} Reserved Delegate Seats</span>
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="flex flex-wrap items-center gap-3 pt-4">
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      onClick={() => setApplyingProgram(flagship)}
-                      className="gap-2"
-                    >
-                      <span>Apply for Cohort</span>
-                      <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-                    </Button>
-
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setSelectedProgram(flagship)}
-                      className="gap-2"
-                    >
-                      <BookOpen className="h-4 w-4" strokeWidth={1.5} />
-                      <span>Read Syllabus</span>
-                    </Button>
-
-                    <a
-                      href={flagship.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
-                    >
-                      <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                      <span>Ask Secretariat</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Countdown & Flyer Panel */}
-                <div className="lg:col-span-5 flex flex-col justify-center space-y-4">
-                  {flagship.flyerImage && (
-                    <Tilt3D maxTilt={5} scale={1.02}>
-                      <div
-                        className="group relative overflow-hidden rounded border border-gold/40 bg-ink cursor-pointer shadow-subtle"
-                        onClick={() => setSelectedProgram(flagship)}
-                      >
-                        <img
-                          src={flagship.flyerImage}
-                          alt={`${flagship.title} Official Flyer`}
-                          className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
-                        <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
-                          <span className="inline-flex items-center gap-2 rounded bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink shadow-md font-sans">
-                            <BookOpen className="h-4 w-4" strokeWidth={1.5} />
-                            <span>View Full Syllabus & Flyer</span>
-                          </span>
-                        </div>
-                      </div>
-                    </Tilt3D>
-                  )}
-
-                  <EventCountdown
-                    targetDate={flagship.countdownTarget}
-                    label="Cohort Intake Countdown"
-                    className="shadow-subtle"
-                  />
-                  <div className="rounded border border-border bg-background/80 p-3 text-center text-xs text-muted-foreground">
-                    <span className="font-semibold text-foreground">Tuition Investment: </span>
-                    <span className="font-sans font-bold text-brass text-sm lining-nums tabular-nums">{flagship.fee.formattedPrice}</span>
-                    <span className="block text-xs text-muted-foreground mt-0.5">
-                      {flagship.registrationDeadline}
-                    </span>
-                  </div>
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                <EventCountdown targetDate={flagship.countdownTarget} label="Intake Closes In" className="shadow-subtle" />
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={() => setApplyingProgram(flagship)}
+                    className="rounded-full px-6 py-2.5 font-bold shadow-md"
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight className="h-4 w-4 ml-1.5" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="md"
+                    onClick={() => setSelectedProgram(flagship)}
+                    className="rounded-full px-5 py-2.5 font-semibold"
+                  >
+                    <BookOpen className="h-4 w-4 mr-1.5" />
+                    <span>Syllabus</span>
+                  </Button>
                 </div>
               </div>
             </div>
