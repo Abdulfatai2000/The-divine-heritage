@@ -137,7 +137,7 @@ export function CenterStageCoverflow({
               }}
               className={cn(
                 'absolute w-[72%] sm:w-[58%] md:w-[48%] max-w-[480px] h-[88%] rounded-2xl overflow-hidden shadow-2xl cursor-pointer will-change-transform',
-                isCenter && 'z-30 scale-100 sm:scale-105 opacity-100 shadow-[0_25px_50px_-12px_rgba(0,147,177,0.35)] border-2 border-primary/40',
+                isCenter && 'z-30 scale-100 sm:scale-105 opacity-100 shadow-[0_25px_50px_-12px_rgba(0,147,177,0.35)] border-2 border-primary/40 animate-float-subtle',
                 isLeft && 'z-10 -translate-x-[52%] sm:-translate-x-[62%] scale-80 sm:scale-85 opacity-55 hover:opacity-75 filter blur-[0.4px] brightness-90 border border-border/60',
                 isRight && 'z-10 translate-x-[52%] sm:translate-x-[62%] scale-80 sm:scale-85 opacity-55 hover:opacity-75 filter blur-[0.4px] brightness-90 border border-border/60',
                 status === 'hidden' && 'opacity-0 scale-75 pointer-events-none'

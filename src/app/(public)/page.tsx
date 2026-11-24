@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, BookOpen, Award } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
 import { books, works, naira } from '@/data/catalog';
 import { BookCover } from '@/components/site/BookCover';
@@ -34,53 +34,70 @@ export default function HomePage() {
   return (
     <div className="flex flex-col font-sans">
       {/* I · Hero Section */}
-      <section className="relative section bg-ink/10 dark:bg-black/40 overflow-hidden">
+      <section className="relative section bg-ink text-white overflow-hidden">
         {/* Ambient Heritage Study Texture */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.35] dark:opacity-[0.45] mix-blend-multiply dark:mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.25] dark:opacity-[0.35]"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
         />
-        {/* Dark Vignette Overlay for Depth */}
+        {/* Deep Protective Gradient Layer: Ensures 100% Typography Readability */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-black/20 via-transparent to-black/30"
+          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-ink via-ink/90 to-ink/65"
         />
+        {/* Ambient Floating Bokeh Glow Orbs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-12 left-10 h-72 w-72 rounded-full bg-primary/25 blur-[120px] animate-float-slow"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-10 right-16 h-80 w-80 rounded-full bg-gold/15 blur-[140px] animate-float-reverse"
+        />
+
         <Container size="wide" className="relative z-10 grid items-center gap-14 md:grid-cols-12">
           <div className="md:col-span-7">
             <ScrollReveal direction="up" distance={24} delayMs={50}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs text-brass font-mono mb-4 backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-4 py-1.5 text-xs text-white font-mono mb-4 backdrop-blur-md shadow-md animate-float-subtle">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0093b1] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0093b1]"></span>
                 </span>
-                <span>2026 Formations &amp; Cohorts · Intake Open</span>
+                <span className="text-[#99d4e0] font-medium">2026 Formations &amp; Cohorts · Intake Open</span>
               </div>
-              <p className="eyebrow">I · A legacy in words and work</p>
-              <h1 className="display mt-4 text-primary">
+
+              <p className="text-xs font-mono font-bold tracking-[0.22em] text-[#33a9c1] uppercase drop-shadow-sm">
+                I · A legacy in words and work
+              </p>
+
+              <h1 className="display mt-4 text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] font-serif">
                 <KineticText delayMs={50}>Ideas that </KineticText>
-                <em className="text-gold italic font-serif">
+                <em className="text-[#33a9c1] italic font-serif">
                   <KineticText delayMs={160}>outlive </KineticText>
                 </em>
                 <KineticText delayMs={280}>the moment.</KineticText>
               </h1>
-              <p className="mt-8 max-w-xl text-lead text-muted-foreground leading-relaxed">
+
+              <p className="mt-8 max-w-xl text-lead text-[#e1f3f7] leading-relaxed drop-shadow-sm font-normal">
                 The Divine Heritage is the home of Mr Emmanuel&apos;s books, creative projects and teachings — crafted to inspire purpose, faith and excellence.
               </p>
+
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <MagneticButton strength={0.25}>
                   <Link
                     href="/books"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded bg-primary px-7 py-3 text-btn font-semibold text-primary-foreground transition-all hover:bg-primary-hover shadow-sm group"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-btn font-bold text-white transition-all hover:bg-primary-hover shadow-lg hover:shadow-primary/30 hover:scale-105 active:scale-95 group"
                   >
                     <span>Explore the books</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
                   </Link>
                 </MagneticButton>
+
                 <MagneticButton strength={0.25}>
                   <Link
                     href="/about"
-                    className="inline-flex min-h-[44px] items-center rounded border border-primary px-7 py-3 text-btn font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                    className="inline-flex min-h-[48px] items-center rounded-full border-2 border-white/40 bg-white/10 px-8 py-3.5 text-btn font-bold text-white backdrop-blur-md shadow-md transition-all hover:border-white hover:bg-white/20 hover:scale-105 active:scale-95"
                   >
                     Meet Mr Emmanuel
                   </Link>
@@ -88,18 +105,41 @@ export default function HomePage() {
               </div>
             </ScrollReveal>
           </div>
+
           <div className="relative md:col-span-5">
             <ScrollReveal direction="up" distance={32} delayMs={150}>
+              {/* Floating Stat Badge 1 (Top Left) */}
+              <div className="absolute -top-6 -left-6 z-20 hidden sm:flex items-center gap-3 rounded-2xl border border-white/20 bg-ink/90 p-3.5 shadow-2xl backdrop-blur-md animate-float text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/20 text-[#33a9c1] border border-primary/30">
+                  <Award className="h-5 w-5" />
+                </div>
+                <div className="text-left">
+                  <p className="font-mono text-xs font-bold text-white">15+ Years</p>
+                  <p className="text-[11px] text-white/70 font-sans">Generational Formation</p>
+                </div>
+              </div>
+
+              {/* Floating Stat Badge 2 (Bottom Right) */}
+              <div className="absolute -bottom-6 -right-6 z-20 hidden sm:flex items-center gap-3 rounded-2xl border border-white/20 bg-ink/90 p-3.5 shadow-2xl backdrop-blur-md animate-float-slow text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5B544]/20 text-[#F5B544] border border-[#F5B544]/30">
+                  <BookOpen className="h-5 w-5" />
+                </div>
+                <div className="text-left">
+                  <p className="font-mono text-xs font-bold text-white">6 Volumes</p>
+                  <p className="text-[11px] text-white/70 font-sans">Published Treatises</p>
+                </div>
+              </div>
+
               <Tilt3D maxTilt={7} scale={1.03}>
                 <div className="relative group">
-                  <div className="absolute -left-3 -top-3 h-full w-full border border-gold/70 transition-transform duration-500 group-hover:-translate-x-1 group-hover:-translate-y-1" />
-                  <div className="relative overflow-hidden shadow-2xl bg-muted">
+                  <div className="absolute -left-3 -top-3 h-full w-full rounded-2xl border-2 border-primary/50 transition-transform duration-500 group-hover:-translate-x-1.5 group-hover:-translate-y-1.5" />
+                  <div className="relative overflow-hidden shadow-2xl bg-muted rounded-2xl border border-white/15">
                     <img
                       src="/images/profile/Emmanuel-pic.jpg"
                       alt="Portrait of Mr Emmanuel"
-                      className="relative aspect-portrait w-full object-cover rounded-none transition-transform duration-700 group-hover:scale-105"
+                      className="relative aspect-portrait w-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
                   </div>
                 </div>
               </Tilt3D>
@@ -165,19 +205,26 @@ export default function HomePage() {
       <ExecutiveBentoGrid />
 
       {/* V · Vision Quote Section */}
-      <section className="relative section overflow-hidden bg-background/50 text-center">
+      <section className="relative section overflow-hidden bg-ink text-center border-t border-border/40">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.20] dark:opacity-[0.26] mix-blend-multiply dark:mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.25]"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-black/75 backdrop-blur-[2px]"
         />
         <Container size="narrow" className="relative z-10">
           <ScrollReveal direction="up" distance={24} delayMs={80}>
-            <p className="eyebrow">V · Vision</p>
-            <blockquote className="mt-8 font-serif text-2xl sm:text-3xl md:text-4xl italic leading-snug text-primary">
+            <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary animate-float-subtle shadow-md">
+              <Sparkles className="h-5 w-5 text-[#33a9c1]" />
+            </div>
+            <p className="eyebrow text-[#33a9c1]">V · Vision</p>
+            <blockquote className="mt-8 font-serif text-2xl sm:text-3xl md:text-4xl italic leading-snug text-white drop-shadow-md">
               &ldquo;Every gift we carry is an inheritance — meant to be multiplied, shared and passed on.&rdquo;
             </blockquote>
-            <p className="mt-6 text-xs font-sans font-semibold tracking-brand text-muted-foreground uppercase">
+            <p className="mt-6 text-xs font-sans font-semibold tracking-brand text-[#99d4e0] uppercase">
               — MR EMMANUEL
             </p>
           </ScrollReveal>
@@ -185,7 +232,7 @@ export default function HomePage() {
       </section>
 
       {/* VI · Selected Work Section */}
-      <section className="section border-t border-border bg-background/70 backdrop-blur-[2px]">
+      <section className="section border-t border-border bg-background/80 backdrop-blur-[2px]">
         <Container size="wide">
           <ScrollReveal direction="up" distance={20}>
             <p className="eyebrow">VI · Selected work</p>
@@ -199,17 +246,17 @@ export default function HomePage() {
               <ScrollReveal key={w.slug} delayMs={index * 100} distance={20}>
                 <Link href={`/portfolio/${w.slug}`} className="group block">
                   <Tilt3D maxTilt={6} scale={1.025}>
-                    <div className="aspect-portrait overflow-hidden bg-muted shadow-card">
+                    <div className="aspect-portrait overflow-hidden bg-muted shadow-card rounded-2xl border border-border/60 hover:shadow-2xl transition-all">
                       <img
                         src={w.cover}
                         alt={w.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 rounded-none"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 rounded-2xl"
                       />
                     </div>
                   </Tilt3D>
-                  <p className="eyebrow mt-5">{w.category}</p>
-                  <h3 className="mt-2 font-serif text-h3 text-primary transition-colors group-hover:text-brass line-clamp-2">
+                  <p className="eyebrow mt-5 text-primary font-semibold">{w.category}</p>
+                  <h3 className="mt-2 font-serif text-h3 text-foreground transition-colors group-hover:text-primary line-clamp-2">
                     {w.title}
                   </h3>
                 </Link>
@@ -220,22 +267,26 @@ export default function HomePage() {
       </section>
 
       {/* VII · Call to Action Banner */}
-      <section className="relative overflow-hidden bg-secondary/80 py-16 md:py-24 border-t border-border">
+      <section className="relative overflow-hidden bg-ink py-16 md:py-24 border-t border-border/40 text-white">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.20] dark:opacity-[0.26] mix-blend-multiply dark:mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-[0.20]"
           style={{ backgroundImage: `url('/images/general/heritage-study-bg.jpg')` }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-black/75"
         />
         <Container size="wide" className="relative z-10">
           <ScrollReveal direction="up" distance={24}>
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-              <h2 className="max-w-2xl font-serif text-h2 text-primary">
+              <h2 className="max-w-2xl font-serif text-h2 text-white drop-shadow-md">
                 Have a project, speaking request or partnership in mind?
               </h2>
               <MagneticButton strength={0.25}>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[44px] items-center rounded bg-primary px-8 py-3.5 text-btn font-semibold text-primary-foreground transition-all hover:bg-primary-hover shadow-sm shrink-0"
+                  className="inline-flex min-h-[48px] items-center rounded-full bg-primary px-8 py-3.5 text-btn font-bold text-white transition-all hover:bg-primary-hover shadow-lg hover:shadow-primary/30 hover:scale-105 active:scale-95 shrink-0"
                 >
                   Get in touch
                 </Link>

@@ -155,7 +155,7 @@ export function ProgrammesSection({
                   .map((prog) => (
                     <div
                       key={prog.id}
-                      className="flex flex-col justify-between overflow-hidden rounded border border-border bg-card hover:border-gold/50 transition-all shadow-subtle group"
+                      className="flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card hover:border-primary/50 transition-all shadow-subtle group"
                     >
                       {/* Programme Flyer Header */}
                       {prog.flyerImage && (
@@ -270,7 +270,7 @@ export function ProgrammesSection({
             {pastProgrammes.map((past) => (
               <div
                 key={past.id}
-                className="overflow-hidden rounded border border-border bg-card hover:border-gold/40 transition-colors shadow-subtle group flex flex-col justify-between"
+                className="overflow-hidden rounded-2xl border border-border bg-card hover:border-primary/40 transition-colors shadow-subtle group flex flex-col justify-between"
               >
                 {past.flyerImage && (
                   <div

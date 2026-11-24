@@ -86,11 +86,11 @@ export function Header() {
               <Link
                 href="/cart"
                 aria-label={`Cart, ${count} items`}
-                className="card-link relative inline-flex h-11 w-11 items-center justify-center rounded border border-border text-primary transition-colors hover:border-primary"
+                className="card-link relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-primary transition-colors hover:border-primary hover:bg-muted/30 cursor-pointer"
               >
                 <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
                 {count > 0 && (
-                  <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-accent-foreground font-sans">
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-white font-sans shadow-sm">
                     {count}
                   </span>
                 )}
@@ -98,7 +98,7 @@ export function Header() {
             </MagneticButton>
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded border border-border text-primary lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-primary lg:hidden hover:bg-muted/30 transition-colors cursor-pointer"
               aria-label="Open mobile menu"
               onClick={() => setMobileMenuOpen(true)}
             >

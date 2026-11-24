@@ -156,13 +156,13 @@ const config: Config = {
       },
       borderRadius: {
         none: '0px',
-        DEFAULT: 'var(--radius)',
-        sm: 'var(--radius)',
-        md: 'var(--radius)',
-        lg: 'var(--radius)',
-        xl: 'var(--radius)',
-        '2xl': 'var(--radius)',
-        '3xl': 'var(--radius)',
+        DEFAULT: '12px',
+        sm: '8px',
+        md: '12px',
+        lg: '16px',
+        xl: '20px',
+        '2xl': '24px',
+        '3xl': '32px',
         full: '9999px',
       },
       boxShadow: {
@@ -185,6 +185,18 @@ const config: Config = {
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-12px)' },
+        },
+        'float-slow': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-16px) rotate(1.5deg)' },
+        },
+        'float-reverse': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(14px) rotate(-1.5deg)' },
+        },
+        'float-subtle': {
+          '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-6px)' },
         },
         'shimmer-slide': {
@@ -198,7 +210,10 @@ const config: Config = {
       },
       animation: {
         rise: 'rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both',
-        float: 'float 6s ease-in-out infinite',
+        float: 'float 5s ease-in-out infinite',
+        'float-slow': 'float-slow 7s ease-in-out infinite',
+        'float-reverse': 'float-reverse 6s ease-in-out infinite',
+        'float-subtle': 'float-subtle 4s ease-in-out infinite',
         shimmer: 'shimmer-slide 2.5s infinite',
         'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
       },

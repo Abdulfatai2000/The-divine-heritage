@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    /* Corner Radius Token: Single 2px rule application-wide */
-    --radius: 2px;
+    /* Corner Radius Token: Modern rounded aesthetic */
+    --radius: 14px;
 
     /* Core Monochrome Palette */
     --background: #f2fafc;
