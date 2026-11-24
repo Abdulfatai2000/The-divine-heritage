@@ -56,8 +56,10 @@ export function ProgrammesSection({
     categoryBadge: prog.categoryLabel,
     extraBadge: prog.fee.formattedPrice,
     image: prog.flyerImage || '/images/general/heritage-study-bg.jpg',
-    buttonLabel: 'Know More',
-    onButtonClick: () => setSelectedProgram(prog),
+    buttonLabel: 'Apply Now',
+    onButtonClick: () => setApplyingProgram(prog),
+    secondaryButtonLabel: 'Know More',
+    onSecondaryButtonClick: () => setSelectedProgram(prog),
   }));
 
   return (

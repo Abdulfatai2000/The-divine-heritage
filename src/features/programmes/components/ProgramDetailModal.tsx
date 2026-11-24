@@ -38,10 +38,10 @@ export function ProgramDetailModal({
       isOpen={isOpen}
       onClose={onClose}
       title={programme.title}
-      className="max-w-2xl max-h-[90vh] overflow-y-auto font-sans"
+      className="max-w-2xl max-h-[85vh] overflow-y-auto font-sans"
     >
       <div className="space-y-6 pt-2">
-        {/* Status & Fee Banner */}
+        {/* Status & Fee Banner with Direct Apply Link */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
           <div className="flex items-center gap-2">
             <Badge variant="outline" className="text-xs">
@@ -58,18 +58,34 @@ export function ProgramDetailModal({
                 : 'Archived Programme'}
             </Badge>
           </div>
-          <span className="font-sans text-sm font-bold text-brass lining-nums tabular-nums">
-            {programme.fee.formattedPrice}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="font-sans text-sm font-bold text-brass lining-nums tabular-nums">
+              {programme.fee.formattedPrice}
+            </span>
+            {programme.registrationOpen && (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  onClose();
+                  onApply(programme);
+                }}
+                className="gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold shadow-sm"
+              >
+                <span>Apply Now</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* Official Programme Flyer */}
         {programme.flyerImage && (
-          <div className="overflow-hidden rounded border border-border/80 shadow-subtle bg-ink">
+          <div className="overflow-hidden rounded-lg border border-border/80 shadow-subtle bg-ink max-h-56">
             <img
               src={programme.flyerImage}
               alt={`${programme.title} Official Flyer`}
-              className="w-full aspect-[16/10] object-cover"
+              className="w-full h-full max-h-56 object-cover object-top"
             />
           </div>
         )}
@@ -176,20 +192,20 @@ export function ProgramDetailModal({
           </div>
         )}
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-border pt-4">
+        {/* Sticky Action Footer */}
+        <div className="sticky -bottom-6 -mx-6 sm:-mx-8 -mb-6 sm:-mb-8 bg-card/95 backdrop-blur-md px-6 sm:px-8 py-4 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 z-20">
           <a
             href={programme.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-emerald-600/50 bg-emerald-600/10 px-5 py-2.5 text-btn font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors uppercase tracking-[0.08em]"
+            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-emerald-600/50 bg-emerald-600/10 px-5 py-2 text-btn font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors uppercase tracking-[0.08em] text-xs"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
             <span>Chat on WhatsApp</span>
           </a>
 
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={onClose}>
+          <div className="flex items-center justify-end gap-2.5">
+            <Button variant="outline" size="sm" onClick={onClose} className="rounded-full px-4 text-xs">
               Close
             </Button>
             {programme.registrationOpen && (
@@ -200,10 +216,10 @@ export function ProgramDetailModal({
                   onClose();
                   onApply(programme);
                 }}
-                className="gap-1.5"
+                className="gap-1.5 rounded-full px-5 py-2 text-xs font-bold shadow-md bg-gradient-to-r from-[#F5B544] to-[#E59828] text-black hover:from-[#f7bf5b] hover:to-[#ebaa42] border-0"
               >
                 <span>Apply for Cohort</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowRight className="h-4 w-4" strokeWidth={2} />
               </Button>
             )}
           </div>

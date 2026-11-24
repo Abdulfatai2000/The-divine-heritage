@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { X } from 'lucide-react';
 
@@ -22,6 +23,11 @@ export function Modal({
   className,
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -43,19 +49,19 @@ export function Modal({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 font-sans overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby={title ? 'modal-title' : undefined}
       aria-describedby={description ? 'modal-description' : undefined}
     >
-      {/* Backdrop */}
+      {/* Full-viewport Backdrop */}
       <div
-        className="fixed inset-0 bg-ink/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-ink/80 backdrop-blur-md transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -64,7 +70,7 @@ export function Modal({
       <div
         ref={modalRef}
         className={cn(
-          'relative z-10 w-full max-w-lg rounded border border-border bg-card p-6 shadow-card transition-all sm:p-8',
+          'relative z-10 w-full max-w-lg rounded-xl border border-border/80 bg-card p-6 shadow-2xl transition-all sm:p-8 my-auto animate-in fade-in zoom-in-95 duration-200',
           className
         )}
       >
@@ -89,7 +95,7 @@ export function Modal({
           </div>
           <button
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0 cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" strokeWidth={1.5} />
@@ -98,6 +104,7 @@ export function Modal({
 
         <div className="mt-4">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

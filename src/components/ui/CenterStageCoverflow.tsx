@@ -15,6 +15,9 @@ export interface CoverflowCardItem {
   buttonLabel?: string;
   onButtonClick?: () => void;
   href?: string;
+  secondaryButtonLabel?: string;
+  onSecondaryButtonClick?: () => void;
+  secondaryHref?: string;
 }
 
 interface CenterStageCoverflowProps {
@@ -175,30 +178,60 @@ export function CenterStageCoverflow({
                   {item.title}
                 </h3>
 
-                {/* Golden / Amber Pill Button: "Know More" */}
-                {item.href ? (
-                  <Link
-                    href={item.href}
-                    onClick={(e) => {
-                      if (!isCenter) e.preventDefault(); // only navigate if clicked on center card
-                    }}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#F5B544] to-[#E59828] hover:from-[#f7bf5b] hover:to-[#ebaa42] px-7 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-black shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
-                  >
-                    {item.buttonLabel || 'Know More'}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      if (!isCenter) return;
-                      e.stopPropagation();
-                      if (item.onButtonClick) item.onButtonClick();
-                    }}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#F5B544] to-[#E59828] hover:from-[#f7bf5b] hover:to-[#ebaa42] px-7 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-black shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    {item.buttonLabel || 'Know More'}
-                  </button>
-                )}
+                {/* Actions: Primary & Optional Secondary Buttons */}
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  {/* Primary Action Button */}
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      onClick={(e) => {
+                        if (!isCenter) e.preventDefault(); // only navigate if clicked on center card
+                      }}
+                      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-gradient-to-r from-[#F5B544] to-[#E59828] hover:from-[#f7bf5b] hover:to-[#ebaa42] px-6 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-black shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
+                    >
+                      {item.buttonLabel || 'Know More'}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        if (!isCenter) return;
+                        e.stopPropagation();
+                        if (item.onButtonClick) item.onButtonClick();
+                      }}
+                      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-gradient-to-r from-[#F5B544] to-[#E59828] hover:from-[#f7bf5b] hover:to-[#ebaa42] px-6 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-black shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                    >
+                      {item.buttonLabel || 'Know More'}
+                    </button>
+                  )}
+
+                  {/* Secondary Action Button (e.g. "Know More" or "View Syllabus") */}
+                  {item.secondaryButtonLabel && (
+                    item.secondaryHref ? (
+                      <Link
+                        href={item.secondaryHref}
+                        onClick={(e) => {
+                          if (!isCenter) e.preventDefault();
+                        }}
+                        className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white font-semibold uppercase tracking-wider px-5 py-2 text-xs sm:text-sm border border-white/30 backdrop-blur-md shadow transition-transform duration-200 hover:scale-105 active:scale-95"
+                      >
+                        {item.secondaryButtonLabel}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          if (!isCenter) return;
+                          e.stopPropagation();
+                          if (item.onSecondaryButtonClick) item.onSecondaryButtonClick();
+                        }}
+                        className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-white/20 hover:bg-white/30 text-white font-semibold uppercase tracking-wider px-5 py-2 text-xs sm:text-sm border border-white/30 backdrop-blur-md shadow transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                      >
+                        {item.secondaryButtonLabel}
+                      </button>
+                    )
+                  )}
+                </div>
               </div>
             </div>
           );
