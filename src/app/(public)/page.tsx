@@ -10,6 +10,7 @@ import { Tilt3D } from '@/components/motion/Tilt3D';
 import { MagneticButton } from '@/components/motion/MagneticButton';
 import { KineticText } from '@/components/motion/KineticText';
 import { ExecutiveBentoGrid } from '@/components/site/ExecutiveBentoGrid';
+import { BooksCarousel } from '@/components/site/BooksCarousel';
 
 export const metadata = {
   title: 'The Divine Heritage — Books, Work & Ideas of Mr Emmanuel',
@@ -117,15 +118,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* III · Publications Section */}
-      <section className="bg-ink section text-ink-foreground">
+      {/* III · Publications Section: 2-Book Interactive Showcase Slider */}
+      <section className="bg-ink section text-ink-foreground overflow-hidden">
         <Container size="wide">
           <ScrollReveal direction="up" distance={20}>
-            <div className="flex items-end justify-between gap-6">
+            <div className="flex items-end justify-between gap-6 mb-10">
               <div>
-                <p className="eyebrow">III · Publications</p>
+                <p className="eyebrow text-gold">III · Publications</p>
                 <h2 className="mt-4 font-serif text-h2 text-ink-foreground">
-                  Featured books
+                  Featured Books
                 </h2>
               </div>
               <Link
@@ -137,21 +138,7 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
 
-          <div className="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4">
-            {featuredBooks.map((b, index) => (
-              <ScrollReveal key={b.slug} delayMs={index * 80} distance={20}>
-                <Link href={`/books/${b.slug}`} className="group block">
-                  <BookCover src={b.cover} alt={b.title} className="aspect-book" floatIndex={index} />
-                  <h3 className="mt-5 font-serif text-h3 text-ink-foreground transition-colors group-hover:text-gold line-clamp-2">
-                    {b.title}
-                  </h3>
-                  <p className="price mt-1.5 text-sm font-sans font-medium text-gold lining-nums tabular-nums">
-                    {naira(b.price)}
-                  </p>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
+          <BooksCarousel books={books} autoPlayIntervalMs={3000} />
         </Container>
       </section>
 
