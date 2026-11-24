@@ -5,7 +5,7 @@ import { books, works, naira } from '@/data/catalog';
 import { BookCover } from '@/components/site/BookCover';
 import { Container } from '@/components/ui/Container';
 import { ProgrammesSection } from '@/features/programmes/components/ProgrammesSection';
-import { ScrollReveal, ScrollStagger } from '@/components/ui/ScrollReveal';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 export const metadata = {
   title: 'The Divine Heritage — Books, Work & Ideas of Mr Emmanuel',
@@ -111,19 +111,21 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
 
-          <ScrollStagger className="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4" staggerMs={100}>
-            {featuredBooks.map((b) => (
-              <Link key={b.slug} href={`/books/${b.slug}`} className="group block">
-                <BookCover src={b.cover} alt={b.title} className="aspect-book" />
-                <h3 className="mt-5 font-serif text-h3 text-ink-foreground transition-colors group-hover:text-gold line-clamp-2">
-                  {b.title}
-                </h3>
-                <p className="price mt-1.5 text-sm font-sans font-medium text-gold lining-nums tabular-nums">
-                  {naira(b.price)}
-                </p>
-              </Link>
+          <div className="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4">
+            {featuredBooks.map((b, index) => (
+              <ScrollReveal key={b.slug} delayMs={index * 80} distance={20}>
+                <Link href={`/books/${b.slug}`} className="group block">
+                  <BookCover src={b.cover} alt={b.title} className="aspect-book" />
+                  <h3 className="mt-5 font-serif text-h3 text-ink-foreground transition-colors group-hover:text-gold line-clamp-2">
+                    {b.title}
+                  </h3>
+                  <p className="price mt-1.5 text-sm font-sans font-medium text-gold lining-nums tabular-nums">
+                    {naira(b.price)}
+                  </p>
+                </Link>
+              </ScrollReveal>
             ))}
-          </ScrollStagger>
+          </div>
         </Container>
       </section>
 
@@ -157,24 +159,26 @@ export default function HomePage() {
             </h2>
           </ScrollReveal>
 
-          <ScrollStagger className="mt-14 grid gap-8 md:grid-cols-3" staggerMs={120}>
-            {featuredWorks.map((w) => (
-              <Link key={w.slug} href={`/portfolio/${w.slug}`} className="group block">
-                <div className="aspect-portrait overflow-hidden bg-muted">
-                  <img
-                    src={w.cover}
-                    alt={w.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 rounded-none"
-                  />
-                </div>
-                <p className="eyebrow mt-5">{w.category}</p>
-                <h3 className="mt-2 font-serif text-h3 text-primary transition-colors group-hover:text-brass line-clamp-2">
-                  {w.title}
-                </h3>
-              </Link>
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {featuredWorks.map((w, index) => (
+              <ScrollReveal key={w.slug} delayMs={index * 100} distance={20}>
+                <Link href={`/portfolio/${w.slug}`} className="group block">
+                  <div className="aspect-portrait overflow-hidden bg-muted">
+                    <img
+                      src={w.cover}
+                      alt={w.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 rounded-none"
+                    />
+                  </div>
+                  <p className="eyebrow mt-5">{w.category}</p>
+                  <h3 className="mt-2 font-serif text-h3 text-primary transition-colors group-hover:text-brass line-clamp-2">
+                    {w.title}
+                  </h3>
+                </Link>
+              </ScrollReveal>
             ))}
-          </ScrollStagger>
+          </div>
         </Container>
       </section>
 

@@ -95,30 +95,3 @@ export function ScrollReveal({
   );
 }
 
-/**
- * ScrollStagger wraps a collection of child elements and automatically
- * staggers their reveal transition as they scroll into viewport view.
- */
-export function ScrollStagger({
-  children,
-  className,
-  staggerMs = 120,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  staggerMs?: number;
-}) {
-  return (
-    <div className={className}>
-      {React.Children.map(children, (child, index) => {
-        if (!React.isValidElement(child)) return child;
-        return (
-          <ScrollReveal delayMs={index * staggerMs} distance={24}>
-            {child}
-          </ScrollReveal>
-        );
-      })}
-    </div>
-  );
-}
-

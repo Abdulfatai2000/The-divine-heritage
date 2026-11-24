@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/constants';
 import { fontSerif, fontSans, fontReading } from '@/styles/fonts';
-import { GlobalScrollReveal } from '@/components/ui/GlobalScrollReveal';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -52,7 +51,6 @@ export default function RootLayout({
       className={`${fontSerif.variable} ${fontSans.variable} ${fontReading.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased flex flex-col">
-        <GlobalScrollReveal />
         {children}
       </body>
     </html>
