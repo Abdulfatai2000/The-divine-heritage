@@ -8,6 +8,7 @@ import { useCart } from '@/lib/cart';
 import { cn } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
 import { MobileNav } from './MobileNav';
+import { MagneticButton } from '@/components/motion/MagneticButton';
 
 const NAV_LINKS = [
   { href: '/about', label: 'About' },
@@ -81,18 +82,20 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/cart"
-              aria-label={`Cart, ${count} items`}
-              className="card-link relative inline-flex h-11 w-11 items-center justify-center rounded border border-border text-primary transition-colors hover:border-primary"
-            >
-              <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
-              {count > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-accent-foreground font-sans">
-                  {count}
-                </span>
-              )}
-            </Link>
+            <MagneticButton strength={0.3}>
+              <Link
+                href="/cart"
+                aria-label={`Cart, ${count} items`}
+                className="card-link relative inline-flex h-11 w-11 items-center justify-center rounded border border-border text-primary transition-colors hover:border-primary"
+              >
+                <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
+                {count > 0 && (
+                  <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-accent-foreground font-sans">
+                    {count}
+                  </span>
+                )}
+              </Link>
+            </MagneticButton>
             <button
               type="button"
               className="inline-flex h-11 w-11 items-center justify-center rounded border border-border text-primary lg:hidden"

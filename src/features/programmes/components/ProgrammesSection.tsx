@@ -8,6 +8,7 @@ import { ProgramDetailModal } from './ProgramDetailModal';
 import { ProgramApplicationModal } from './ProgramApplicationModal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Tilt3D } from '@/components/motion/Tilt3D';
 import {
   MapPin,
   Users,
@@ -169,22 +170,24 @@ export function ProgrammesSection({
                 {/* Countdown & Flyer Panel */}
                 <div className="lg:col-span-5 flex flex-col justify-center space-y-4">
                   {flagship.flyerImage && (
-                    <div
-                      className="group relative overflow-hidden rounded border border-gold/40 bg-ink cursor-pointer shadow-subtle"
-                      onClick={() => setSelectedProgram(flagship)}
-                    >
-                      <img
-                        src={flagship.flyerImage}
-                        alt={`${flagship.title} Official Flyer`}
-                        className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                      <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
-                        <span className="inline-flex items-center gap-2 rounded bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink shadow-md font-sans">
-                          <BookOpen className="h-4 w-4" strokeWidth={1.5} />
-                          <span>View Full Syllabus & Flyer</span>
-                        </span>
+                    <Tilt3D maxTilt={5} scale={1.02}>
+                      <div
+                        className="group relative overflow-hidden rounded border border-gold/40 bg-ink cursor-pointer shadow-subtle"
+                        onClick={() => setSelectedProgram(flagship)}
+                      >
+                        <img
+                          src={flagship.flyerImage}
+                          alt={`${flagship.title} Official Flyer`}
+                          className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                        <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
+                          <span className="inline-flex items-center gap-2 rounded bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink shadow-md font-sans">
+                            <BookOpen className="h-4 w-4" strokeWidth={1.5} />
+                            <span>View Full Syllabus & Flyer</span>
+                          </span>
+                        </div>
                       </div>
-                    </div>
+                    </Tilt3D>
                   )}
 
                   <EventCountdown
@@ -218,29 +221,31 @@ export function ProgrammesSection({
                     >
                       {/* Programme Flyer Header */}
                       {prog.flyerImage && (
-                        <div
-                          className="relative aspect-[16/9] w-full overflow-hidden bg-ink cursor-pointer border-b border-border/60"
-                          onClick={() => setSelectedProgram(prog)}
-                        >
-                          <img
-                            src={prog.flyerImage}
-                            alt={`${prog.title} Flyer`}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                          <div className="absolute top-3 left-3">
-                            <Badge
-                              variant={prog.status === 'CURRENT' ? 'default' : 'secondary'}
-                              className="text-xs shadow-sm"
-                            >
-                              {prog.status === 'CURRENT' ? 'In Session' : 'Intake Open'}
-                            </Badge>
+                        <Tilt3D maxTilt={5} scale={1.02}>
+                          <div
+                            className="relative aspect-[16/9] w-full overflow-hidden bg-ink cursor-pointer border-b border-border/60"
+                            onClick={() => setSelectedProgram(prog)}
+                          >
+                            <img
+                              src={prog.flyerImage}
+                              alt={`${prog.title} Flyer`}
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                            <div className="absolute top-3 left-3">
+                              <Badge
+                                variant={prog.status === 'CURRENT' ? 'default' : 'secondary'}
+                                className="text-xs shadow-sm"
+                              >
+                                {prog.status === 'CURRENT' ? 'In Session' : 'Intake Open'}
+                              </Badge>
+                            </div>
+                            <div className="absolute top-3 right-3">
+                              <Badge variant="outline" className="text-xs bg-ink/80 text-ink-foreground border-white/20 backdrop-blur-sm">
+                                {prog.categoryLabel}
+                              </Badge>
+                            </div>
                           </div>
-                          <div className="absolute top-3 right-3">
-                            <Badge variant="outline" className="text-xs bg-ink/80 text-ink-foreground border-white/20 backdrop-blur-sm">
-                              {prog.categoryLabel}
-                            </Badge>
-                          </div>
-                        </div>
+                        </Tilt3D>
                       )}
 
                       <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
