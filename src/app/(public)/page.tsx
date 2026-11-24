@@ -53,7 +53,7 @@ export default function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-10 right-16 h-80 w-80 rounded-full bg-gold/15 blur-[140px] animate-float-reverse"
+          className="pointer-events-none absolute bottom-10 right-16 h-80 w-80 rounded-full bg-[#0093b1]/15 blur-[140px] animate-float-reverse"
         />
 
         <Container size="wide" className="relative z-10 grid items-center gap-14 md:grid-cols-12">
@@ -121,7 +121,7 @@ export default function HomePage() {
 
               {/* Floating Stat Badge 2 (Bottom Right) */}
               <div className="absolute -bottom-6 -right-6 z-20 hidden sm:flex items-center gap-3 rounded-2xl border border-white/20 bg-ink/90 p-3.5 shadow-2xl backdrop-blur-md animate-float-slow text-white">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5B544]/20 text-[#F5B544] border border-[#F5B544]/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0093b1]/20 text-[#33a9c1] border border-[#0093b1]/30">
                   <BookOpen className="h-5 w-5" />
                 </div>
                 <div className="text-left">
@@ -178,14 +178,14 @@ export default function HomePage() {
           <ScrollReveal direction="up" distance={20}>
             <div className="flex items-end justify-between gap-6 mb-10">
               <div>
-                <p className="eyebrow text-gold">III · Publications</p>
+                <p className="eyebrow text-[#33a9c1]">III · Publications</p>
                 <h2 className="mt-4 font-serif text-h2 text-ink-foreground">
                   Featured Books
                 </h2>
               </div>
               <Link
                 href="/books"
-                className="hidden text-sm font-semibold uppercase tracking-wider text-gold hover:underline md:block transition-colors"
+                className="hidden text-sm font-semibold uppercase tracking-wider text-[#33a9c1] hover:text-[#99d4e0] hover:underline md:block transition-colors"
               >
                 View all books &rarr;
               </Link>

@@ -81,11 +81,14 @@ export function ProgramDetailModal({
 
         {/* Official Programme Flyer */}
         {programme.flyerImage && (
-          <div className="overflow-hidden rounded-lg border border-border/80 shadow-subtle bg-ink max-h-56">
+          <div className="overflow-hidden rounded-xl border border-[#0093b1]/30 shadow-lg bg-[#001d23] max-h-72 flex items-center justify-center">
             <img
               src={programme.flyerImage}
               alt={`${programme.title} Official Flyer`}
-              className="w-full h-full max-h-56 object-cover object-top"
+              className="w-full h-auto max-h-72 object-contain"
+              onError={(e) => {
+                e.currentTarget.src = '/images/general/heritage-study-bg.jpg';
+              }}
             />
           </div>
         )}
@@ -99,7 +102,7 @@ export function ProgramDetailModal({
         )}
 
         {/* Theme Highlight */}
-        <div className="rounded border-l-4 border-gold bg-secondary/30 p-4">
+        <div className="rounded-xl border-l-4 border-[#0093b1] bg-secondary/30 p-4">
           <span className="eyebrow block">Programme Mandate & Theme</span>
           <p className="mt-1 font-serif text-lg italic text-primary leading-snug">
             &ldquo;{programme.theme}&rdquo;
@@ -216,7 +219,7 @@ export function ProgramDetailModal({
                   onClose();
                   onApply(programme);
                 }}
-                className="gap-1.5 rounded-full px-5 py-2 text-xs font-bold shadow-md bg-gradient-to-r from-[#F5B544] to-[#E59828] text-black hover:from-[#f7bf5b] hover:to-[#ebaa42] border-0"
+                className="gap-1.5 rounded-full px-5 py-2 text-xs font-bold shadow-md bg-gradient-to-r from-[#0093b1] to-[#00768e] text-white hover:from-[#33a9c1] hover:to-[#0093b1] border-0 shadow-[0_4px_16px_rgba(0,147,177,0.4)] transition-all cursor-pointer"
               >
                 <span>Apply for Cohort</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />

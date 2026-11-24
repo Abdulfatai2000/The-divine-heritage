@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Clock, Sparkles } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface EventCountdownProps {
   targetDate: string; // ISO 8601 date string
@@ -75,14 +76,14 @@ export function EventCountdown({
   // SSR skeleton placeholder to prevent hydration mismatch
   if (!mounted) {
     return (
-      <div className={`rounded border border-gold/30 bg-secondary/30 p-4 font-sans ${className}`}>
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brass">
+      <div className={cn('rounded-xl border border-[#0093b1]/30 bg-secondary/30 p-4 font-sans', className)}>
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00586a] dark:text-[#99d4e0]">
           <Clock className="h-4 w-4" strokeWidth={1.5} />
           <span>{label}</span>
         </div>
         <div className="mt-3 grid grid-cols-4 gap-2 text-center">
           {['Days', 'Hours', 'Mins', 'Secs'].map((unit) => (
-            <div key={unit} className="rounded bg-background/80 p-2.5 border border-border/60">
+            <div key={unit} className="rounded-lg bg-background/80 p-2.5 border border-border/60">
               <span className="font-serif text-2xl font-bold text-primary lining-nums tabular-nums">--</span>
               <span className="block text-xs uppercase tracking-wider text-muted-foreground mt-0.5">
                 {unit}
@@ -96,8 +97,8 @@ export function EventCountdown({
 
   if (timeRemaining.isConcluded) {
     return (
-      <div className={`rounded border border-gold/50 bg-gold/10 p-4 text-center font-sans ${className}`}>
-        <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-brass">
+      <div className={cn('rounded-xl border border-[#0093b1]/50 bg-[#0093b1]/10 p-4 text-center font-sans', className)}>
+        <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#00586a] dark:text-[#99d4e0]">
           <Sparkles className="h-4 w-4" strokeWidth={1.5} />
           <span>{onConcludedLabel}</span>
         </div>
@@ -109,10 +110,10 @@ export function EventCountdown({
   }
 
   return (
-    <div className={`rounded border border-gold/40 bg-card p-4 shadow-subtle font-sans ${className}`}>
+    <div className={cn('rounded-xl border border-[#0093b1]/40 bg-card p-4 shadow-subtle font-sans', className)}>
       <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brass">
-          <Clock className="h-4 w-4 text-brass" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00586a] dark:text-[#99d4e0]">
+          <Clock className="h-4 w-4 text-[#0093b1]" strokeWidth={1.5} />
           <span>{label}</span>
         </div>
         <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">

@@ -131,8 +131,8 @@ export function ProgramApplicationModal({
       ) : (
         /* Application Form */
         <form onSubmit={handleSubmit} className="space-y-4 pt-2 text-xs">
-          <div className="rounded border border-gold/40 bg-gold/10 p-3 text-xs text-brass flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-brass" strokeWidth={1.5} />
+          <div className="rounded border border-[#0093b1]/40 bg-[#0093b1]/10 p-3 text-xs text-[#00586a] dark:text-[#99d4e0] flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#0093b1]" strokeWidth={1.5} />
             <span>
               Intake for <strong>{programme.title}</strong> is competitive and reviewed in chronological order.
             </span>
