@@ -63,9 +63,9 @@ export default function StorePage() {
 
           {/* Product Catalogue Grid */}
           <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-3 lg:grid-cols-4">
-            {filteredBooks.map((item) => (
+            {filteredBooks.map((item, index) => (
               <Link key={item.slug} href={`/books/${item.slug}`} className="group block">
-                <BookCover src={item.cover} alt={item.title} className="aspect-book" />
+                <BookCover src={item.cover} alt={item.title} className="aspect-book" floatIndex={index} />
                 <p className="eyebrow mt-5">
                   {item.category} &bull; {item.format}
                 </p>

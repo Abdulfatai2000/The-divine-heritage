@@ -354,8 +354,53 @@
   pointer-events: none;
   background: linear-gradient(90deg, rgba(0,0,0,.28) 0, rgba(255,255,255,.14) 3%, transparent 7%, transparent 93%, rgba(0,0,0,.12) 100%);
 }
-.group:hover .book-cover {
-  transform: translateY(-4px);
+
+/* Ambient Levitating Book Float Keyframes & Classes */
+@keyframes book-ambient-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(0.9deg);
+  }
+  66% {
+    transform: translateY(6px) rotate(-0.75deg);
+  }
+}
+
+@keyframes book-ambient-shadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+    filter: blur(6px);
+  }
+  33% {
+    transform: scale(0.88);
+    opacity: 0.3;
+    filter: blur(10px);
+  }
+  66% {
+    transform: scale(1.08);
+    opacity: 0.72;
+    filter: blur(4px);
+  }
+}
+
+.book-float-container {
+  will-change: transform;
+  animation: book-ambient-float 5.8s ease-in-out infinite;
+}
+
+.book-float-shadow {
+  will-change: transform, opacity, filter;
+  animation: book-ambient-shadow 5.8s ease-in-out infinite;
+}
+
+.group:hover .book-float-container {
+  animation-play-state: paused;
+}
+.group:hover .book-float-shadow {
+  animation-play-state: paused;
 }
 
 .nav-link {

@@ -141,7 +141,7 @@ export default function HomePage() {
             {featuredBooks.map((b, index) => (
               <ScrollReveal key={b.slug} delayMs={index * 80} distance={20}>
                 <Link href={`/books/${b.slug}`} className="group block">
-                  <BookCover src={b.cover} alt={b.title} className="aspect-book" />
+                  <BookCover src={b.cover} alt={b.title} className="aspect-book" floatIndex={index} />
                   <h3 className="mt-5 font-serif text-h3 text-ink-foreground transition-colors group-hover:text-gold line-clamp-2">
                     {b.title}
                   </h3>

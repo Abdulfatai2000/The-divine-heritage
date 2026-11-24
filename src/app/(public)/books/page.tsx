@@ -55,9 +55,9 @@ export default function BooksPage() {
 
           {/* Books Grid */}
           <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-3 lg:grid-cols-4">
-            {filteredBooks.map((b) => (
+            {filteredBooks.map((b, index) => (
               <Link key={b.slug} href={`/books/${b.slug}`} className="group block">
-                <BookCover src={b.cover} alt={b.title} className="aspect-book" />
+                <BookCover src={b.cover} alt={b.title} className="aspect-book" floatIndex={index} />
                 <p className="eyebrow mt-5">{b.category}</p>
                 <h2 className="mt-2 font-serif text-h3 text-primary transition-colors group-hover:text-brass line-clamp-2">
                   {b.title}
