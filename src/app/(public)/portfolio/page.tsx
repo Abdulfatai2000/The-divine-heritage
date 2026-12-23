@@ -2,8 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { works } from '@/data/catalog';
 import { PageHeader } from '@/components/site/PageHeader';
+import { WorkPlate } from '@/components/site/WorkPlate';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { Container } from '@/components/ui/Container';
 import { cn } from '@/lib/utils';
 
@@ -17,21 +20,21 @@ export default function PortfolioPage() {
       : works.filter((w) => w.category === activeCategory);
 
   return (
-    <div className="font-sans">
+    <div>
       <PageHeader
         eyebrow="Portfolio"
         title={
           <>
-            Selected <em className="text-gold italic font-serif">work</em>
+            Selected <em className="font-normal italic text-gold-soft">work</em>
           </>
         }
-        intro="Campaigns, publications and visual identities crafted for churches, schools, and businesses."
+        intro="Campaigns, publications and visual identities. Final artwork will replace these plates as Mr Emmanuel supplies it."
       />
 
-      <div className="section bg-background">
-        <Container size="wide">
+      <section className="grain grain-light relative overflow-hidden bg-background">
+        <Container size="wide" className="relative z-[2] py-16 md:py-24">
           {/* Category Filters */}
-          <div className="flex flex-wrap gap-2.5" aria-label="Portfolio category filters">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter work by category">
             {categories.map((c) => {
               const isSelected = activeCategory === c;
               return (
@@ -39,11 +42,12 @@ export default function PortfolioPage() {
                   key={c}
                   type="button"
                   onClick={() => setActiveCategory(c)}
+                  aria-pressed={isSelected}
                   className={cn(
-                    'min-h-[44px] rounded border px-5 py-2 text-btn uppercase tracking-[0.08em] font-semibold transition-all cursor-pointer select-none',
+                    'filter-tab',
                     isSelected
-                      ? 'border-primary bg-primary text-primary-foreground shadow-sm'
-                      : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                   )}
                 >
                   {c}
@@ -53,33 +57,40 @@ export default function PortfolioPage() {
           </div>
 
           {/* Portfolio Grid */}
-          <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {filteredWorks.map((w) => (
-              <Link key={w.slug} href={`/portfolio/${w.slug}`} className="group block">
+          <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredWorks.map((w, i) => (
+              <ScrollReveal key={w.slug} delayMs={(i % 3) * 110} distance={24}>
+              <Link href={`/portfolio/${w.slug}`} className="group block">
                 <article>
-                  <div className="aspect-portrait overflow-hidden bg-muted shadow-card">
-                    <img
-                      src={w.cover}
-                      alt={w.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 rounded-none"
-                    />
+                  <div className="transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
+                    <WorkPlate title={w.title} category={w.category} client={w.client} index={i} />
                   </div>
-                  <p className="eyebrow mt-5">
-                    {w.category} &bull; {w.client}
-                  </p>
-                  <h2 className="mt-2 font-serif text-h3 text-primary transition-colors group-hover:text-brass line-clamp-2">
-                    {w.title}
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                    {w.summary}
-                  </p>
+                  <div className="mt-6 flex items-start justify-between gap-4 border-t border-border pt-5">
+                    <div>
+                      <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                        {w.category} · {w.client}
+                      </p>
+                      <h2 className="mt-2 font-serif text-2xl leading-tight transition-colors duration-500 group-hover:text-brass">
+                        {w.title}
+                      </h2>
+                      <p className="mt-2 font-reading italic leading-relaxed text-muted-foreground">
+                        {w.summary}
+                      </p>
+                    </div>
+                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-brass transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
                 </article>
               </Link>
+              </ScrollReveal>
             ))}
           </div>
+          {filteredWorks.length === 0 && (
+            <p className="border-y border-border py-14 text-center font-reading text-lg italic text-muted-foreground">
+              No work has been published in this category yet.
+            </p>
+          )}
         </Container>
-      </div>
+      </section>
     </div>
   );
 }
