@@ -22,34 +22,35 @@ const legal = [
 
 export function Footer() {
   return (
-    <footer className="grain relative overflow-hidden bg-ink font-sans text-ink-foreground">
-      <div className="fine-rule" aria-hidden="true" />
+    <footer className="aurora grid-overlay relative overflow-hidden font-sans text-ink-foreground">
+      <div aria-hidden="true" className="aurora-orb pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-gold/20 blur-3xl" />
+      <span aria-hidden="true" className="watermark absolute -bottom-8 right-0 hidden text-[10rem] uppercase xl:block">Heritage</span>
       <Container size="wide" className="relative z-[2] pb-14 pt-20 md:pt-24">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-6">
             <p className="eyebrow">Books · Programmes · Writing</p>
-            <p className="mt-7 font-serif text-5xl leading-[1.02] sm:text-6xl">
+            <p className="mt-7 font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl">
               The Divine
               <br />
-              <span className="italic text-gold-soft">Heritage</span>
+              <span className="text-gradient">Heritage</span>
             </p>
-            <p className="mt-7 max-w-md font-reading text-lg italic leading-relaxed text-ink-foreground/70">
+            <p className="mt-7 max-w-md text-lg leading-relaxed text-ink-foreground/75">
               A home for Mr Emmanuel&apos;s books, ideas and creative work —
               gathered with care, and built to be returned to.
             </p>
           </div>
 
           <nav className="md:col-span-3" aria-label="Footer">
-            <span className="eyebrow">Contents</span>
+            <span className="eyebrow">Explore</span>
             <ul className="mt-7 divide-y divide-white/10 border-y border-white/10">
               {explore.map((n, i) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}
-                    className="group flex min-h-[44px] items-center justify-between gap-4 py-2.5 text-sm text-ink-foreground/80 transition-colors duration-500 hover:text-gold-soft"
+                    className="group flex min-h-[44px] items-center justify-between gap-4 py-2.5 text-sm font-semibold text-ink-foreground/80 transition duration-300 hover:translate-x-1.5 hover:text-gold-soft"
                   >
                     <span>
-                      <span className="mr-3 font-sans text-[0.65rem] tracking-[0.2em] text-gold">
+                      <span className="mr-3 font-display text-[0.7rem] font-bold tracking-[0.14em] text-gold-soft">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       {n.label}
@@ -83,7 +84,7 @@ export function Footer() {
                 <li key={n.href}>
                   <Link
                     href={n.href}
-                    className="text-ink-foreground/55 transition-colors duration-500 hover:text-gold-soft"
+                    className="font-semibold text-ink-foreground/60 transition duration-300 hover:text-gold-soft"
                   >
                     {n.label}
                   </Link>
@@ -97,7 +98,7 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <p className="font-reading italic">Ideas that outlive the moment.</p>
+          <p className="font-display font-bold uppercase tracking-[0.14em] text-gold-soft/80">Ideas that outlive the moment.</p>
         </div>
       </Container>
     </footer>
