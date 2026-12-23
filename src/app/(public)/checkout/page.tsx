@@ -2,12 +2,13 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Lock, ShieldCheck, AlertCircle } from 'lucide-react';
+import { ArrowRight, Lock } from 'lucide-react';
 import { useCart } from '@/lib/cart';
 import { priceOrder, NIGERIAN_STATES } from '@/lib/pricing';
 import { naira } from '@/data/catalog';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Container } from '@/components/ui/Container';
+import { Alert } from '@/components/ui/Alert';
 
 export default function CheckoutPage() {
   const { lines } = useCart();
@@ -15,27 +16,35 @@ export default function CheckoutPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const field =
-    'w-full min-h-[44px] rounded border border-input bg-card px-4 py-2.5 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold focus:ring-1 focus:ring-gold';
-
   if (lines.length === 0) {
     return (
-      <div className="font-sans">
+      <div>
         <PageHeader
           eyebrow="Checkout"
-          title="Your selection is empty"
-          intro="Please add items to your cart before proceeding to checkout."
+          title={
+            <>
+              Your selection is <em className="font-normal italic text-gold-soft">empty</em>
+            </>
+          }
+          intro="Add a book or two, then return here to complete your order."
         />
-        <div className="section bg-background">
-          <Container size="default" className="text-center">
-            <Link
-              href="/books"
-              className="inline-flex min-h-[44px] items-center rounded bg-primary px-7 py-3 text-btn font-semibold text-primary-foreground hover:bg-primary-hover uppercase tracking-[0.08em] shadow-sm transition-colors"
+        <section className="grain grain-light relative overflow-hidden bg-background">
+          <Container size="narrow" className="relative z-[2] py-20 text-center">
+            <div
+              aria-hidden="true"
+              className="mx-auto flex h-16 w-16 items-center justify-center border border-gold font-serif text-2xl italic text-brass"
             >
-              Browse the Books
+              DH
+            </div>
+            <p className="mx-auto mt-8 max-w-md font-reading text-lg italic leading-relaxed text-muted-foreground">
+              Nothing is waiting to be paid for yet.
+            </p>
+            <Link href="/books" className="btn btn-ink mt-8">
+              Browse the books
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </Container>
-        </div>
+        </section>
       </div>
     );
   }
@@ -69,181 +78,216 @@ export default function CheckoutPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      const data = await res.json();
-
-      if (res.ok && data.success && data.authorizationUrl) {
-        window.location.href = data.authorizationUrl;
+      const data: unknown = await res.json().catch(() => null);
+      const record =
+        typeof data === 'object' && data !== null ? (data as Record<string, unknown>) : {};
+      if (res.ok && record.success === true && typeof record.authorizationUrl === 'string') {
+        window.location.href = record.authorizationUrl;
         return;
       }
-
-      setError(data.error || 'Failed to initialize payment. Please verify your details.');
+      setError(
+        typeof record.error === 'string'
+          ? record.error
+          : 'Payment could not be started. Please check your details and try again.'
+      );
     } catch {
-      setError('A network error occurred. Please verify your connection and try again.');
+      setError('Payment could not be started. Please check your connection and try again.');
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className="font-sans">
+    <div>
       <PageHeader
         eyebrow="Checkout"
         title={
           <>
-            Delivery & <em className="text-gold italic font-serif">payment</em>
+            Delivery &amp; <em className="font-normal italic text-gold-soft">payment</em>
           </>
         }
-        intro="Provide your delivery details. All transactions are securely routed through Paystack."
+        intro="Your details, then payment through Paystack. Prices are confirmed on our server before you pay."
       />
 
-      <div className="section bg-background">
-        <Container size="wide" className="grid gap-12 md:grid-cols-5">
-          {/* Checkout Form */}
-          <form onSubmit={onSubmit} className="space-y-6 md:col-span-3" noValidate>
-            <div>
-              <p className="eyebrow">Your Details</p>
-              <div className="mt-4 space-y-4">
-                <input
-                  name="name"
-                  required
-                  minLength={2}
-                  placeholder="Full name *"
-                  className={field}
-                  autoComplete="name"
-                />
-                <div className="grid gap-4 md:grid-cols-2">
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="Email address *"
-                    className={field}
-                    autoComplete="email"
-                  />
-                  <input
-                    name="phone"
-                    type="tel"
-                    required
-                    minLength={7}
-                    placeholder="Phone number *"
-                    className={field}
-                    autoComplete="tel"
-                  />
+      <section className="grain grain-light relative overflow-hidden bg-background">
+        <Container size="wide" className="relative z-[2] py-16 md:py-24">
+          <div className="grid gap-14 lg:grid-cols-12">
+            <form onSubmit={onSubmit} className="lg:col-span-7">
+              <fieldset>
+                <legend className="flex items-baseline gap-4">
+                  <span className="font-serif text-lg italic text-brass">01</span>
+                  <span className="font-serif text-3xl">Your details</span>
+                </legend>
+                <div className="mt-8 space-y-6">
+                  <div>
+                    <label htmlFor="checkout-name" className="field-label">Full name</label>
+                    <input
+                      id="checkout-name"
+                      name="name"
+                      required
+                      minLength={2}
+                      autoComplete="name"
+                      className="field-input"
+                    />
+                  </div>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="checkout-email" className="field-label">Email address</label>
+                      <input
+                        id="checkout-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        className="field-input"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-phone" className="field-label">Phone number</label>
+                      <input
+                        id="checkout-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        minLength={7}
+                        autoComplete="tel"
+                        className="field-input"
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </fieldset>
 
-            <div className="pt-4">
-              <p className="eyebrow">Delivery Address</p>
-              <div className="mt-4 space-y-4">
-                <input
-                  name="address"
-                  required
-                  minLength={5}
-                  placeholder="Street address *"
-                  className={field}
-                  autoComplete="street-address"
-                />
-                <div className="grid gap-4 md:grid-cols-2">
-                  <input
-                    name="city"
-                    required
-                    minLength={2}
-                    placeholder="City / Town *"
-                    className={field}
-                    autoComplete="address-level2"
-                  />
-                  <select
-                    name="state"
-                    required
-                    value={state}
-                    onChange={(e) => setState(e.target.value)}
-                    className={field}
-                  >
-                    <option value="" disabled>
-                      Select state *
-                    </option>
-                    {NIGERIAN_STATES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
+              <fieldset className="mt-14">
+                <legend className="flex items-baseline gap-4">
+                  <span className="font-serif text-lg italic text-brass">02</span>
+                  <span className="font-serif text-3xl">Delivery address</span>
+                </legend>
+                <div className="mt-8 space-y-6">
+                  <div>
+                    <label htmlFor="checkout-address" className="field-label">Street address</label>
+                    <input
+                      id="checkout-address"
+                      name="address"
+                      required
+                      minLength={5}
+                      autoComplete="street-address"
+                      className="field-input"
+                    />
+                  </div>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="checkout-city" className="field-label">City / town</label>
+                      <input
+                        id="checkout-city"
+                        name="city"
+                        required
+                        minLength={2}
+                        autoComplete="address-level2"
+                        className="field-input"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-state" className="field-label">State</label>
+                      <select
+                        id="checkout-state"
+                        name="state"
+                        required
+                        value={state}
+                        onChange={(e) => setState(e.target.value)}
+                        className="field-input"
+                      >
+                        <option value="" disabled>
+                          Select state
+                        </option>
+                        {NIGERIAN_STATES.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </fieldset>
 
-            {error && (
-              <div className="flex items-start gap-3 rounded border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive">
-                <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                <span>{error}</span>
-              </div>
-            )}
+              {error && (
+                <Alert variant="destructive" className="mt-10">
+                  {error}
+                </Alert>
+              )}
 
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={busy || !state}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded bg-primary px-8 py-3 text-btn font-semibold text-primary-foreground uppercase tracking-[0.08em] shadow-sm hover:bg-primary-hover disabled:opacity-60 transition-colors cursor-pointer select-none"
-              >
-                <Lock className="h-4 w-4 text-gold" strokeWidth={1.5} />
-                <span>
+              <div className="mt-12 border-t border-border pt-8">
+                <button
+                  type="submit"
+                  disabled={busy || !state}
+                  className="btn btn-ink w-full disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
+                >
+                  <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   {busy
                     ? 'Connecting to Paystack…'
                     : !state
-                    ? 'Select a delivery state to continue'
-                    : `Pay ${naira(priced.total)} Securely`}
-                </span>
-              </button>
-              <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-brass" strokeWidth={1.5} />
-                  Paystack 256-bit encryption
-                </span>
-                <span>
-                  By paying you agree to our{' '}
-                  <Link href="/terms" className="underline hover:text-foreground">
+                      ? 'Select a delivery state to continue'
+                      : `Pay ${naira(priced.total)} with Paystack`}
+                </button>
+                <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  You will complete payment on Paystack&apos;s own page; card
+                  details never touch this site. By paying you agree to our{' '}
+                  <Link href="/terms" className="text-brass underline underline-offset-4 transition-colors duration-500 hover:text-foreground">
                     terms of sale
                   </Link>
                   .
-                </span>
+                </p>
               </div>
-            </div>
-          </form>
+            </form>
 
-          {/* Order Summary Sidebar */}
-          <aside className="h-fit rounded border border-border bg-card p-6 md:col-span-2 shadow-subtle">
-            <p className="eyebrow">Order Summary</p>
-            <ul className="mt-4 space-y-3 text-sm divide-y divide-border/60">
-              {priced.items.map((i) => (
-                <li key={i.slug} className="flex justify-between gap-4 pt-3 first:pt-0">
-                  <span className="text-foreground">
-                    {i.title} <strong className="font-normal text-muted-foreground">× {i.qty}</strong>
-                  </span>
-                  <span className="price font-medium text-primary lining-nums tabular-nums">{naira(i.lineTotal)}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 space-y-2 border-t border-border pt-4 text-sm">
-              <div className="flex justify-between text-muted-foreground">
-                <span>Subtotal</span>
-                <span className="price text-foreground lining-nums tabular-nums">{naira(priced.subtotal)}</span>
+            <aside className="lg:col-span-5">
+              <div className="ink-panel grain relative overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
+                <div className="relative z-[2]">
+                  <p className="eyebrow">Order summary</p>
+                  <ul className="mt-7">
+                    {priced.items.map((i) => (
+                      <li
+                        key={i.slug}
+                        className="flex items-baseline justify-between gap-5 border-b border-ink-foreground/12 py-5"
+                      >
+                        <span>
+                          <span className="block font-serif text-xl leading-tight">{i.title}</span>
+                          <span className="mt-1 block font-reading italic text-ink-foreground/60">
+                            Quantity {i.qty}
+                          </span>
+                        </span>
+                        <span className="font-serif text-xl tabular-nums">{naira(i.lineTotal)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <dl className="mt-7 space-y-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="text-ink-foreground/70">Subtotal</dt>
+                      <dd className="tabular-nums">{naira(priced.subtotal)}</dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="text-ink-foreground/70">Delivery</dt>
+                      <dd className="tabular-nums">
+                        {state ? naira(priced.deliveryFee) : 'Select a state'}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4 border-t border-gold/40 pt-6">
+                      <dt className="font-serif text-2xl">Total</dt>
+                      <dd className="font-serif text-3xl tabular-nums text-gold-soft">
+                        {naira(priced.total)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-7 font-reading italic leading-relaxed text-ink-foreground/65">
+                    Final prices are confirmed on our server when payment begins.
+                  </p>
+                </div>
               </div>
-              <div className="flex justify-between text-muted-foreground">
-                <span>Delivery</span>
-                <span className="price text-foreground lining-nums tabular-nums">
-                  {state ? naira(priced.deliveryFee) : 'Select state above'}
-                </span>
-              </div>
-              <div className="flex justify-between pt-3 font-serif text-2xl text-primary border-t border-border/80">
-                <span>Total</span>
-                <span className="price font-bold text-primary lining-nums tabular-nums">{naira(priced.total)}</span>
-              </div>
-            </div>
-          </aside>
+            </aside>
+          </div>
         </Container>
-      </div>
+      </section>
     </div>
   );
 }
