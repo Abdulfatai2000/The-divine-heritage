@@ -29,14 +29,14 @@ export function ProgramDetailModal({
       className="max-h-[88vh] max-w-2xl overflow-y-auto"
     >
       <div className="space-y-10 pt-2">
-        <div className="border-l border-gold pl-6">
+        <div className="clip-tag border-l-4 border-gold bg-secondary/60 p-6">
           <p className="eyebrow">Theme</p>
-          <p className="mt-3 font-reading text-xl italic leading-relaxed">
+          <p className="mt-3  text-xl leading-relaxed">
             &ldquo;{programme.theme}&rdquo;
           </p>
         </div>
 
-        <div className="space-y-5 font-reading text-lg leading-relaxed text-foreground/88">
+        <div className="space-y-5  text-lg leading-relaxed text-foreground/88">
           {programme.fullDescription.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
@@ -51,11 +51,11 @@ export function ProgramDetailModal({
                   key={mod.moduleNumber}
                   className="grid gap-2 border-b border-border py-6 sm:grid-cols-12 sm:gap-5"
                 >
-                  <span className="font-serif text-lg italic text-brass sm:col-span-2">
+                  <span className="font-display font-bold uppercase tracking-tight text-lg text-brass sm:col-span-2">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div className="sm:col-span-10">
-                    <h4 className="font-serif text-2xl leading-tight">{mod.title}</h4>
+                    <h4 className="font-display font-bold uppercase tracking-tight text-2xl leading-tight">{mod.title}</h4>
                     <p className="mt-2 leading-relaxed text-muted-foreground">
                       {mod.description}
                     </p>
@@ -73,7 +73,7 @@ export function ProgramDetailModal({
               {programme.targetAudience.map((audience) => (
                 <li
                   key={audience}
-                  className="border-t border-border pt-3 font-reading italic text-foreground/85"
+                  className="border-t border-border pt-3 font-medium text-foreground/85"
                 >
                   {audience}
                 </li>
@@ -82,7 +82,7 @@ export function ProgramDetailModal({
           </div>
         )}
 
-        <p className="border-y border-border py-6 font-reading italic leading-relaxed text-muted-foreground">
+        <p className="border-y border-border py-6 font-medium leading-relaxed text-muted-foreground">
           Dates, venue, fees and registration are being finalised with Mr
           Emmanuel and will be published here once confirmed. Register your
           interest and we will write to you when details are ready.
@@ -95,7 +95,7 @@ export function ProgramDetailModal({
               onClose();
               onApply(programme);
             }}
-            className="btn btn-ink"
+            className="btn btn-primary"
           >
             Register interest
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

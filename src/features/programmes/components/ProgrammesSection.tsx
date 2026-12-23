@@ -46,11 +46,11 @@ export function ProgrammesSection({
 
   return (
     <div className={className}>
-      <div className="flex flex-col gap-8 border-b border-border pb-10 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-8 pb-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-5 text-h2">{title}</h2>
-          <p className="mt-5 font-reading text-lg italic leading-relaxed text-muted-foreground">
+          <h2 className="mt-5 text-h2 uppercase">{title}</h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
             {subtitle}
           </p>
         </div>
@@ -64,7 +64,7 @@ export function ProgrammesSection({
               className={cn(
                 'filter-tab',
                 activeTab === 'UPCOMING'
-                  ? 'border-primary bg-primary text-primary-foreground'
+                  ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
                   : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
               )}
             >
@@ -77,7 +77,7 @@ export function ProgrammesSection({
               className={cn(
                 'filter-tab',
                 activeTab === 'PAST'
-                  ? 'border-primary bg-primary text-primary-foreground'
+                  ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
                   : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
               )}
             >
@@ -88,51 +88,51 @@ export function ProgrammesSection({
       </div>
 
       {activeTab === 'UPCOMING' && (
-        <div className="border-b border-border">
+        <div className="space-y-6">
           {shown.map((prog, i) => (
             <ScrollReveal key={prog.id} delayMs={i * 100} distance={20}>
-              <article className="group grid gap-6 border-t border-border py-11 transition-colors duration-700 hover:bg-card/60 lg:grid-cols-12 lg:gap-8 lg:px-5">
-                <span className="font-serif text-xl italic text-brass lg:col-span-1">
+              <article className="aurora grid-overlay clip-corner group relative grid gap-6 overflow-hidden p-8 text-ink-foreground shadow-editorial transition duration-300 hover:shadow-glow lg:grid-cols-12 lg:gap-8 lg:p-12">
+                <span className="relative font-display text-5xl font-bold text-gold-soft lg:col-span-1">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="lg:col-span-6">
-                  <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                <div className="relative lg:col-span-6">
+                  <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-gold-soft">
                     {prog.categoryLabel}
                     {prog.featured ? ' · Flagship outline' : ''}
                   </p>
-                  <h3 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
+                  <h3 className="mt-3 font-display text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">
                     {prog.title}
                   </h3>
-                  <p className="mt-3 font-reading text-lg italic leading-relaxed text-foreground/80">
+                  <p className="mt-3 text-lg font-medium leading-relaxed text-gold-soft">
                     {prog.theme}
                   </p>
-                  <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+                  <p className="mt-4 max-w-xl leading-relaxed text-ink-foreground/75">
                     {prog.summary}
                   </p>
                 </div>
-                <div className="lg:col-span-2">
+                <div className="relative lg:col-span-2">
                   <dl className="space-y-5">
                     <div>
-                      <dt className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                      <dt className="font-sans text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold-soft">
                         Format
                       </dt>
-                      <dd className="mt-1.5 font-serif text-lg">
+                      <dd className="mt-1.5 font-display text-lg font-bold uppercase">
                         {FORMAT_LABEL[prog.format] ?? prog.format}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                      <dt className="font-sans text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold-soft">
                         Status
                       </dt>
-                      <dd className="mt-1.5 font-serif text-lg italic">Being finalised</dd>
+                      <dd className="mt-1.5 font-display text-lg font-bold uppercase">Being finalised</dd>
                     </div>
                   </dl>
                 </div>
-                <div className="flex flex-wrap items-start gap-3 lg:col-span-3 lg:flex-col lg:items-stretch">
+                <div className="relative flex flex-wrap items-start gap-3 lg:col-span-3 lg:flex-col lg:items-stretch">
                   <button
                     type="button"
                     onClick={() => setApplyingProgram(prog)}
-                    className="btn btn-ink"
+                    className="btn btn-gold"
                   >
                     Register interest
                     <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -140,7 +140,7 @@ export function ProgrammesSection({
                   <button
                     type="button"
                     onClick={() => setSelectedProgram(prog)}
-                    className="btn btn-line"
+                    className="btn btn-line text-ink-foreground"
                   >
                     View outline
                   </button>
@@ -149,7 +149,7 @@ export function ProgrammesSection({
             </ScrollReveal>
           ))}
           {shown.length === 0 && (
-            <p className="border-t border-border py-14 text-center font-reading text-lg italic text-muted-foreground">
+            <p className="clip-tag border border-border bg-card py-14 text-center text-lg text-muted-foreground">
               Programme outlines will be published here once confirmed.
             </p>
           )}
@@ -157,9 +157,9 @@ export function ProgrammesSection({
       )}
 
       {activeTab === 'PAST' && (
-        <div className="border-b border-border">
+        <div className="space-y-6">
           {pastProgrammes.length === 0 ? (
-            <p className="border-t border-border py-14 text-center font-reading text-lg italic text-muted-foreground">
+            <p className="clip-tag border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground">
               The archive is empty for now. Completed programmes will be recorded
               here, with their outcomes, once they have taken place.
             </p>
@@ -167,17 +167,17 @@ export function ProgrammesSection({
             pastProgrammes.map((prog, i) => (
               <article
                 key={prog.id}
-                className="grid gap-5 border-t border-border py-10 lg:grid-cols-12 lg:gap-8 lg:px-5"
+                className="lift clip-corner grid gap-5 border border-primary/15 bg-card p-8 shadow-card lg:grid-cols-12 lg:gap-8 lg:p-10"
               >
-                <span className="font-serif text-xl italic text-brass lg:col-span-1">
+                <span className="relative font-display text-5xl font-bold text-gold-soft lg:col-span-1">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="lg:col-span-7">
-                  <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                  <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-gold-soft">
                     {prog.categoryLabel}
                   </p>
-                  <h3 className="mt-3 font-serif text-3xl leading-tight">{prog.title}</h3>
-                  <p className="mt-3 max-w-xl font-reading italic leading-relaxed text-muted-foreground">
+                  <h3 className="mt-3 font-display text-3xl font-bold uppercase leading-tight tracking-tight">{prog.title}</h3>
+                  <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
                     {prog.summary}
                   </p>
                 </div>
@@ -185,11 +185,11 @@ export function ProgrammesSection({
                   <button
                     type="button"
                     onClick={() => setSelectedProgram(prog)}
-                    className="btn btn-line"
+                    className="btn btn-line text-ink-foreground"
                   >
                     View outline
                   </button>
-                  <Link href="/contact" className="btn btn-ink">
+                  <Link href="/contact" className="btn btn-primary">
                     Enquire
                   </Link>
                 </div>

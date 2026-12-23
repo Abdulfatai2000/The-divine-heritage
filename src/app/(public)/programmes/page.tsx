@@ -19,20 +19,20 @@ export default function ProgrammesPage() {
         eyebrow="Formation & mentorship"
         title={
           <>
-            Programmes &amp; <em className="font-normal italic text-gold-soft">mentorship</em>
+            Programmes &amp; <span className="text-gradient">mentorship</span>
           </>
         }
         intro="Cohorts and masterclasses in preparation — outlined here, and confirmed in their proper season."
       />
 
-      <section className="grain grain-light relative overflow-hidden bg-background">
+      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] space-y-20 py-16 md:py-24">
           <ScrollReveal distance={24}>
             <ProgrammesSection />
           </ScrollReveal>
 
           <ScrollReveal distance={26}>
-            <section className="ink-panel grain relative overflow-hidden">
+            <section className="aurora grid-overlay clip-corner relative overflow-hidden text-ink-foreground shadow-editorial">
               <div className="relative z-[2] grid lg:grid-cols-12">
                 <div className="relative min-h-[14rem] lg:col-span-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,16 +41,16 @@ export default function ProgrammesPage() {
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover opacity-65"
+                    className="absolute inset-0 h-full w-full object-cover opacity-50"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/75"
+                    className="absolute inset-0 bg-gradient-to-r from-primary/30 to-ink/85"
                   />
                 </div>
                 <div className="p-8 sm:p-12 lg:col-span-8">
                   <p className="eyebrow">Invitations</p>
-                  <h2 className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">
+                  <h2 className="mt-5 font-display text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">
                     Invite Mr Emmanuel to teach or speak
                   </h2>
                   <p className="mt-4 max-w-xl leading-relaxed text-ink-foreground/75">
