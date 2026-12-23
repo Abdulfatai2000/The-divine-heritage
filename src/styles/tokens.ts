@@ -1,197 +1,75 @@
 /**
- * THE DIVINE HERITAGE — Central Design Token System
- *
- * This file serves as the canonical source of truth for design tokens.
- * All tokens adhere to the approved brand palette, timeless typography,
- * responsive breakpoints, and accessibility standards.
+ * THE DIVINE HERITAGE — design tokens (v2, cinematic modern luxury).
+ * Midnight navy + pearl white, royal cobalt/indigo, luminous cyan/silver.
+ * Legacy token names (gold/brass/ink/serif) are retained as aliases mapped
+ * onto the new palette so older admin surfaces inherit the identity.
  */
-
 export const colors = {
-  // Premium editorial palette: ink, warm ivory, antique gold (#b08d4f)
   monochrome: {
-    base: '#b08d4f',
-    background: '#f4efe4',
-    card: '#ece4d2',
-    border: '#d8cdb4',
-    secondaryText: '#665c4b',
-    tints: {
-      20: '#c6a15b',
-      40: '#d8c08a',
-      60: '#e3cf9d',
-      80: '#efe6d0',
-    },
-    shades: {
-      20: '#8a6d35',
-      40: '#5c4a26',
-      60: '#2b2418',
-      80: '#0d0f12',
-    },
-    tones: {
-      20: '#a07f45',
-      40: '#8a7350',
-      60: '#77664c',
-      80: '#665c4b',
-    },
+    base: '#0891b2',
+    background: '#eef2f8',
+    card: '#ffffff',
+    border: '#c3d2e8',
+    secondaryText: '#475a73',
+    tints: { 20: '#22d3ee', 40: '#67e8f9', 60: '#a5f3fc', 80: '#e0f7ff' },
+    shades: { 20: '#075985', 40: '#0b2a5b', 60: '#071633', 80: '#050b18' },
+    tones: { 20: '#2563eb', 40: '#334155', 60: '#475a73', 80: '#64748b' },
   },
-  // Brand Palette
   heritage: {
-    navy: {
-      50: '#F0F3F9',
-      100: '#D9E0EF',
-      200: '#ADC0DE',
-      300: '#7B9DC9',
-      400: '#4D7AB3',
-      500: '#2E5C9A',
-      600: '#1F4274',
-      700: '#172E52',
-      800: '#0F1E36',
-      900: '#0B1321', // Primary brand deep navy
-      950: '#060B13', // Deep ground
-    },
-    gold: {
-      50: '#FAF7EE',
-      100: '#F4ECD4',
-      200: '#E9D9A9',
-      300: '#DDC57E',
-      400: '#D2B253',
-      500: '#C5A059', // Primary brand gold
-      600: '#B0883A',
-      700: '#89692D',
-      800: '#624B20',
-      900: '#3D2F14',
-    },
-    cream: {
-      50: '#FCFBF9', // Primary brand alabaster ground
-      100: '#F8F6F1',
-      200: '#F2EDE3',
-      300: '#ECE3D3',
-      400: '#E4D8C1',
-    },
+    navy: { 50:'#eef4ff',100:'#dbe7ff',200:'#bcd2ff',300:'#8fb0ff',400:'#5b83f5',500:'#335fe8',600:'#2447e0',700:'#1b35b4',800:'#12266e',900:'#0a1838',950:'#050b18' },
+    gold: { 50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63' },
+    cream: { 50:'#ffffff',100:'#f5f8fd',200:'#eef2f8',300:'#e2eaf6',400:'#cbd9ec' },
   },
-  // Semantic Colors mapped to CSS variables (supports opacity modifiers)
   semantic: {
-    background: 'var(--background)',
-    foreground: 'var(--foreground)',
-    card: 'var(--card)',
-    cardForeground: 'var(--card-foreground)',
-    popover: 'var(--popover)',
-    popoverForeground: 'var(--popover-foreground)',
-    primary: 'var(--primary)',
-    primaryForeground: 'var(--primary-foreground)',
-    primaryHover: 'var(--primary-hover)',
-    secondary: 'var(--secondary)',
-    secondaryForeground: 'var(--secondary-foreground)',
-    muted: 'var(--muted)',
-    mutedForeground: 'var(--muted-foreground)',
-    accent: 'var(--accent)',
-    accentForeground: 'var(--accent-foreground)',
-    destructive: 'var(--destructive)',
-    destructiveForeground: 'var(--destructive-foreground)',
-    border: 'var(--border)',
-    input: 'var(--input)',
-    ring: 'var(--ring)',
-    gold: 'var(--gold)',
-    goldSoft: 'var(--gold-soft)',
-    brass: 'var(--brass)', // Deep brass (#86611D): AA contrast on cream/white backgrounds
-    ink: 'var(--ink)',
-    inkForeground: 'var(--ink-foreground)',
+    background:'var(--background)', foreground:'var(--foreground)', card:'var(--card)',
+    cardForeground:'var(--card-foreground)', popover:'var(--popover)', popoverForeground:'var(--popover-foreground)',
+    primary:'var(--primary)', primaryForeground:'var(--primary-foreground)', primaryHover:'var(--primary-hover)',
+    secondary:'var(--secondary)', secondaryForeground:'var(--secondary-foreground)', muted:'var(--muted)',
+    mutedForeground:'var(--muted-foreground)', accent:'var(--accent)', accentForeground:'var(--accent-foreground)',
+    destructive:'var(--destructive)', destructiveForeground:'var(--destructive-foreground)', border:'var(--border)',
+    input:'var(--input)', ring:'var(--ring)', gold:'var(--gold)', goldSoft:'var(--gold-soft)',
+    brass:'var(--brass)', ink:'var(--ink)', inkForeground:'var(--ink-foreground)',
   },
 } as const;
 
 export const typography = {
   fonts: {
-    sans: 'var(--font-sans), Inter, system-ui, sans-serif', // Inter: UI controls, body text, forms, buttons
-    serif: 'var(--font-serif), "Fraunces", Georgia, serif', // Fraunces: Headings, pull-quotes, prices
-    editorial: 'var(--font-editorial, var(--font-serif)), "Fraunces", Georgia, serif',
-    reading: 'var(--font-reading), Lora, Georgia, serif', // Lora: Long-form article reading (/writing/[slug])
+    sans: 'var(--font-sans), Manrope, system-ui, sans-serif',
+    display: 'var(--font-display), "Space Grotesk", system-ui, sans-serif',
+    serif: 'var(--font-display), "Space Grotesk", system-ui, sans-serif',
+    editorial: 'var(--font-display), "Space Grotesk", system-ui, sans-serif',
+    reading: 'var(--font-sans), Manrope, system-ui, sans-serif',
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
   },
   sizes: {
-    display: ['clamp(3.1rem, 7.2vw, 6.4rem)', { lineHeight: '0.98', letterSpacing: '-0.028em' }], // Hero frontispiece
-    h1: ['clamp(2.25rem, 4.5vw, 3.5rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }], // Page titles
-    h2: ['clamp(1.875rem, 3.5vw, 2.75rem)', { lineHeight: '1.18', letterSpacing: '-0.015em' }], // Section titles
-    h3: ['clamp(1.375rem, 2vw, 1.75rem)', { lineHeight: '1.25', letterSpacing: '-0.01em' }], // Card titles
-    lead: ['clamp(1.125rem, 1.5vw, 1.25rem)', { lineHeight: '1.6', letterSpacing: '0' }],
-    body: ['clamp(1rem, 0.5vw + 0.9rem, 1.0625rem)', { lineHeight: '1.65', letterSpacing: '0' }], // 16px mobile, 17px desktop
-    'article-body': ['clamp(1.125rem, 1.2vw, 1.25rem)', { lineHeight: '1.7', letterSpacing: '0' }], // Max 65ch
-    caption: ['0.875rem', { lineHeight: '1.5', letterSpacing: '0' }], // Minimum 14px for any readable text
-    eyebrow: ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.2em' }], // 12px uppercase
-    btn: ['0.8125rem', { lineHeight: '1', letterSpacing: '0.08em' }], // 13px uppercase button text
-    input: ['1rem', { lineHeight: '1.5', letterSpacing: '0' }], // 16px minimum to prevent iOS zoom
-    // Backward-compatible scale entries
-    xs: ['0.75rem', { lineHeight: '1rem' }], // 12px minimum
-    sm: ['0.875rem', { lineHeight: '1.25rem' }], // 14px
-    base: ['1rem', { lineHeight: '1.65rem' }], // 16px
-    lg: ['1.125rem', { lineHeight: '1.75rem' }], // 18px
-    xl: ['1.25rem', { lineHeight: '1.75rem' }], // 20px
-    '2xl': ['1.5rem', { lineHeight: '2rem' }],
-    '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
-    '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
-    '5xl': ['3rem', { lineHeight: '1.16' }],
-    '6xl': ['3.75rem', { lineHeight: '1.1' }],
+    display: ['clamp(3.4rem, 8vw, 7.5rem)', { lineHeight: '0.92', letterSpacing: '-0.045em' }],
+    h1: ['clamp(2.6rem, 5.5vw, 4.5rem)', { lineHeight: '0.98', letterSpacing: '-0.04em' }],
+    h2: ['clamp(2.1rem, 4vw, 3.4rem)', { lineHeight: '1.02', letterSpacing: '-0.035em' }],
+    h3: ['clamp(1.4rem, 2.2vw, 1.9rem)', { lineHeight: '1.12', letterSpacing: '-0.025em' }],
+    lead: ['clamp(1.125rem, 1.5vw, 1.3rem)', { lineHeight: '1.55', letterSpacing: '-0.01em' }],
+    body: ['clamp(1rem, 0.5vw + 0.9rem, 1.0625rem)', { lineHeight: '1.65', letterSpacing: '0' }],
+    'article-body': ['clamp(1.125rem, 1.2vw, 1.25rem)', { lineHeight: '1.75', letterSpacing: '-0.005em' }],
+    caption: ['0.875rem', { lineHeight: '1.5', letterSpacing: '0' }],
+    eyebrow: ['0.72rem', { lineHeight: '1.2', letterSpacing: '0.24em' }],
+    btn: ['0.8rem', { lineHeight: '1', letterSpacing: '0.1em' }],
+    input: ['1rem', { lineHeight: '1.5', letterSpacing: '0' }],
+    xs: ['0.75rem', { lineHeight: '1rem' }], sm: ['0.875rem', { lineHeight: '1.25rem' }],
+    base: ['1rem', { lineHeight: '1.65rem' }], lg: ['1.125rem', { lineHeight: '1.75rem' }],
+    xl: ['1.25rem', { lineHeight: '1.75rem' }], '2xl': ['1.5rem', { lineHeight: '2rem' }],
+    '3xl': ['1.875rem', { lineHeight: '2.25rem' }], '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
+    '5xl': ['3rem', { lineHeight: '1.05' }], '6xl': ['3.75rem', { lineHeight: '1' }],
   },
-  weights: {
-    normal: '400',
-    medium: '500',
-    semibold: '600',
-    bold: '700',
-  },
-  tracking: {
-    tighter: '-0.02em',
-    tight: '-0.015em',
-    normal: '0',
-    wide: '0.025em',
-    wider: '0.08em',
-    widest: '0.2em',
-    brand: '0.25em',
-  },
+  weights: { normal:'400', medium:'500', semibold:'600', bold:'700' },
+  tracking: { tighter:'-0.04em', tight:'-0.025em', normal:'0', wide:'0.025em', wider:'0.1em', widest:'0.24em', brand:'0.18em' },
 } as const;
 
-export const spacing = {
-  xs: '0.5rem', // 8px
-  sm: '0.75rem', // 12px
-  md: '1rem', // 16px
-  lg: '1.5rem', // 24px
-  xl: '2rem', // 32px
-  '2xl': '3rem', // 48px
-  '3xl': '4rem', // 64px
-  '4xl': '6rem', // 96px
-} as const;
-
-/**
- * BORDER RADIUS TOKENS
- * Single rule across the application:
- * - Base radius is strictly 2px for all buttons, inputs, selects, textareas, cards, modals, alerts, and dropdowns.
- * - 0px for book covers, photos, portfolio images.
- * - 9999px (full) strictly for badges/pills, cart count bubbles, and avatars.
- */
-export const radii = {
-  none: '0px',
-  sm: 'var(--radius)', // 2px
-  md: 'var(--radius)', // 2px
-  lg: 'var(--radius)', // 2px
-  xl: 'var(--radius)', // 2px
-  '2xl': 'var(--radius)', // 2px
-  full: '9999px',
-} as const;
-
+export const spacing = { xs:'0.5rem', sm:'0.75rem', md:'1rem', lg:'1.5rem', xl:'2rem', '2xl':'3rem', '3xl':'4rem', '4xl':'6rem' } as const;
+/** Sharp geometry: no rounded corners except pills/avatars. */
+export const radii = { none:'0px', sm:'0px', md:'0px', lg:'0px', xl:'0px', '2xl':'0px', full:'9999px' } as const;
 export const shadows = {
-  subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
-  card: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+  subtle: '0 1px 2px rgba(5,11,24,.06), 0 8px 24px -16px rgba(5,11,24,.25)',
+  card: '0 24px 50px -28px rgba(7,22,51,.45)',
   book: 'var(--shadow-book)',
 } as const;
-
-export const containers = {
-  narrow: '48rem', // 768px (prose & focused forms)
-  default: '64rem', // 1024px (standard reading / grids)
-  wide: '80rem', // 1280px (full-bleed marketing sections)
-  full: '90rem', // 1440px (maximal containment)
-} as const;
-
-export const breakpoints = {
-  sm: '640px', // Mobile landscape / small tablets
-  md: '768px', // Tablets portrait
-  lg: '1024px', // Tablets landscape / small laptops
-  xl: '1280px', // Desktops
-  '2xl': '1536px', // Large screens
-} as const;
+export const containers = { narrow:'48rem', default:'64rem', wide:'80rem', full:'90rem' } as const;
+export const breakpoints = { sm:'640px', md:'768px', lg:'1024px', xl:'1280px', '2xl':'1536px' } as const;

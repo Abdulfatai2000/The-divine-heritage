@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/constants';
-import { fontSerif, fontSans, fontReading } from '@/styles/fonts';
+import { fontDisplay, fontSans } from '@/styles/fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0d0f12',
+  themeColor: '#050b18',
   width: 'device-width',
   initialScale: 1,
 };
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontSerif.variable} ${fontSans.variable} ${fontReading.variable}`}
+      className={`${fontDisplay.variable} ${fontSans.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased flex flex-col">
         {children}

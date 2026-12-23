@@ -1,45 +1,23 @@
-import { Fraunces, Inter, Lora } from 'next/font/google';
+import { Manrope, Space_Grotesk } from 'next/font/google';
 
 /**
- * THE DIVINE HERITAGE — Central Font Configuration
- *
- * All typography is unified behind these three font variables.
- * To change or swap fonts across the entire application, edit this file only:
- *
- * FONT ALTERNATIVES:
- * - Headings (--font-serif):
- *     * Current: Fraunces (warm, high-contrast editorial serif with old-style character).
- *     * Alternative 1: Fraunces (warm, softer, contemporary editorial).
- *     * Alternative 2: Lora (gentle, literary, balanced cadence).
- *     * Alternative 3: EB Garamond (classical, scholarly, timeless heritage).
- *
- * - UI & Body (--font-sans):
- *     * Current: Inter (replaces Manrope: high x-height, robust legibility in UI, forms, buttons, nav).
- *
- * - Long-Form Reading (--font-reading):
- *     * Current: Lora (applied strictly to long-form reading on /writing/[slug] body).
+ * THE DIVINE HERITAGE — cinematic modern typography.
+ * Space Grotesk carries display headlines; Manrope carries body/UI/reading.
+ * No serif or script faces anywhere in the identity.
  */
-
-export const fontSerif = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-serif',
-});
-
-export const fontSans = Inter({
+export const fontDisplay = Space_Grotesk({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-display',
+});
+
+export const fontSans = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-sans',
 });
 
-export const fontReading = Lora({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-reading',
-});
-
+/** Long-form reading uses the same humanist grotesque at a larger size. */
+export const fontReading = fontSans;
