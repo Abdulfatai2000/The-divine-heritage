@@ -13,7 +13,7 @@ export default function TermsPage() {
         eyebrow="Legal"
         title={
           <>
-            Terms of <em className="font-normal italic text-gold-soft">sale</em>
+            Terms of <span className="text-gradient">sale</span>
           </>
         }
         intro="Terms governing the purchase and fulfilment of books and items from The Divine Heritage."

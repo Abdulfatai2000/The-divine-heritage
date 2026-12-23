@@ -92,18 +92,18 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Write to <em className="font-normal italic text-gold-soft">us</em>
+            Write to <span className="text-gradient">us</span>
           </>
         }
         intro="For speaking invitations, programmes, books, or a creative project — begin with a few honest lines."
       />
 
-      <section className="grain grain-light relative overflow-hidden bg-background">
+      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="eyebrow">What is this about?</p>
-              <div className="mt-7 border-t border-border" role="group" aria-label="Enquiry type">
+              <div className="mt-7 space-y-3" role="group" aria-label="Enquiry type">
                 {ENQUIRY_TYPES.map((type, i) => {
                   const selected = formData.type === type.value;
                   return (
@@ -112,15 +112,15 @@ export default function ContactPage() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setFormData({ ...formData, type: type.value })}
-                      className={`grid w-full grid-cols-[2.5rem_1fr] gap-3 border-b border-border px-3 py-6 text-left transition-colors duration-500 ${
-                        selected ? 'bg-ink text-ink-foreground' : 'hover:bg-card'
+                      className={`clip-tag grid w-full grid-cols-[2.5rem_1fr] gap-3 border px-5 py-6 text-left transition duration-300 hover:-translate-y-0.5 ${
+                        selected ? 'aurora border-transparent text-ink-foreground shadow-editorial' : 'border-primary/15 bg-card shadow-card hover:border-gold/60'
                       }`}
                     >
-                      <span className={`font-serif text-lg italic ${selected ? 'text-gold-soft' : 'text-brass'}`}>
+                      <span className={`font-display font-bold uppercase tracking-tight text-lg ${selected ? 'text-gold-soft' : 'text-brass'}`}>
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span>
-                        <span className="block font-serif text-2xl leading-tight">{type.title}</span>
+                        <span className="block font-display font-bold uppercase tracking-tight text-2xl leading-tight">{type.title}</span>
                         <span className={`mt-1.5 block text-sm leading-relaxed ${selected ? 'text-ink-foreground/70' : 'text-muted-foreground'}`}>
                           {type.note}
                         </span>
@@ -129,7 +129,7 @@ export default function ContactPage() {
                   );
                 })}
               </div>
-              <p className="mt-8 max-w-md font-reading italic leading-relaxed text-muted-foreground">
+              <p className="mt-8 max-w-md font-medium leading-relaxed text-muted-foreground">
                 Direct contact details will be published here once confirmed.
                 Until then, this form is the surest way to reach the office —
                 and The Divine Heritage will never ask you for bank credentials
@@ -140,7 +140,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               {status === 'success' && (
                 <Alert variant="success" className="mb-8">
-                  <strong className="font-serif text-lg font-medium">Thank you — your enquiry has been received.</strong>
+                  <strong className="font-display text-lg font-bold uppercase tracking-tight">Thank you — your enquiry has been received.</strong>
                   <p className="mt-1 text-muted-foreground">
                     We will reply to the email address you provided.
                   </p>
@@ -152,7 +152,7 @@ export default function ContactPage() {
                 </Alert>
               )}
 
-              <form onSubmit={handleSubmit} className="ledger-panel p-7 sm:p-10">
+              <form onSubmit={handleSubmit} className="clip-corner border border-primary/15 bg-card p-7 shadow-card sm:p-10">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className="field-label">Full name</label>
@@ -210,7 +210,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn btn-ink mt-8 disabled:opacity-60"
+                  className="btn btn-primary mt-8 disabled:opacity-60"
                 >
                   {isSubmitting ? 'Sending…' : 'Send enquiry'}
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

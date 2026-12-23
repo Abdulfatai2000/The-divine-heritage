@@ -14,7 +14,7 @@ export default function PoliciesPage() {
         eyebrow="Policies"
         title={
           <>
-            The small print, <em className="font-normal italic text-gold-soft">in plain sight</em>
+            The small print, <span className="text-gradient">in plain sight</span>
           </>
         }
         intro="How orders, delivery, refunds and your information are handled. These policies are being finalised and will be confirmed before the store opens in earnest."

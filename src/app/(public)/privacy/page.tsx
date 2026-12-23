@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         eyebrow="Legal"
         title={
           <>
-            Privacy <em className="font-normal italic text-gold-soft">policy</em>
+            Privacy <span className="text-gradient">policy</span>
           </>
         }
         intro="How The Divine Heritage collects, protects, and handles your personal information."
