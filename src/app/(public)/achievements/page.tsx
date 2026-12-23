@@ -40,34 +40,34 @@ export default function AchievementsPage() {
         eyebrow="Milestones"
         title={
           <>
-            The <em className="font-normal italic text-gold-soft">record</em>
+            The <span className="text-gradient">record</span>
           </>
         }
         intro="A chronicle in preparation — to be completed from Mr Emmanuel’s own documents, and published only once verified."
       />
 
-      <section className="grain grain-light relative overflow-hidden bg-background">
+      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-20 md:py-28">
-          <div className="border-t border-border">
+          <div className="space-y-5">
             {ENTRIES.map((item, i) => (
               <ScrollReveal key={item.title} delayMs={i * 110} distance={20}>
-                <article className="grid gap-4 border-b border-border py-10 md:grid-cols-12 md:items-baseline md:gap-6">
-                  <span className="font-serif text-lg italic text-brass md:col-span-1">
+                <article className="lift clip-corner relative grid gap-5 overflow-hidden border border-primary/15 bg-card p-8 shadow-card md:grid-cols-12 md:items-center md:gap-6 md:p-10">
+                  <span className="font-display text-4xl font-bold text-brass md:col-span-1">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div className="md:col-span-5">
-                    <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                    <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                       {item.category}
                     </p>
-                    <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
+                    <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">
                       {item.title}
                     </h2>
                   </div>
-                  <p className="font-reading leading-relaxed text-muted-foreground md:col-span-4">
+                  <p className="leading-relaxed text-muted-foreground md:col-span-4">
                     {item.summary}
                   </p>
-                  <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground md:col-span-2 md:text-right">
-                    {item.status}
+                  <p className="md:col-span-2 md:text-right"><span className="clip-tag inline-block bg-secondary px-3 py-1.5 font-sans text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary">
+                    {item.status}</span>
                   </p>
                 </article>
               </ScrollReveal>
@@ -75,11 +75,11 @@ export default function AchievementsPage() {
           </div>
 
           <ScrollReveal distance={24}>
-            <div className="ink-panel grain relative mt-16 overflow-hidden p-8 sm:p-12">
+            <div className="aurora grid-overlay clip-corner relative mt-16 overflow-hidden p-8 text-ink-foreground shadow-editorial sm:p-12">
               <div className="relative z-[2] grid items-center gap-8 md:grid-cols-12">
                 <div className="md:col-span-8">
                   <p className="eyebrow">Standard of authenticity</p>
-                  <h2 className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">
+                  <h2 className="mt-5 font-display text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">
                     Nothing here is invented, and nothing is claimed before it
                     can be shown.
                   </h2>
