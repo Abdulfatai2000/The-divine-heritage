@@ -35,13 +35,13 @@ export default function WritingIndexPage() {
         eyebrow="Writing"
         title={
           <>
-            Essays &amp; <em className="font-normal italic text-gold-soft">reflections</em>
+            Essays &amp; <span className="text-gradient">reflections</span>
           </>
         }
         intro="Short pieces on stewardship, leadership and purpose — written to be read slowly."
       />
 
-      <section className="grain grain-light relative overflow-hidden bg-background">
+      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter writing by theme">
             {categories.map((cat) => (
@@ -53,7 +53,7 @@ export default function WritingIndexPage() {
                 className={cn(
                   'filter-tab',
                   activeCategory === cat.id
-                    ? 'border-primary bg-primary text-primary-foreground'
+                    ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
                     : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                 )}
               >
@@ -64,7 +64,7 @@ export default function WritingIndexPage() {
 
           {featured && (
             <ScrollReveal distance={26}>
-              <article className="ink-panel grain relative mt-12 overflow-hidden">
+              <article className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-editorial mt-12 overflow-hidden">
                 <div className="relative z-[2] grid lg:grid-cols-12">
                   <div className="relative min-h-[16rem] lg:col-span-5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,23 +73,23 @@ export default function WritingIndexPage() {
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover opacity-70"
+                      className="absolute inset-0 h-full w-full object-cover opacity-55"
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/70"
+                      className="absolute inset-0 bg-gradient-to-r from-primary/35 to-ink/85"
                     />
                   </div>
                   <div className="p-8 sm:p-12 lg:col-span-7">
                     <p className="eyebrow">
                       Featured essay · {featured.category}
                     </p>
-                    <h2 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl">
-                      <Link href={`/writing/${featured.slug}`} className="transition-colors duration-500 hover:text-gold-soft">
+                    <h2 className="mt-6 font-display font-bold uppercase tracking-tight text-4xl leading-tight sm:text-5xl">
+                      <Link href={`/writing/${featured.slug}`} className="transition duration-300 hover:text-gold-soft">
                         {featured.title}
                       </Link>
                     </h2>
-                    <p className="mt-5 max-w-xl font-reading text-lg italic leading-relaxed text-ink-foreground/75">
+                    <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-foreground/75">
                       {featured.excerpt}
                     </p>
                     <div className="mt-9 flex flex-wrap items-center gap-6">
@@ -97,7 +97,7 @@ export default function WritingIndexPage() {
                         Read the essay
                         <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                       </Link>
-                      <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ink-foreground/55">
+                      <p className="font-sans text-[0.68rem] font-bold uppercase tracking-[0.22em] text-ink-foreground/55">
                         {featured.readingTimeMinutes} minute read
                         {featured.publishedDate ? ` · ${featured.publishedDate}` : ''}
                       </p>
@@ -108,34 +108,34 @@ export default function WritingIndexPage() {
             </ScrollReveal>
           )}
 
-          <div className="mt-16 border-t border-border">
+          <div className="mt-16 grid gap-5 md:grid-cols-2">
             {rest.map((article, i) => (
               <ScrollReveal key={article.slug} delayMs={i * 100} distance={18}>
-                <article className="group grid gap-3 border-b border-border py-9 transition-colors duration-700 hover:bg-card/70 md:grid-cols-12 md:items-baseline md:gap-6 md:px-4">
-                  <span className="font-serif text-lg italic text-brass md:col-span-1">
+                <article className="lift clip-tag group relative h-full overflow-hidden border border-primary/15 bg-card p-8 shadow-card">
+                  <span className="watermark watermark-dark absolute -right-2 -top-3 text-[5.5rem]">
                     {String(i + 2).padStart(2, '0')}
                   </span>
-                  <div className="md:col-span-6">
-                    <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                  <div className="relative mt-10">
+                    <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                       {article.category}
                     </p>
-                    <h2 className="mt-2 font-serif text-3xl leading-tight">
-                      <Link href={`/writing/${article.slug}`} className="transition-colors duration-500 group-hover:text-brass">
+                    <h2 className="mt-2 font-display font-bold uppercase tracking-tight text-3xl leading-tight">
+                      <Link href={`/writing/${article.slug}`} className="transition duration-300 group-hover:text-brass">
                         {article.title}
                       </Link>
                     </h2>
-                    <p className="mt-3 max-w-xl font-reading italic leading-relaxed text-muted-foreground">
+                    <p className="mt-3 max-w-xl font-medium leading-relaxed text-muted-foreground">
                       {article.excerpt}
                     </p>
                   </div>
-                  <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground md:col-span-3 md:text-right">
+                  <p className="relative mt-6 font-sans text-[0.68rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                     {article.readingTimeMinutes} minute read
                     {article.publishedDate ? ` · ${article.publishedDate}` : ''}
                   </p>
                   <Link
                     href={`/writing/${article.slug}`}
                     aria-label={`Read ${article.title}`}
-                    className="inline-flex items-center gap-2 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-brass md:col-span-2 md:justify-end"
+                    className="relative mt-5 inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.72rem] font-bold uppercase tracking-[0.2em] text-brass transition duration-300 hover:text-primary"
                   >
                     Read
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden="true" />
@@ -144,13 +144,13 @@ export default function WritingIndexPage() {
               </ScrollReveal>
             ))}
             {visible.length === 0 && (
-              <p className="border-b border-border py-14 text-center font-reading text-lg italic text-muted-foreground">
+              <p className="clip-tag border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground md:col-span-2">
                 Nothing has been published under this theme yet.
               </p>
             )}
           </div>
 
-          <p className="mt-10 max-w-2xl font-reading italic text-muted-foreground">
+          <p className="mt-10 max-w-2xl font-medium text-muted-foreground">
             This is the beginning of the journal. Further essays will be added as
             Mr Emmanuel releases them for publication.
           </p>
