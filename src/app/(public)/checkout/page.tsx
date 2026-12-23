@@ -23,23 +23,23 @@ export default function CheckoutPage() {
           eyebrow="Checkout"
           title={
             <>
-              Your selection is <em className="font-normal italic text-gold-soft">empty</em>
+              Your selection is <span className="text-gradient">empty</span>
             </>
           }
           intro="Add a book or two, then return here to complete your order."
         />
-        <section className="grain grain-light relative overflow-hidden bg-background">
+        <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
           <Container size="narrow" className="relative z-[2] py-20 text-center">
             <div
               aria-hidden="true"
-              className="mx-auto flex h-16 w-16 items-center justify-center border border-gold font-serif text-2xl italic text-brass"
+              className="clip-tag mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.14em] text-white shadow-glow"
             >
               DH
             </div>
-            <p className="mx-auto mt-8 max-w-md font-reading text-lg italic leading-relaxed text-muted-foreground">
+            <p className="mx-auto mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
               Nothing is waiting to be paid for yet.
             </p>
-            <Link href="/books" className="btn btn-ink mt-8">
+            <Link href="/books" className="btn btn-primary mt-8">
               Browse the books
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
@@ -103,20 +103,20 @@ export default function CheckoutPage() {
         eyebrow="Checkout"
         title={
           <>
-            Delivery &amp; <em className="font-normal italic text-gold-soft">payment</em>
+            Delivery &amp; <span className="text-gradient">payment</span>
           </>
         }
         intro="Your details, then payment through Paystack. Prices are confirmed on our server before you pay."
       />
 
-      <section className="grain grain-light relative overflow-hidden bg-background">
+      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           <div className="grid gap-14 lg:grid-cols-12">
-            <form onSubmit={onSubmit} className="lg:col-span-7">
+            <form onSubmit={onSubmit} className="clip-corner border border-primary/15 bg-card p-7 shadow-card sm:p-10 lg:col-span-7">
               <fieldset>
                 <legend className="flex items-baseline gap-4">
-                  <span className="font-serif text-lg italic text-brass">01</span>
-                  <span className="font-serif text-3xl">Your details</span>
+                  <span className="font-display font-bold uppercase tracking-tight text-lg text-brass">01</span>
+                  <span className="font-display font-bold uppercase tracking-tight text-3xl">Your details</span>
                 </legend>
                 <div className="mt-8 space-y-6">
                   <div>
@@ -158,10 +158,10 @@ export default function CheckoutPage() {
                 </div>
               </fieldset>
 
-              <fieldset className="mt-14">
+              <fieldset className="mt-14 border-t border-border pt-10">
                 <legend className="flex items-baseline gap-4">
-                  <span className="font-serif text-lg italic text-brass">02</span>
-                  <span className="font-serif text-3xl">Delivery address</span>
+                  <span className="font-display font-bold uppercase tracking-tight text-lg text-brass">02</span>
+                  <span className="font-display font-bold uppercase tracking-tight text-3xl">Delivery address</span>
                 </legend>
                 <div className="mt-8 space-y-6">
                   <div>
@@ -221,7 +221,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={busy || !state}
-                  className="btn btn-ink w-full disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
+                  className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
                 >
                   <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   {busy
@@ -233,7 +233,7 @@ export default function CheckoutPage() {
                 <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   You will complete payment on Paystack&apos;s own page; card
                   details never touch this site. By paying you agree to our{' '}
-                  <Link href="/terms" className="text-brass underline underline-offset-4 transition-colors duration-500 hover:text-foreground">
+                  <Link href="/terms" className="text-brass underline underline-offset-4 transition duration-300 hover:text-foreground">
                     terms of sale
                   </Link>
                   .
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
             </form>
 
             <aside className="lg:col-span-5">
-              <div className="ink-panel grain relative overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
+              <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-editorial overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
                 <div className="relative z-[2]">
                   <p className="eyebrow">Order summary</p>
                   <ul className="mt-7">
@@ -252,12 +252,12 @@ export default function CheckoutPage() {
                         className="flex items-baseline justify-between gap-5 border-b border-ink-foreground/12 py-5"
                       >
                         <span>
-                          <span className="block font-serif text-xl leading-tight">{i.title}</span>
-                          <span className="mt-1 block font-reading italic text-ink-foreground/60">
+                          <span className="block font-display font-bold uppercase tracking-tight text-xl leading-tight">{i.title}</span>
+                          <span className="mt-1 block font-medium text-ink-foreground/60">
                             Quantity {i.qty}
                           </span>
                         </span>
-                        <span className="font-serif text-xl tabular-nums">{naira(i.lineTotal)}</span>
+                        <span className="font-display font-bold uppercase tracking-tight text-xl tabular-nums">{naira(i.lineTotal)}</span>
                       </li>
                     ))}
                   </ul>
@@ -273,13 +273,13 @@ export default function CheckoutPage() {
                       </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 border-t border-gold/40 pt-6">
-                      <dt className="font-serif text-2xl">Total</dt>
-                      <dd className="font-serif text-3xl tabular-nums text-gold-soft">
+                      <dt className="font-display font-bold uppercase tracking-tight text-2xl">Total</dt>
+                      <dd className="font-display font-bold uppercase tracking-tight text-3xl tabular-nums text-gold-soft">
                         {naira(priced.total)}
                       </dd>
                     </div>
                   </dl>
-                  <p className="mt-7 font-reading italic leading-relaxed text-ink-foreground/65">
+                  <p className="mt-7 font-medium leading-relaxed text-ink-foreground/65">
                     Final prices are confirmed on our server when payment begins.
                   </p>
                 </div>
