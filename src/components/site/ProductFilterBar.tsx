@@ -37,9 +37,9 @@ export function ProductFilterBar({
             aria-selected={isSelected}
             onClick={() => onSelectCategory(cat.id)}
             className={cn(
-              'border px-4 py-2 text-sm font-medium transition-all cursor-pointer',
+              'filter-tab',
               isSelected
-                ? 'border-primary bg-primary text-primary-foreground font-semibold shadow-sm'
+                ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
             )}
           >

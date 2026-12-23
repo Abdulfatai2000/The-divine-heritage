@@ -26,7 +26,7 @@ export function BookActionButtons({ book }: { book: Book }) {
       <button
         type="button"
         onClick={handleBuyNow}
-        className="inline-flex min-h-[44px] items-center justify-center rounded bg-primary px-8 py-3 text-btn font-semibold text-primary-foreground uppercase tracking-[0.08em] transition-all hover:bg-primary-hover shadow-sm cursor-pointer select-none"
+        className="btn btn-ink cursor-pointer select-none"
       >
         Buy now
       </button>
@@ -34,9 +34,9 @@ export function BookActionButtons({ book }: { book: Book }) {
       <button
         type="button"
         onClick={handleAddToCart}
-        className="inline-flex min-h-[44px] items-center justify-center rounded border border-primary px-8 py-3 text-btn font-semibold text-primary uppercase tracking-[0.08em] transition-colors hover:bg-primary hover:text-primary-foreground cursor-pointer select-none"
+        className="btn btn-line cursor-pointer select-none"
       >
-        {added ? 'Added to Cart ✓' : 'Add to cart'}
+        {added ? 'Added to your selection' : 'Add to cart'}
       </button>
     </div>
   );
