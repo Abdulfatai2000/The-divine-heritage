@@ -22,16 +22,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-sans font-semibold uppercase tracking-[0.16em] transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer';
+      'clip-tag inline-flex items-center justify-center font-sans font-bold uppercase tracking-[0.1em] transition duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer';
 
     const variants = {
       primary:
-        'bg-primary text-primary-foreground hover:bg-primary-hover active:opacity-95 shadow-sm',
+        'bg-gradient-to-r from-primary to-gold text-white shadow-glow hover:brightness-110 active:opacity-95',
       secondary:
-        'bg-secondary text-secondary-foreground hover:bg-muted active:opacity-90',
+        'bg-secondary text-secondary-foreground hover:bg-muted active:opacity-90 border border-primary/20',
       outline:
-        'border border-border bg-transparent hover:bg-muted text-foreground',
-      ghost: 'bg-transparent hover:bg-muted text-foreground',
+        'border border-primary/40 bg-transparent hover:bg-primary hover:text-white text-foreground',
+      ghost: 'bg-transparent hover:bg-secondary text-foreground',
       text: 'bg-transparent hover:text-primary text-foreground underline-offset-4 hover:underline p-0 h-auto min-h-0 lowercase tracking-normal font-normal',
       destructive:
         'bg-destructive text-destructive-foreground hover:bg-destructive/90',

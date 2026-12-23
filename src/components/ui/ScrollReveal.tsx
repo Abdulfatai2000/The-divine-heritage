@@ -82,7 +82,7 @@ export function ScrollReveal({
   return (
     <div
       ref={elementRef}
-      className={cn('transition-all duration-[1150ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none', className)}
+      className={cn('transition-all duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none', className)}
       style={{
         opacity: isRevealed ? 1 : 0,
         transform: getTransform(),

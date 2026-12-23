@@ -61,7 +61,7 @@ export function Modal({
     >
       {/* Full-viewport Backdrop */}
       <div
-        className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-ink/85 backdrop-blur-md transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -70,7 +70,7 @@ export function Modal({
       <div
         ref={modalRef}
         className={cn(
-          'relative z-10 my-auto w-full max-w-lg border border-gold/35 bg-card p-6 shadow-editorial transition-all duration-700 sm:p-9 animate-in fade-in zoom-in-95',
+          'clip-corner relative z-10 my-auto w-full max-w-lg border border-gold/40 bg-card p-6 shadow-editorial transition-all duration-500 sm:p-9',
           className
         )}
       >
@@ -79,7 +79,7 @@ export function Modal({
             {title && (
               <h3
                 id="modal-title"
-                className="font-serif text-h3 font-semibold tracking-tight text-foreground"
+                className="font-display text-h3 font-bold uppercase tracking-tight text-foreground"
               >
                 {title}
               </h3>
@@ -95,7 +95,7 @@ export function Modal({
           </div>
           <button
             onClick={onClose}
-            className="flex h-11 w-11 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors duration-500 hover:border-gold hover:text-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors duration-500 hover:border-gold hover:text-brass hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" strokeWidth={1.5} />

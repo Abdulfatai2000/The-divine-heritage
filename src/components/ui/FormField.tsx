@@ -24,7 +24,7 @@ export function FormField({
       {label && (
         <label
           htmlFor={htmlFor}
-          className="block text-xs font-medium uppercase tracking-wider text-muted-foreground"
+          className="block text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground"
         >
           {label}
           {required && (
@@ -56,7 +56,7 @@ export function Label({
   return (
     <label
       className={cn(
-        'block text-xs font-medium uppercase tracking-wider text-muted-foreground',
+        'block text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground',
         className
       )}
       {...props}

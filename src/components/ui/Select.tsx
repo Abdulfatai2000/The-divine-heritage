@@ -36,7 +36,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+            className="block text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground"
           >
             {label}
           </label>

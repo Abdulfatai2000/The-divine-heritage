@@ -14,8 +14,8 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = 'rgba(176, 141, 79, 0.12)',
-  borderColor = 'rgba(176, 141, 79, 0.5)',
+  spotlightColor = 'rgba(34, 211, 238, 0.16)',
+  borderColor = 'rgba(34, 211, 238, 0.65)',
   size = 350,
   ...props
 }: SpotlightCardProps) {
@@ -39,14 +39,14 @@ export function SpotlightCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        'group relative overflow-hidden border border-border bg-card transition-colors duration-700 hover:border-gold/60',
+        'group lift clip-tag relative overflow-hidden border border-border bg-card transition duration-500 hover:border-gold/70',
         className
       )}
       {...props}
     >
       {/* Dynamic Specular Border Glow */}
       <div
-        className="pointer-events-none absolute -inset-px rounded transition-opacity duration-500 ease-out z-10"
+        className="pointer-events-none absolute -inset-px transition-opacity duration-500 ease-out z-10"
         style={{
           opacity: isHovered ? 1 : 0,
           background: `radial-gradient(${size * 0.8}px circle at ${position.x}px ${position.y}px, ${borderColor}, transparent 60%)`,

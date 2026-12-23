@@ -25,21 +25,21 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'grain grain-light relative flex flex-col items-center justify-center overflow-hidden border border-border bg-card p-10 text-center sm:p-16 font-sans',
+        'aurora-light grid-overlay grid-overlay-light clip-corner relative flex flex-col items-center justify-center overflow-hidden border border-primary/20 p-10 text-center sm:p-16 font-sans',
         className
       )}
       {...props}
     >
       {icon && (
-        <div className="relative z-[2] mb-6 flex h-14 w-14 items-center justify-center border border-gold/50 text-brass">
+        <div className="clip-tag relative z-[2] mb-6 flex h-14 w-14 items-center justify-center bg-gradient-to-br from-primary to-gold text-white shadow-glow">
           {icon}
         </div>
       )}
-      <h3 className="relative z-[2] font-serif text-h3 font-medium text-foreground">
+      <h3 className="relative z-[2] font-display text-h3 font-bold text-foreground">
         {title}
       </h3>
       {description && (
-        <p className="relative z-[2] mt-3 max-w-sm font-reading italic text-muted-foreground">
+        <p className="relative z-[2] mt-3 max-w-sm text-muted-foreground">
           {description}
         </p>
       )}

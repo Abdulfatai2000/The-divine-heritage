@@ -26,7 +26,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
     return (
       <div ref={ref} className={cn('space-y-2 font-sans', className)} role="radiogroup">
         {label && (
-          <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <span className="block text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
             {label}
           </span>
         )}
@@ -53,7 +53,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
                   checked={isChecked}
                   disabled={option.disabled}
                   onChange={() => onChange?.(option.value)}
-                  className="h-4 w-4 border-input text-brass focus:ring-gold accent-[#8a6d35]"
+                  className="h-4 w-4 border-input text-brass focus:ring-gold accent-[#2447e0]"
                 />
                 <div className="text-sm">
                   <span className="font-medium text-foreground block">

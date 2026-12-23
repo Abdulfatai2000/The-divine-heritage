@@ -12,9 +12,9 @@ export function Alert({
   ...props
 }: AlertProps) {
   const variants = {
-    info: 'border-border bg-muted/30 text-foreground',
+    info: 'border-primary/40 bg-secondary/50 text-foreground',
     success:
-      'border-gold/50 bg-gold/10 text-foreground',
+      'border-gold/60 bg-gold/10 text-foreground',
     warning:
       'border-gold/60 bg-secondary/60 text-foreground',
     destructive:
@@ -24,7 +24,7 @@ export function Alert({
   return (
     <div
       role="alert"
-      className={cn('relative w-full border-l-2 p-5 text-sm font-sans', variants[variant], className)}
+      className={cn('clip-tag relative w-full border-l-4 p-5 text-sm font-sans shadow-card', variants[variant], className)}
       {...props}
     >
       {children}
