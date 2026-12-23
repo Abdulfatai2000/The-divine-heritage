@@ -92,7 +92,7 @@ export default function HomePage() {
               <ScrollReveal distance={34} delayMs={160}>
                 <figure className="relative mx-auto w-full max-w-[26rem] lg:ml-auto">
                   <div aria-hidden="true" className="absolute -inset-3 translate-x-5 translate-y-5 border border-gold-soft/50" style={{ clipPath: 'polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)' }} />
-                  <div className="clip-corner relative overflow-hidden bg-ink shadow-editorial">
+                  <div className="clip-corner relative overflow-hidden bg-ink shadow-cinematic">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/profile/Emmanuel-pic.jpg"
@@ -328,7 +328,7 @@ export default function HomePage() {
               <div key={programme.id} className="sticky" style={{ top: `${6.5 + i * 1.4}rem` }}>
                 <Link
                   href="/programmes"
-                  className="group clip-corner relative grid gap-6 overflow-hidden bg-ink p-8 text-ink-foreground shadow-editorial transition duration-300 hover:shadow-glow md:grid-cols-12 md:items-center md:p-12"
+                  className="group clip-corner relative grid gap-6 overflow-hidden bg-ink p-8 text-ink-foreground shadow-cinematic transition duration-300 hover:shadow-glow md:grid-cols-12 md:items-center md:p-12"
                 >
                   <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gold/25 blur-3xl" />
                   <span aria-hidden="true" className="watermark absolute bottom-0 right-4 hidden text-[7rem] md:block">

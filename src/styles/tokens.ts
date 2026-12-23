@@ -36,8 +36,6 @@ export const typography = {
   fonts: {
     sans: 'var(--font-sans), Manrope, system-ui, sans-serif',
     display: 'var(--font-display), "Space Grotesk", system-ui, sans-serif',
-    serif: 'var(--font-display), "Space Grotesk", system-ui, sans-serif',
-    editorial: 'var(--font-display), "Space Grotesk", system-ui, sans-serif',
     reading: 'var(--font-sans), Manrope, system-ui, sans-serif',
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
   },

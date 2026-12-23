@@ -91,7 +91,7 @@ export function ProgrammesSection({
         <div className="space-y-6">
           {shown.map((prog, i) => (
             <ScrollReveal key={prog.id} delayMs={i * 100} distance={20}>
-              <article className="aurora grid-overlay clip-corner group relative grid gap-6 overflow-hidden p-8 text-ink-foreground shadow-editorial transition duration-300 hover:shadow-glow lg:grid-cols-12 lg:gap-8 lg:p-12">
+              <article className="aurora grid-overlay clip-corner group relative grid gap-6 overflow-hidden p-8 text-ink-foreground shadow-cinematic transition duration-300 hover:shadow-glow lg:grid-cols-12 lg:gap-8 lg:p-12">
                 <span className="relative font-display text-5xl font-bold text-gold-soft lg:col-span-1">
                   {String(i + 1).padStart(2, '0')}
                 </span>

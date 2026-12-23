@@ -89,8 +89,6 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-sans)', 'Manrope', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', '"Space Grotesk"', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-display)', '"Space Grotesk"', 'system-ui', 'sans-serif'],
-        editorial: ['var(--font-display)', '"Space Grotesk"', 'system-ui', 'sans-serif'],
         reading: ['var(--font-sans)', 'Manrope', 'system-ui', 'sans-serif'],
       },
       fontSize: {
@@ -126,7 +124,7 @@ const config: Config = {
         book: 'var(--shadow-book)',
         subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
         card: '0 24px 50px -28px rgba(7, 22, 51, 0.45)',
-        editorial: '0 36px 80px -36px rgba(7, 22, 51, 0.65)',
+        cinematic: '0 36px 80px -36px rgba(7, 22, 51, 0.65)',
         glow: '0 24px 60px -20px rgba(8, 145, 178, 0.55)',
       },
       transitionDuration: {

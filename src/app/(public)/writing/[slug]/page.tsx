@@ -79,7 +79,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </Container>
       </header>
 
-      {/* Article Prose Content: Lora font, max 65ch line length, comfortable rhythm */}
+      {/* Article prose: Manrope, comfortable measure and rhythm */}
       <div className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden py-16 md:py-24">
         <Container size="narrow" className="relative z-[2]">
           <div className="clip-corner max-w-[72ch] space-y-8 border border-primary/12 bg-card p-7 text-article-body leading-[1.75] text-foreground/90 shadow-card sm:p-12">
@@ -110,7 +110,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
           )}
 
-          <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-editorial mt-16 max-w-[65ch] overflow-hidden p-8 sm:p-10">
+          <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-cinematic mt-16 max-w-[72ch] overflow-hidden p-8 sm:p-10">
             <div className="relative z-[2] flex flex-col gap-7 sm:flex-row sm:items-center">
               <div className="clip-tag relative overflow-hidden w-24 shrink-0 bg-ink">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

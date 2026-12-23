@@ -100,7 +100,7 @@ export default function CartPage() {
                 ))}
               </ul>
 
-              <aside className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-editorial h-fit overflow-hidden p-8 lg:col-span-4">
+              <aside className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-cinematic h-fit overflow-hidden p-8 lg:col-span-4">
                 <div className="relative z-[2]">
                   <p className="eyebrow">Order summary</p>
                   <div className="mt-7 flex items-baseline justify-between gap-4 border-b border-ink-foreground/15 pb-6">

@@ -39,8 +39,6 @@
     --font-display: "Space Grotesk", system-ui, sans-serif;
     --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
     --font-reading: var(--font-sans);
-    --font-serif: var(--font-display);
-    --font-editorial: var(--font-display);
   }
   .dark {
     --background:#050b18; --background-rgb:5 11 24;
@@ -153,12 +151,6 @@
       linear-gradient(rgba(10,24,56,.06) 1px, transparent 1px),
       linear-gradient(90deg, rgba(10,24,56,.06) 1px, transparent 1px);
   }
-  /* Subtle noise (legacy .grain name retained for admin surfaces) */
-  .grain { position: relative; isolation: isolate; }
-  .grain::after {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .35;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
-  }
   .glass {
     background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
     border: 1px solid rgba(165,243,252,.28);
@@ -263,18 +255,6 @@
     radial-gradient(46rem 32rem at 0% 100%, rgba(79,70,229,.40), transparent 68%),
     #050b18;
 }
-/* Legacy arch classes: now sharp clipped rectangles (no curves anywhere). */
-.arch-frame { position: relative; }
-.arch-frame::before {
-  content: ""; position: absolute; inset: -14px 14px 14px -14px; z-index: 2; pointer-events: none;
-  border: 1px solid rgba(103,232,249,.55);
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
-}
-.arch-frame > .arch-media {
-  position: relative; overflow: hidden;
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
-}
-.portrait-duotone { filter: saturate(1.08) contrast(1.05); }
 
 .book-cover {
   position: relative; border-radius: 0; transform-style: preserve-3d;

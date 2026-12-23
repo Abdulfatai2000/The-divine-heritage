@@ -20,7 +20,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             ref={ref}
             type="checkbox"
             className={cn(
-              'h-4 w-4 border-input text-brass focus:ring-2 focus:ring-gold disabled:cursor-not-allowed disabled:opacity-50 transition-colors accent-[#8a6d35]',
+              'h-4 w-4 border-input text-brass focus:ring-2 focus:ring-gold disabled:cursor-not-allowed disabled:opacity-50 transition-colors accent-[#2447e0]',
               error && 'border-destructive',
               className
             )}

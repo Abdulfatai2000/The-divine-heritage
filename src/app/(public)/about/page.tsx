@@ -52,7 +52,7 @@ export default function AboutPage() {
               <ScrollReveal distance={30}>
                 <figure className="relative mx-auto w-full max-w-[24rem] lg:mx-0">
                   <div aria-hidden="true" className="absolute -inset-3 translate-x-5 translate-y-5 border border-gold/60" style={{ clipPath: 'polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)' }} />
-                  <div className="clip-corner relative overflow-hidden bg-ink shadow-editorial">
+                  <div className="clip-corner relative overflow-hidden bg-ink shadow-cinematic">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/images/profile/Emmanuel-pic.jpg"
@@ -120,7 +120,7 @@ export default function AboutPage() {
           </div>
 
           <ScrollReveal distance={26}>
-            <figure className="clip-corner relative mt-24 overflow-hidden shadow-editorial">
+            <figure className="clip-corner relative mt-24 overflow-hidden shadow-cinematic">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/profile/hero-study.jpg"

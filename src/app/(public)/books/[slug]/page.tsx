@@ -51,7 +51,7 @@ export default async function BookDetailPage({ params }: PageProps) {
 
         {/* Book Presentation Section */}
         <div className="mt-10 grid gap-14 lg:grid-cols-2">
-          <div className="aurora grid-overlay clip-corner relative flex items-center justify-center overflow-hidden px-8 py-16 shadow-editorial sm:px-14">
+          <div className="aurora grid-overlay clip-corner relative flex items-center justify-center overflow-hidden px-8 py-16 shadow-cinematic sm:px-14">
             <BookCover
               slug={book.slug}
               title={book.title}

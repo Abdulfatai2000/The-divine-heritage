@@ -113,7 +113,7 @@ export default function ContactPage() {
                       aria-pressed={selected}
                       onClick={() => setFormData({ ...formData, type: type.value })}
                       className={`clip-tag grid w-full grid-cols-[2.5rem_1fr] gap-3 border px-5 py-6 text-left transition duration-300 hover:-translate-y-0.5 ${
-                        selected ? 'aurora border-transparent text-ink-foreground shadow-editorial' : 'border-primary/15 bg-card shadow-card hover:border-gold/60'
+                        selected ? 'aurora border-transparent text-ink-foreground shadow-cinematic' : 'border-primary/15 bg-card shadow-card hover:border-gold/60'
                       }`}
                     >
                       <span className={`font-display font-bold uppercase tracking-tight text-lg ${selected ? 'text-gold-soft' : 'text-brass'}`}>

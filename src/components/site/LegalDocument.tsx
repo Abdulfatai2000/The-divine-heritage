@@ -72,7 +72,7 @@ export function LegalDocument({ sections, note }: LegalDocumentProps) {
               </section>
             ))}
 
-            <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-editorial mt-6 overflow-hidden p-8 sm:p-10">
+            <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-cinematic mt-6 overflow-hidden p-8 sm:p-10">
               <div className="relative z-[2] flex flex-wrap items-center justify-between gap-6">
                 <div>
                   <p className="eyebrow">Questions</p>

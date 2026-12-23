@@ -75,7 +75,7 @@ export default function AchievementsPage() {
           </div>
 
           <ScrollReveal distance={24}>
-            <div className="aurora grid-overlay clip-corner relative mt-16 overflow-hidden p-8 text-ink-foreground shadow-editorial sm:p-12">
+            <div className="aurora grid-overlay clip-corner relative mt-16 overflow-hidden p-8 text-ink-foreground shadow-cinematic sm:p-12">
               <div className="relative z-[2] grid items-center gap-8 md:grid-cols-12">
                 <div className="md:col-span-8">
                   <p className="eyebrow">Standard of authenticity</p>

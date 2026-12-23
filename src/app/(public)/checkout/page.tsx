@@ -242,7 +242,7 @@ export default function CheckoutPage() {
             </form>
 
             <aside className="lg:col-span-5">
-              <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-editorial overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
+              <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-cinematic overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
                 <div className="relative z-[2]">
                   <p className="eyebrow">Order summary</p>
                   <ul className="mt-7">

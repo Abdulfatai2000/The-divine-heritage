@@ -70,7 +70,7 @@ export function Modal({
       <div
         ref={modalRef}
         className={cn(
-          'clip-corner relative z-10 my-auto w-full max-w-lg border border-gold/40 bg-card p-6 shadow-editorial transition-all duration-500 sm:p-9',
+          'clip-corner relative z-10 my-auto w-full max-w-lg border border-gold/40 bg-card p-6 shadow-cinematic transition-all duration-500 sm:p-9',
           className
         )}
       >
