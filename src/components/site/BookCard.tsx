@@ -34,27 +34,27 @@ export function BookCard({
           alt={`Cover of ${title}`}
           className="aspect-book"
         />
-        <div className="mt-6 border-t border-border pt-5">
+        <div className="clip-tag mt-5 border border-border bg-card p-5 shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:border-gold/60">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-brass">
+            <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.22em] text-brass">
               {category}
               {format ? ` · ${format}` : ''}
             </p>
             {typeof index === 'number' && (
-              <span className="font-serif italic text-brass">
+              <span className="font-display text-sm font-bold text-brass">
                 {String(index + 1).padStart(2, '0')}
               </span>
             )}
           </div>
-          <h2 className="mt-2.5 font-serif text-2xl leading-tight transition-colors duration-500 group-hover:text-brass">
+          <h2 className="mt-2.5 font-display text-2xl font-bold uppercase leading-tight tracking-tight transition duration-300 group-hover:text-primary">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-1.5 font-reading italic leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">
               {subtitle}
             </p>
           )}
-          <p className="mt-3 font-serif text-lg tabular-nums">{priceLabel}</p>
+          <p className="mt-4 inline-block bg-gradient-to-r from-primary to-gold px-3 py-1 font-display text-base font-bold tabular-nums text-white">{priceLabel}</p>
         </div>
       </article>
     </Link>

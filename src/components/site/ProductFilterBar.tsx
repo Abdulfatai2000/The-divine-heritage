@@ -39,8 +39,8 @@ export function ProductFilterBar({
             className={cn(
               'filter-tab',
               isSelected
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
+                ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
+                : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-primary'
             )}
           >
             {cat.label}
