@@ -20,7 +20,7 @@ describe('UI Component Library', () => {
     it('renders with children and default primary variant', () => {
       const html = renderToStaticMarkup(<Button>Click Me</Button>);
       expect(html).toContain('Click Me');
-      expect(html).toContain('bg-primary');
+      expect(html).toContain('from-primary');
       expect(html).toContain('aria-busy="false"');
     });
 
@@ -37,7 +37,7 @@ describe('UI Component Library', () => {
       expect(textHtml).toContain('underline-offset-4');
 
       const outlineHtml = renderToStaticMarkup(<Button variant="outline">Outline</Button>);
-      expect(outlineHtml).toContain('border-border');
+      expect(outlineHtml).toContain('border-primary');
     });
   });
 
