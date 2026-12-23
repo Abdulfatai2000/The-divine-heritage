@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Container } from '@/components/ui/Container';
-import { Mail, MapPin, Clock, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { Alert } from '@/components/ui/Alert';
 
 interface FormState {
   name: string;
@@ -13,6 +14,29 @@ interface FormState {
   message: string;
 }
 
+const ENQUIRY_TYPES = [
+  {
+    value: 'SPEAKING_INVITATION',
+    title: 'Speaking invitation',
+    note: 'Invite Mr Emmanuel to teach or speak — tell us about the audience and occasion.',
+  },
+  {
+    value: 'PROGRAMME_INQUIRY',
+    title: 'Programmes & mentorship',
+    note: 'Questions about cohorts and masterclasses as details are confirmed.',
+  },
+  {
+    value: 'BOOK_ORDER',
+    title: 'Books & orders',
+    note: 'Help with an order, or books for a group, school or church.',
+  },
+  {
+    value: 'GENERAL',
+    title: 'Anything else',
+    note: 'Creative projects, collaborations, or a general enquiry.',
+  },
+] as const;
+
 export default function ContactPage() {
   const [formData, setFormData] = useState<FormState>({
     name: '',
@@ -21,217 +45,178 @@ export default function ContactPage() {
     type: 'GENERAL',
     message: '',
   });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-
-  const fieldClass =
-    'w-full min-h-[44px] rounded border border-input bg-card px-4 py-2.5 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold focus:ring-1 focus:ring-gold';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus('idle');
     setErrorMessage('');
-
     try {
       const response = await fetch('/api/v1/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
+      const data: unknown = await response.json().catch(() => null);
+      const ok =
+        response.ok &&
+        typeof data === 'object' &&
+        data !== null &&
+        'success' in data &&
+        data.success === true;
+      if (ok) {
         setStatus('success');
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          type: 'GENERAL',
-          message: '',
-        });
+        setFormData({ name: '', email: '', subject: '', type: 'GENERAL', message: '' });
       } else {
+        const message =
+          typeof data === 'object' && data !== null && 'error' in data && typeof data.error === 'string'
+            ? data.error
+            : 'Your message could not be sent just now. Please try again.';
         setStatus('error');
-        setErrorMessage(data.error || 'Failed to transmit message. Please try again.');
+        setErrorMessage(message);
       }
     } catch {
       setStatus('error');
-      setErrorMessage('Network connection error. Please verify your internet and try again.');
+      setErrorMessage('Your message could not be sent just now. Please check your connection and try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="font-sans">
+    <div>
       <PageHeader
         eyebrow="Contact"
         title={
           <>
-            Let&apos;s <em className="text-gold italic font-serif">talk</em>
+            Write to <em className="font-normal italic text-gold-soft">us</em>
           </>
         }
-        intro="For keynote speaking, executive consultations, book orders, or strategic collaborations."
+        intro="For speaking invitations, programmes, books, or a creative project — begin with a few honest lines."
       />
 
-      <section className="section bg-background">
-        <Container size="wide" className="grid gap-14 md:grid-cols-3">
-          {/* Contact Information & Guidelines */}
-          <div className="space-y-8 text-sm">
-            <div>
-              <p className="eyebrow flex items-center gap-2">
-                <Mail className="h-4 w-4 text-brass" strokeWidth={1.5} />
-                Correspondence Email
+      <section className="grain grain-light relative overflow-hidden bg-background">
+        <Container size="wide" className="relative z-[2] py-16 md:py-24">
+          <div className="grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="eyebrow">What is this about?</p>
+              <div className="mt-7 border-t border-border" role="group" aria-label="Enquiry type">
+                {ENQUIRY_TYPES.map((type, i) => {
+                  const selected = formData.type === type.value;
+                  return (
+                    <button
+                      key={type.value}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setFormData({ ...formData, type: type.value })}
+                      className={`grid w-full grid-cols-[2.5rem_1fr] gap-3 border-b border-border px-3 py-6 text-left transition-colors duration-500 ${
+                        selected ? 'bg-ink text-ink-foreground' : 'hover:bg-card'
+                      }`}
+                    >
+                      <span className={`font-serif text-lg italic ${selected ? 'text-gold-soft' : 'text-brass'}`}>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span>
+                        <span className="block font-serif text-2xl leading-tight">{type.title}</span>
+                        <span className={`mt-1.5 block text-sm leading-relaxed ${selected ? 'text-ink-foreground/70' : 'text-muted-foreground'}`}>
+                          {type.note}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-8 max-w-md font-reading italic leading-relaxed text-muted-foreground">
+                Direct contact details will be published here once confirmed.
+                Until then, this form is the surest way to reach the office —
+                and The Divine Heritage will never ask you for bank credentials
+                or security codes.
               </p>
-              <p className="mt-2 text-xl font-serif text-primary">office@thedivineheritage.com</p>
-              <p className="mt-1 text-xs text-muted-foreground">General inquiries & institutional mandates</p>
             </div>
 
-            <div>
-              <p className="eyebrow flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-brass" strokeWidth={1.5} />
-                Base of Operations
-              </p>
-              <p className="mt-2 text-xl font-serif text-primary">Lagos, Nigeria</p>
-              <p className="mt-1 text-xs text-muted-foreground">Available for Pan-African & international engagements</p>
-            </div>
-
-            <div>
-              <p className="eyebrow flex items-center gap-2">
-                <Clock className="h-4 w-4 text-brass" strokeWidth={1.5} />
-                Response Protocol
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                Every message is catalogued and reviewed by executive administration. Inquiries receive
-                a structured response within 48 to 72 business hours.
-              </p>
-            </div>
-
-            <div className="rounded border border-border/80 bg-card/60 p-4 text-xs text-muted-foreground leading-relaxed">
-              <p className="text-brass font-semibold uppercase tracking-wider mb-1">
-                Authenticity Standard
-              </p>
-              The Divine Heritage never requests bank credentials, PINs, or confidential security tokens.
-              All official communication originates from authorized domain addresses.
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="md:col-span-2">
-            {status === 'success' && (
-              <div className="mb-6 flex items-start gap-3 rounded border border-gold/40 bg-gold/10 p-5 text-sm text-foreground">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-brass" strokeWidth={1.5} />
-                <div>
-                  <strong className="block font-medium text-primary">Enquiry Transmitted Successfully</strong>
-                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                    Thank you for writing. Your correspondence has been logged into the executive register
-                    and forwarded to Mr Emmanuel&apos;s secretariat.
+            <div className="lg:col-span-7">
+              {status === 'success' && (
+                <Alert variant="success" className="mb-8">
+                  <strong className="font-serif text-lg font-medium">Thank you — your enquiry has been received.</strong>
+                  <p className="mt-1 text-muted-foreground">
+                    We will reply to the email address you provided.
                   </p>
-                </div>
-              </div>
-            )}
+                </Alert>
+              )}
+              {status === 'error' && (
+                <Alert variant="destructive" className="mb-8">
+                  {errorMessage}
+                </Alert>
+              )}
 
-            {status === 'error' && (
-              <div className="mb-6 flex items-start gap-3 rounded border border-destructive/40 bg-destructive/10 p-5 text-sm text-destructive">
-                <AlertCircle className="h-5 w-5 shrink-0" strokeWidth={1.5} />
-                <div>
-                  <strong className="block font-medium">Notice</strong>
-                  <p className="mt-1 text-xs leading-relaxed">{errorMessage}</p>
+              <form onSubmit={handleSubmit} className="ledger-panel p-7 sm:p-10">
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className="field-label">Full name</label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      required
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="field-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className="field-label">Email address</label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      required
+                      type="email"
+                      autoComplete="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="field-input"
+                    />
+                  </div>
                 </div>
-              </div>
-            )}
 
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              <div className="grid gap-5 md:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                    Full Name *
-                  </label>
+                <div className="mt-6">
+                  <label htmlFor="contact-subject" className="field-label">Subject</label>
                   <input
+                    id="contact-subject"
+                    name="subject"
                     required
-                    type="text"
-                    placeholder="Your full name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className={fieldClass}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    required
-                    type="email"
-                    placeholder="name@institution.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className={fieldClass}
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                    Category *
-                  </label>
-                  <select
-                    value={formData.type}
-                    onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                    className={fieldClass}
-                  >
-                    <option value="GENERAL">General Enquiry</option>
-                    <option value="SPEAKING_INVITATION">Speaking / Keynote Invitation</option>
-                    <option value="BOOK_ORDER">Book Order & Distribution</option>
-                    <option value="PROGRAMME_INQUIRY">Creative Project / Consultation</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                    Subject *
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    placeholder="Brief topic of inquiry"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className={fieldClass}
+                    className="field-input"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                  Your Message *
-                </label>
-                <textarea
-                  required
-                  rows={6}
-                  placeholder="Please outline the context, proposed dates, host institution, and specifics of your inquiry..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className={`${fieldClass} py-3`}
-                />
-              </div>
+                <div className="mt-6">
+                  <label htmlFor="contact-message" className="field-label">Your message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    rows={7}
+                    placeholder="A little context helps: who you are, the occasion, and what you have in mind…"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="field-input resize-y"
+                  />
+                </div>
 
-              <div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-primary px-8 py-3 text-btn font-semibold text-primary-foreground uppercase tracking-[0.08em] shadow-sm transition-all duration-200 hover:bg-primary-hover disabled:opacity-60 cursor-pointer select-none"
+                  className="btn btn-ink mt-8 disabled:opacity-60"
                 >
-                  <Send className="h-4 w-4 text-gold" strokeWidth={1.5} />
-                  <span>{isSubmitting ? 'Transmitting...' : 'Send Message'}</span>
+                  {isSubmitting ? 'Sending…' : 'Send enquiry'}
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </Container>
       </section>
