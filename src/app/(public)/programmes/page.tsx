@@ -1,75 +1,74 @@
 import React from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Container } from '@/components/ui/Container';
 import { ProgrammesSection } from '@/features/programmes/components/ProgrammesSection';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { MessageCircle, ArrowRight } from 'lucide-react';
-import Link from 'next/link';
 
 export const metadata = {
-  title: 'Programmes, Cohorts & Masterclasses — The Divine Heritage',
+  title: 'Programmes & Mentorship — The Divine Heritage',
   description:
-    'Executive leadership masterclasses, theological intensives, and transition cohorts convened by Mr Emmanuel.',
+    'Leadership masterclasses, intensives and mentorship cohorts being prepared by Mr Emmanuel.',
 };
 
 export default function ProgrammesPage() {
   return (
-    <div className="font-sans">
+    <div>
       <PageHeader
-        eyebrow="Formation & Stewardship"
+        eyebrow="Formation & mentorship"
         title={
           <>
-            Programmes & <em className="text-gold italic font-serif">Mentorship</em>
+            Programmes &amp; <em className="font-normal italic text-gold-soft">mentorship</em>
           </>
         }
-        intro="Intensive cohorts, theological masterclasses, and executive formations convened by Mr. Emmanuel to equip emerging and seasoned leaders with generational clarity."
+        intro="Cohorts and masterclasses in preparation — outlined here, and confirmed in their proper season."
       />
 
-      <div className="section bg-background">
-        <Container size="wide" className="space-y-20">
-          {/* Master Programmes Component */}
-          <ScrollReveal direction="up" distance={24}>
+      <section className="grain grain-light relative overflow-hidden bg-background">
+        <Container size="wide" className="relative z-[2] space-y-20 py-16 md:py-24">
+          <ScrollReveal distance={24}>
             <ProgrammesSection />
           </ScrollReveal>
 
-          {/* Corporate & Institutional Consultations Banner */}
-          <ScrollReveal direction="up" distance={28} delayMs={100}>
-            <section className="rounded border border-gold/40 bg-ink p-8 sm:p-12 text-ink-foreground shadow-card">
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-                <div className="space-y-3 max-w-2xl">
-                  <span className="eyebrow">Institutional Partnerships</span>
-                  <h3 className="font-serif text-h2 text-ink-foreground">
-                    Inquire for Bespoke Corporate or Ministerial Formations
-                  </h3>
-                  <p className="text-sm text-ink-foreground/80 leading-relaxed font-sans">
-                    Mr. Emmanuel facilitates customized leadership retreats, board governance sessions, and transition masterclasses for corporate boards, universities, and church presbyteries globally.
-                  </p>
+          <ScrollReveal distance={26}>
+            <section className="ink-panel grain relative overflow-hidden">
+              <div className="relative z-[2] grid lg:grid-cols-12">
+                <div className="relative min-h-[14rem] lg:col-span-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/general/heritage-study-bg.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-65"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/75"
+                  />
                 </div>
-
-                <div className="flex flex-wrap items-center gap-4 shrink-0">
-                  <a
-                    href="https://wa.me/2348031234567?text=Hello%20Mr%20Emmanuel%20Secretariat,%20our%20institution%20wishes%20to%20inquire%20about%20a%20bespoke%20executive%20formation%20engagement."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded bg-emerald-600 px-6 py-2.5 text-btn font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm uppercase tracking-[0.08em]"
-                  >
-                    <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                    <span>Chat on WhatsApp</span>
-                  </a>
-
-                  <Link
-                    href="/contact"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded border border-gold/60 px-6 py-2.5 text-btn font-semibold text-gold hover:bg-gold/10 transition-colors uppercase tracking-[0.08em]"
-                  >
-                    <span>Submit Speaking Invitation</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                <div className="p-8 sm:p-12 lg:col-span-8">
+                  <p className="eyebrow">Invitations</p>
+                  <h2 className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">
+                    Invite Mr Emmanuel to teach or speak
+                  </h2>
+                  <p className="mt-4 max-w-xl leading-relaxed text-ink-foreground/75">
+                    For a bespoke session for your church, school, organisation
+                    or board, send an enquiry with a little about your audience
+                    and the occasion. Availability and details will be confirmed
+                    in reply.
+                  </p>
+                  <Link href="/contact" className="btn btn-gold mt-8">
+                    Send an enquiry
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
             </section>
           </ScrollReveal>
         </Container>
-      </div>
+      </section>
     </div>
   );
 }

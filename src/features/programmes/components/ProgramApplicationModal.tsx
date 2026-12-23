@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ProgrammeEvent, ProgrammeApplicationInput } from '@/features/programmes/types';
+import { ArrowRight } from 'lucide-react';
+import { ProgrammeEvent } from '@/features/programmes/types';
 import { Modal } from '@/components/ui/Modal';
-import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Select } from '@/components/ui/Select';
-import { MessageCircle, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Textarea } from '@/components/ui/Textarea';
+import { Alert } from '@/components/ui/Alert';
 
 interface ProgramApplicationModalProps {
   programme: ProgrammeEvent | null;
@@ -14,224 +14,168 @@ interface ProgramApplicationModalProps {
   onClose: () => void;
 }
 
+/**
+ * Register-interest form. Programme dates/fees are still being finalised,
+ * so this records an enquiry through the existing enquiries endpoint rather
+ * than pretending an application/admission has taken place.
+ */
 export function ProgramApplicationModal({
   programme,
   isOpen,
   onClose,
 }: ProgramApplicationModalProps) {
-  const [formData, setFormData] = useState<ProgrammeApplicationInput>({
-    programmeId: programme?.id || '',
-    fullName: '',
-    email: '',
-    phoneOrWhatsApp: '',
-    organizationOrInstitution: '',
-    currentRole: '',
-    statementOfIntent: '',
-    attendanceMode: 'IN_PERSON',
-  });
-
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [organisation, setOrganisation] = useState('');
+  const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState('');
+  const [error, setError] = useState('');
 
   if (!programme) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    // Generate authentic tracking reference
-    const refCode = `TDH-APP-2026-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-
-    setTimeout(() => {
-      setIsLoading(false);
-      setSubmittedRef(refCode);
-      setIsSuccess(true);
-    }, 900);
-  };
-
-  const handleReset = () => {
+  const handleClose = () => {
     setIsSuccess(false);
-    setSubmittedRef('');
+    setError('');
     onClose();
   };
 
-  const getConfirmationWhatsAppUrl = () => {
-    const text = encodeURIComponent(
-      `Hello Mr. Emmanuel Secretariat, I have submitted an intake application for "${programme.title}" (Ref: ${submittedRef}). I would like to confirm my application status and finalize delegate admission.`
-    );
-    return `https://wa.me/2348031234567?text=${text}`;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError('');
+    try {
+      const details = [
+        `Programme interest: ${programme.title}`,
+        phone ? `Phone: ${phone}` : null,
+        organisation ? `Organisation: ${organisation}` : null,
+        '',
+        message,
+      ]
+        .filter((line) => line !== null)
+        .join('\n');
+      const response = await fetch('/api/v1/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          subject: `Programme interest — ${programme.title}`.slice(0, 200),
+          type: 'PROGRAMME_INQUIRY',
+          message: details.slice(0, 5000),
+        }),
+      });
+      const data: unknown = await response.json().catch(() => null);
+      const ok =
+        response.ok &&
+        typeof data === 'object' &&
+        data !== null &&
+        'success' in data &&
+        data.success === true;
+      if (!ok) {
+        setError('Your interest could not be recorded just now. Please try again, or write via the contact page.');
+        return;
+      }
+      setIsSuccess(true);
+    } catch {
+      setError('Your interest could not be recorded just now. Please check your connection and try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={handleReset}
-      title={isSuccess ? 'Application Transmitted' : `Cohort Intake Application`}
-      description={
-        isSuccess
-          ? 'Your delegate registration has been received by the executive admissions board.'
-          : programme.title
-      }
-      className="max-w-xl max-h-[90vh] overflow-y-auto font-sans"
+      onClose={handleClose}
+      title={isSuccess ? 'Thank you' : 'Register interest'}
+      description={programme.title}
+      className="max-h-[90vh] max-w-xl overflow-y-auto"
     >
       {isSuccess ? (
-        /* Success Confirmation View */
-        <div className="space-y-6 pt-2 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600">
-            <CheckCircle2 className="h-8 w-8" strokeWidth={1.5} />
+        <div className="space-y-8 pt-2 text-center">
+          <div
+            aria-hidden="true"
+            className="mx-auto flex h-16 w-16 items-center justify-center border border-gold font-serif text-2xl italic text-brass"
+          >
+            DH
           </div>
-
-          <div className="space-y-2">
-            <h3 className="font-serif text-h3 text-primary">
-              Application Document Received
-            </h3>
-            <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-              Your registration for <strong>{programme.title}</strong> has been logged in the Secretariat roster under reference <strong>{submittedRef}</strong>.
+          <div>
+            <h3 className="font-serif text-3xl">Your interest is recorded.</h3>
+            <p className="mx-auto mt-4 max-w-md font-reading italic leading-relaxed text-muted-foreground">
+              When dates, fees and registration for {programme.title} are
+              confirmed, we will write to {email || 'your email address'} with
+              the details.
             </p>
           </div>
-
-          <div className="rounded border border-border bg-card p-4 text-xs text-left space-y-2">
-            <div className="flex justify-between border-b border-border/60 pb-2">
-              <span className="text-muted-foreground">Admissions Reference</span>
-              <span className="font-mono font-bold text-foreground">{submittedRef}</span>
-            </div>
-            <div className="flex justify-between border-b border-border/60 pb-2">
-              <span className="text-muted-foreground">Applicant Email</span>
-              <span className="font-mono text-foreground">{formData.email}</span>
-            </div>
-            <div className="flex justify-between border-b border-border/60 pb-2">
-              <span className="text-muted-foreground">Attendance Mode</span>
-              <span className="font-semibold text-foreground capitalize">
-                {formData.attendanceMode.replace('_', ' ').toLowerCase()}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Tuition Investment</span>
-              <span className="font-sans font-bold text-brass lining-nums tabular-nums">{programme.fee.formattedPrice}</span>
-            </div>
-          </div>
-
-          <div className="space-y-3 pt-2">
-            <a
-              href={getConfirmationWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded bg-emerald-600 px-6 py-3 text-btn font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm uppercase tracking-[0.08em]"
-            >
-              <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-              <span>Notify Secretariat via WhatsApp</span>
-            </a>
-
-            <Button variant="outline" size="sm" onClick={handleReset} className="w-full">
-              Complete & Return to Programmes
-            </Button>
-          </div>
+          <button type="button" onClick={handleClose} className="btn btn-ink">
+            Return to programmes
+          </button>
         </div>
       ) : (
-        /* Application Form */
-        <form onSubmit={handleSubmit} className="space-y-4 pt-2 text-xs">
-          <div className="rounded border border-[#0093b1]/40 bg-[#0093b1]/10 p-3 text-xs text-[#00586a] dark:text-[#99d4e0] flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#0093b1]" strokeWidth={1.5} />
-            <span>
-              Intake for <strong>{programme.title}</strong> is competitive and reviewed in chronological order.
-            </span>
-          </div>
+        <form onSubmit={handleSubmit} className="space-y-5 pt-2">
+          <p className="border-l border-gold pl-5 font-reading italic leading-relaxed text-muted-foreground">
+            This programme is still being finalised. Leave your details and we
+            will write to you once dates, fees and registration are confirmed —
+            no payment or commitment is taken now.
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {error && <Alert variant="destructive">{error}</Alert>}
+
+          <div className="grid gap-5 sm:grid-cols-2">
             <Input
-              label="Full Legal Name"
-              placeholder="e.g. Samuel Adeyemi"
-              value={formData.fullName}
-              onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+              label="Full name"
+              name="fullName"
+              autoComplete="name"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
               required
             />
             <Input
-              label="Email Address"
+              label="Email address"
+              name="email"
               type="email"
-              placeholder="e.g. samuel@kingdomleaders.org"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input
-              label="WhatsApp Phone Number"
+              label="Phone (optional)"
+              name="phone"
               type="tel"
-              placeholder="e.g. +234 803 123 4567"
-              value={formData.phoneOrWhatsApp}
-              onChange={(e) => setFormData({ ...formData, phoneOrWhatsApp: e.target.value })}
-              required
+              autoComplete="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
             />
             <Input
-              label="Institution or Organization"
-              placeholder="e.g. Covenant University / Faith Tabernacle"
-              value={formData.organizationOrInstitution}
-              onChange={(e) => setFormData({ ...formData, organizationOrInstitution: e.target.value })}
-              required
+              label="Organisation (optional)"
+              name="organisation"
+              autoComplete="organization"
+              value={organisation}
+              onChange={(e) => setOrganisation(e.target.value)}
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Input
-              label="Current Vocation / Leadership Role"
-              placeholder="e.g. Final Year Scholar / Associate Pastor"
-              value={formData.currentRole}
-              onChange={(e) => setFormData({ ...formData, currentRole: e.target.value })}
-              required
-            />
-            <Select
-              label="Attendance Format"
-              value={formData.attendanceMode}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  attendanceMode: e.target.value as 'IN_PERSON' | 'VIRTUAL',
-                })
-              }
-              options={[
-                { value: 'IN_PERSON', label: 'Physical Delegacy (Lagos Main Hall)' },
-                { value: 'VIRTUAL', label: 'Encrypted Virtual Cohort (Global Live Stream)' },
-              ]}
-            />
-          </div>
+          <Textarea
+            label="What would you hope to gain?"
+            name="message"
+            rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            required
+            helperText="A few sentences is plenty."
+          />
 
-          <div className="space-y-1.5 font-sans">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Statement of Intent & Generational Mandate
-            </label>
-            <textarea
-              rows={3}
-              placeholder="Briefly state your primary vocational focus and what you desire to gain from this formation cohort..."
-              value={formData.statementOfIntent}
-              onChange={(e) => setFormData({ ...formData, statementOfIntent: e.target.value })}
-              className="w-full rounded border border-input bg-background px-3.5 py-2.5 text-base text-foreground focus:outline-none focus:ring-1 focus:ring-gold"
-              required
-            />
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border pt-4">
-            <a
-              href={programme.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1.5"
-            >
-              <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-              <span>Questions? Ask Secretariat on WhatsApp</span>
-            </a>
-
-            <div className="flex items-center gap-2">
-              <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={isLoading}>
-                Cancel
-              </Button>
-              <Button type="submit" variant="primary" size="sm" isLoading={isLoading} className="gap-1.5">
-                <span>Submit Intake Application</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </Button>
-            </div>
+          <div className="flex flex-wrap gap-3 border-t border-border pt-6">
+            <button type="submit" disabled={isLoading} className="btn btn-ink disabled:opacity-60">
+              {isLoading ? 'Recording…' : 'Register interest'}
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={handleClose} disabled={isLoading} className="btn btn-line">
+              Cancel
+            </button>
           </div>
         </form>
       )}
