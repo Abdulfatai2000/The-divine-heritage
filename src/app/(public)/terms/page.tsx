@@ -1,46 +1,46 @@
-import Link from 'next/link';
 import { PageHeader } from '@/components/site/PageHeader';
-import { Container } from '@/components/ui/Container';
-import { ArrowLeft } from 'lucide-react';
+import { LegalDocument } from '@/components/site/LegalDocument';
 
 export const metadata = {
   title: 'Terms of Sale — The Divine Heritage',
-  description: 'Terms governing book orders, fulfillment, and customer service on The Divine Heritage.',
+  description: 'Terms governing book orders and fulfilment on The Divine Heritage.',
 };
 
 export default function TermsPage() {
   return (
-    <div className="font-sans">
+    <div>
       <PageHeader
         eyebrow="Legal"
-        title="Terms of Sale"
-        intro="Terms governing the purchase and fulfillment of books and items from The Divine Heritage."
+        title={
+          <>
+            Terms of <em className="font-normal italic text-gold-soft">sale</em>
+          </>
+        }
+        intro="Terms governing the purchase and fulfilment of books and items from The Divine Heritage."
       />
-      <div className="section bg-background">
-        <Container size="narrow" className="space-y-6 text-foreground/90 leading-relaxed text-body">
-          <p>
-            All prices are quoted in Nigerian Naira (₦) and include standard packing and documentation.
-            Applicable delivery rates are computed transparently at checkout prior to final payment authorization.
-          </p>
-          <p>
-            Orders are officially confirmed upon successful transaction verification through Paystack.
-            Physical book shipments are typically dispatched within 2 to 5 business days within Nigeria.
-          </p>
-          <p>
-            In the rare event that a book arrives damaged or contains binding defects, notify our desk within
-            7 days with your verified order reference for an expedited replacement or refund.
-          </p>
-          <div className="pt-8 border-t border-border">
-            <Link
-              href="/policies"
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-              <span>View Complete Governance Framework</span>
-            </Link>
-          </div>
-        </Container>
-      </div>
+      <LegalDocument
+        note="Draft terms — being finalised. Final wording, including delivery timelines, will be published once confirmed."
+        sections={[
+          {
+            heading: 'Prices',
+            paragraphs: [
+              'All prices are quoted in Nigerian Naira (₦). Applicable delivery rates are shown at checkout before payment is authorised.',
+            ],
+          },
+          {
+            heading: 'Order confirmation',
+            paragraphs: [
+              'An order is confirmed once payment has been verified through Paystack. Keep your order reference — it is the surest way for us to find your order.',
+            ],
+          },
+          {
+            heading: 'Damaged or defective books',
+            paragraphs: [
+              'If a book arrives damaged or with a binding defect, write to us through the contact page with your order reference and we will arrange a replacement or refund.',
+            ],
+          },
+        ]}
+      />
     </div>
   );
 }
