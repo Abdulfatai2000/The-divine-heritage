@@ -8,7 +8,7 @@ export function Skeleton({
   return (
     <div
       className={cn(
-        'animate-pulse rounded bg-muted/70',
+        'animate-pulse bg-muted/70',
         className
       )}
       aria-hidden="true"
@@ -33,7 +33,7 @@ export function Spinner({
   return (
     <span
       className={cn(
-        'inline-block animate-spin rounded-full border-solid border-heritage-gold-200 border-t-primary',
+        'inline-block animate-spin rounded-full border-solid border-border border-t-gold',
         sizes[size],
         className
       )}

@@ -25,26 +25,26 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded border border-dashed border-border bg-card/40 p-8 text-center sm:p-12 font-sans',
+        'grain grain-light relative flex flex-col items-center justify-center overflow-hidden border border-border bg-card p-10 text-center sm:p-16 font-sans',
         className
       )}
       {...props}
     >
       {icon && (
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <div className="relative z-[2] mb-6 flex h-14 w-14 items-center justify-center border border-gold/50 text-brass">
           {icon}
         </div>
       )}
-      <h3 className="font-serif text-h3 font-semibold text-foreground">
+      <h3 className="relative z-[2] font-serif text-h3 font-medium text-foreground">
         {title}
       </h3>
       {description && (
-        <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+        <p className="relative z-[2] mt-3 max-w-sm font-reading italic text-muted-foreground">
           {description}
         </p>
       )}
       {(actionLabel && (actionHref || onAction)) && (
-        <div className="mt-6">
+        <div className="relative z-[2] mt-8">
           {actionHref ? (
             <Link href={actionHref}>
               <Button size="sm">{actionLabel}</Button>

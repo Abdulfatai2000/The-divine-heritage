@@ -9,7 +9,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded border border-border bg-card text-card-foreground shadow-subtle transition-all duration-200',
+        'border border-border bg-card text-card-foreground transition-colors duration-500',
         className
       )}
       {...props}
@@ -39,7 +39,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        'font-serif text-h3 font-semibold tracking-tight text-foreground text-balance',
+        'font-serif text-h3 font-medium tracking-tight text-foreground text-balance',
         className
       )}
       {...props}

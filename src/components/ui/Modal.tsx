@@ -70,11 +70,11 @@ export function Modal({
       <div
         ref={modalRef}
         className={cn(
-          'relative z-10 w-full max-w-lg rounded-xl border border-border/80 bg-card p-6 shadow-2xl transition-all sm:p-8 my-auto animate-in fade-in zoom-in-95 duration-200',
+          'relative z-10 my-auto w-full max-w-lg border border-gold/35 bg-card p-6 shadow-editorial transition-all duration-700 sm:p-9 animate-in fade-in zoom-in-95',
           className
         )}
       >
-        <div className="flex items-start justify-between border-b border-border/60 pb-4">
+        <div className="flex items-start justify-between border-b border-gold/30 pb-5">
           <div>
             {title && (
               <h3
@@ -95,7 +95,7 @@ export function Modal({
           </div>
           <button
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0 cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors duration-500 hover:border-gold hover:text-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" strokeWidth={1.5} />

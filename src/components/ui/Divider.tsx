@@ -20,7 +20,7 @@ export function Divider({
         className={cn(
           'inline-block h-full min-h-[1em] w-[1px] self-stretch',
           variant === 'subtle' && 'bg-border',
-          variant === 'gold' && 'bg-primary/40',
+          variant === 'gold' && 'bg-gold',
           variant === 'bold' && 'bg-foreground/20',
           className
         )}
@@ -40,7 +40,7 @@ export function Divider({
         {...props}
       >
         <div className="flex-grow border-t border-border" />
-        <span className="mx-4 flex-shrink text-xs font-sans tracking-widest text-muted-foreground uppercase">
+        <span className="mx-5 flex-shrink font-sans text-[0.68rem] font-semibold tracking-[0.26em] text-brass uppercase">
           {label}
         </span>
         <div className="flex-grow border-t border-border" />
@@ -53,7 +53,7 @@ export function Divider({
       className={cn(
         'w-full border-0 border-t my-6',
         variant === 'subtle' && 'border-border',
-        variant === 'gold' && 'border-primary/40',
+        variant === 'gold' && 'border-gold',
         variant === 'bold' && 'border-foreground/20',
         className
       )}

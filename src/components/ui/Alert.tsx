@@ -14,9 +14,9 @@ export function Alert({
   const variants = {
     info: 'border-border bg-muted/30 text-foreground',
     success:
-      'border-emerald-500/20 bg-emerald-500/10 text-emerald-950 dark:text-emerald-200',
+      'border-gold/50 bg-gold/10 text-foreground',
     warning:
-      'border-amber-500/20 bg-amber-500/10 text-amber-950 dark:text-amber-200',
+      'border-gold/60 bg-secondary/60 text-foreground',
     destructive:
       'border-destructive/20 bg-destructive/10 text-destructive dark:text-destructive-foreground',
   };
@@ -24,7 +24,7 @@ export function Alert({
   return (
     <div
       role="alert"
-      className={cn('relative w-full rounded border p-4 text-sm font-sans', variants[variant], className)}
+      className={cn('relative w-full border-l-2 p-5 text-sm font-sans', variants[variant], className)}
       {...props}
     >
       {children}
