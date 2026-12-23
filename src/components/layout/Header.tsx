@@ -55,14 +55,22 @@ export function Header() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md transition-shadow duration-200',
-          scrolled ? 'border-border shadow-subtle' : 'border-transparent'
+          'sticky top-0 z-40 border-b bg-ink/95 text-ink-foreground backdrop-blur-md transition-shadow duration-700',
+          scrolled ? 'border-gold/30 shadow-editorial' : 'border-white/10'
         )}
       >
-        <div className="h-[3px] bg-gold" aria-hidden="true" />
-        <Container size="wide" className="flex h-[4.5rem] items-center justify-between">
-          <Link href="/" className="font-serif text-[1.65rem] leading-none tracking-wide text-primary">
-            The Divine <span className="brass italic">Heritage</span>
+        <div className="h-px bg-gradient-to-r from-transparent via-gold to-transparent" aria-hidden="true" />
+        <Container size="wide" className="flex h-20 items-center justify-between gap-6">
+          <Link href="/" className="group flex items-center gap-3.5" aria-label="The Divine Heritage — home">
+            <span aria-hidden="true" className="hidden h-11 w-11 items-center justify-center border border-gold/60 font-serif text-sm tracking-[0.18em] text-gold-soft transition-colors duration-500 group-hover:bg-gold group-hover:text-ink sm:flex">
+              DH
+            </span>
+            <span className="leading-none">
+              <span className="block font-sans text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-gold-soft">The</span>
+              <span className="mt-1 block font-serif text-[1.45rem] leading-none tracking-wide text-ink-foreground">
+                Divine <span className="italic text-gold-soft">Heritage</span>
+              </span>
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Main Navigation">
@@ -73,7 +81,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={cn('nav-link', active ? 'text-primary' : 'text-muted-foreground hover:text-primary')}
+                  className={cn('nav-link', active ? 'text-gold-soft' : 'text-ink-foreground/70 hover:text-ink-foreground')}
                 >
                   {item.label}
                 </Link>
@@ -86,11 +94,11 @@ export function Header() {
               <Link
                 href="/cart"
                 aria-label={`Cart, ${count} items`}
-                className="card-link relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-primary transition-colors hover:border-primary hover:bg-muted/30 cursor-pointer"
+                className="card-link relative inline-flex h-11 w-11 items-center justify-center border border-white/20 text-ink-foreground transition-colors duration-500 hover:border-gold hover:text-gold-soft cursor-pointer"
               >
                 <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
                 {count > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-white font-sans shadow-sm">
+                  <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center bg-gold px-1 font-sans text-[0.68rem] font-bold text-ink">
                     {count}
                   </span>
                 )}
@@ -98,7 +106,7 @@ export function Header() {
             </MagneticButton>
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-primary lg:hidden hover:bg-muted/30 transition-colors cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-ink-foreground lg:hidden hover:border-gold hover:text-gold-soft transition-colors duration-500 cursor-pointer"
               aria-label="Open mobile menu"
               onClick={() => setMobileMenuOpen(true)}
             >
