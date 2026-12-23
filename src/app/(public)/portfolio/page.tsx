@@ -25,13 +25,13 @@ export default function PortfolioPage() {
         eyebrow="Portfolio"
         title={
           <>
-            Selected <em className="font-normal italic text-gold-soft">work</em>
+            Selected <span className="text-gradient">work</span>
           </>
         }
         intro="Campaigns, publications and visual identities. Final artwork will replace these plates as Mr Emmanuel supplies it."
       />
 
-      <section className="grain grain-light relative overflow-hidden bg-background">
+      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           {/* Category Filters */}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter work by category">
@@ -46,7 +46,7 @@ export default function PortfolioPage() {
                   className={cn(
                     'filter-tab',
                     isSelected
-                      ? 'border-primary bg-primary text-primary-foreground'
+                      ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
                       : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                   )}
                 >
@@ -57,23 +57,23 @@ export default function PortfolioPage() {
           </div>
 
           {/* Portfolio Grid */}
-          <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredWorks.map((w, i) => (
               <ScrollReveal key={w.slug} delayMs={(i % 3) * 110} distance={24}>
               <Link href={`/portfolio/${w.slug}`} className="group block">
                 <article>
-                  <div className="transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
+                  <div className="lift">
                     <WorkPlate title={w.title} category={w.category} client={w.client} index={i} />
                   </div>
-                  <div className="mt-6 flex items-start justify-between gap-4 border-t border-border pt-5">
+                  <div className="clip-tag mt-5 flex items-start justify-between gap-4 border border-border bg-card p-5 shadow-card transition duration-300 group-hover:border-gold/60">
                     <div>
-                      <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                      <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                         {w.category} · {w.client}
                       </p>
-                      <h2 className="mt-2 font-serif text-2xl leading-tight transition-colors duration-500 group-hover:text-brass">
+                      <h2 className="mt-2 font-display font-bold uppercase tracking-tight text-2xl leading-tight transition duration-300 group-hover:text-brass">
                         {w.title}
                       </h2>
-                      <p className="mt-2 font-reading italic leading-relaxed text-muted-foreground">
+                      <p className="mt-2 font-medium leading-relaxed text-muted-foreground">
                         {w.summary}
                       </p>
                     </div>
@@ -85,7 +85,7 @@ export default function PortfolioPage() {
             ))}
           </div>
           {filteredWorks.length === 0 && (
-            <p className="border-y border-border py-14 text-center font-reading text-lg italic text-muted-foreground">
+            <p className="clip-tag border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground">
               No work has been published in this category yet.
             </p>
           )}

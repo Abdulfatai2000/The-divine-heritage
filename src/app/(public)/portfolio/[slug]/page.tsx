@@ -43,12 +43,12 @@ export default async function PortfolioDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="grain grain-light relative overflow-hidden bg-background">
+    <div className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
       <Container size="wide" className="relative z-[2] py-14 md:py-20">
         {/* Return Link */}
         <Link
           href="/portfolio"
-          className="inline-flex min-h-[44px] items-center gap-3 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground transition-colors duration-500 hover:text-brass"
+          className="inline-flex min-h-[44px] items-center gap-3 font-sans text-[0.7rem] font-bold uppercase tracking-[0.22em] text-muted-foreground transition duration-300 hover:text-brass"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           All work
@@ -62,28 +62,28 @@ export default async function PortfolioDetailPage({
 
           <div className="rise lg:col-span-7">
             <p className="eyebrow">{category}</p>
-            <h1 className="mt-6 font-serif text-h1">{title}</h1>
-            <p className="mt-7 max-w-2xl font-reading text-xl italic leading-relaxed text-foreground/85">
+            <h1 className="mt-6 font-display text-h1 font-bold uppercase tracking-tight">{title}</h1>
+            <p className="mt-7 max-w-2xl text-xl leading-relaxed text-foreground/85">
               {summary}
             </p>
-            <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-6 border-y border-border py-7">
+            <dl className="glass-light clip-tag mt-10 grid max-w-2xl grid-cols-2 gap-6 p-7 shadow-card">
               <div>
-                <dt className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">Category</dt>
-                <dd className="mt-2 font-serif text-xl">{category}</dd>
+                <dt className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">Category</dt>
+                <dd className="mt-2 font-display font-bold uppercase tracking-tight text-xl">{category}</dd>
               </div>
               <div>
-                <dt className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">Client</dt>
-                <dd className="mt-2 font-serif text-xl">{client}</dd>
+                <dt className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">Client</dt>
+                <dd className="mt-2 font-display font-bold uppercase tracking-tight text-xl">{client}</dd>
               </div>
             </dl>
 
-            <p className="mt-8 max-w-2xl font-reading italic leading-relaxed text-muted-foreground">
+            <p className="mt-8 max-w-2xl font-medium leading-relaxed text-muted-foreground">
               Final artwork and the full case study will be published here once
               supplied and approved.
             </p>
 
             <div className="mt-10">
-              <Link href="/contact" className="btn btn-ink">
+              <Link href="/contact" className="btn btn-primary">
                 Enquire about similar work
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
@@ -93,17 +93,17 @@ export default async function PortfolioDetailPage({
 
         {/* Related Portfolio Projects */}
         {relatedWorks.length > 0 && (
-          <section className="mt-28 border-t border-border pt-16">
+          <section className="mt-28">
             <p className="eyebrow">Continue</p>
-            <h2 className="mt-5 font-serif text-h2">Related work</h2>
-            <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 className="mt-5 font-display font-bold uppercase tracking-tight text-h2">Related work</h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedWorks.map((w, i) => (
                 <Link key={w.slug} href={`/portfolio/${w.slug}`} className="group block">
-                  <div className="transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
+                  <div className="lift">
                     <WorkPlate title={w.title} category={w.category} client={w.client} index={i + 1} />
                   </div>
-                  <p className="mt-5 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">{w.category}</p>
-                  <h3 className="mt-2 font-serif text-2xl leading-tight transition-colors duration-500 group-hover:text-brass">
+                  <p className="mt-5 font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">{w.category}</p>
+                  <h3 className="mt-2 font-display font-bold uppercase tracking-tight text-2xl leading-tight transition duration-300 group-hover:text-brass">
                     {w.title}
                   </h3>
                 </Link>
