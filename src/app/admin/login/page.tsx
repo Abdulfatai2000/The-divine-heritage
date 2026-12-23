@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Lock, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export default function AdminLoginPage() {
@@ -15,8 +15,7 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const fieldClass =
-    'w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold';
+  const fieldClass = 'field-input';
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -47,89 +46,102 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 py-24">
-      <div className="text-center sm:text-left">
-        <p className="eyebrow">Executive Console</p>
-        <h1 className="mt-2 font-serif text-4xl text-primary font-normal">
-          Admin <em className="text-gold italic">Sign in</em>
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          Internal back-office and publication management for {SITE_CONFIG.name}.
-        </p>
-      </div>
-
-      <div className="mt-6 flex items-center gap-2 rounded border border-gold/40 bg-gold/10 p-3.5 text-xs text-gold">
-        <Sparkles className="h-4 w-4 shrink-0 text-gold" />
-        <span>
-          <strong>Preview Mode Active:</strong> Backend auth bypassed. Any values entered below will immediately grant access.
-        </span>
-      </div>
-
-      <form
-        onSubmit={handleSubmit}
-        className="mt-6 space-y-5 rounded border border-border bg-card p-8 shadow-sm"
-      >
-        <div className="space-y-2">
-          <label
-            htmlFor="admin-email"
-            className="block text-xs font-mono uppercase tracking-wider text-muted-foreground"
-          >
-            Email Address
-          </label>
-          <input
-            id="admin-email"
-            type="text"
-            placeholder="admin@thedivineheritage.com (or any value)"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={fieldClass}
-            autoComplete="email"
-          />
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <section className="grain relative hidden overflow-hidden lg:block" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/general/heritage-study-bg.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25" />
+        <div className="relative z-[2] flex h-full flex-col justify-between p-12">
+          <span className="flex h-14 w-14 items-center justify-center border border-gold/70 font-serif text-2xl italic text-gold-soft">
+            DH
+          </span>
+          <div>
+            <p className="eyebrow">The office</p>
+            <p className="mt-5 max-w-md font-serif text-5xl leading-tight">
+              The Divine <em className="font-normal italic text-gold-soft">Heritage</em>
+            </p>
+            <p className="mt-4 max-w-md font-reading text-lg italic leading-relaxed text-ink-foreground/75">
+              Books, programmes and writing — tended from one quiet desk.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div className="space-y-2">
-          <label
-            htmlFor="admin-password"
-            className="block text-xs font-mono uppercase tracking-wider text-muted-foreground"
-          >
-            Access Password
-          </label>
-          <input
-            id="admin-password"
-            type="text"
-            placeholder="Enter any password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={fieldClass}
-            autoComplete="current-password"
-          />
+      <section className="grain grain-light relative flex items-center overflow-hidden bg-background text-foreground">
+        <div className="relative z-[2] mx-auto w-full max-w-md px-6 py-16 sm:px-10">
+          <div aria-hidden="true" className="mb-8 flex h-14 w-14 items-center justify-center border border-gold font-serif text-2xl italic text-brass lg:hidden">
+            DH
+          </div>
+          <p className="eyebrow">Admin portal</p>
+          <h1 className="mt-5 font-serif text-5xl leading-tight">
+            Sign <em className="font-normal italic text-brass">in</em>
+          </h1>
+          <p className="mt-4 font-reading italic leading-relaxed text-muted-foreground">
+            Internal administration for {SITE_CONFIG.name}.
+          </p>
+
+          <div className="mt-8 border-l-2 border-gold bg-gold/10 p-5 text-sm leading-relaxed">
+            <strong className="font-serif text-base">Preview mode.</strong>{' '}
+            Backend authentication is not connected yet, so any values entered
+            below will open the dashboard. Do not rely on this as security.
+          </div>
+
+          <form onSubmit={handleSubmit} className="mt-9 space-y-6">
+            <div>
+              <label htmlFor="admin-email" className="field-label">Email address</label>
+              <input
+                id="admin-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="admin-password" className="field-label">Password</label>
+              <input
+                id="admin-password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className={fieldClass}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="btn btn-ink w-full disabled:opacity-60"
+            >
+              {isLoading ? 'Opening the office…' : 'Enter dashboard'}
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            </button>
+          </form>
+
+          <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+            <Link
+              href="/admin/forgot-password"
+              className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors duration-500 hover:text-brass"
+            >
+              Forgot password
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors duration-500 hover:text-brass"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              Back to site
+            </Link>
+          </div>
         </div>
-
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-muted-foreground">Bypass Enabled</span>
-          <span className="font-mono text-xs text-gold">Preview Access</span>
-        </div>
-
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="flex w-full items-center justify-center gap-2 rounded-none bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors"
-        >
-          <Lock className="h-4 w-4 text-gold" />
-          {isLoading ? 'Accessing Dashboard…' : 'Enter Admin Dashboard'}
-          <ArrowRight className="h-4 w-4 text-gold" />
-        </button>
-      </form>
-
-      <div className="mt-8 text-center">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-gold transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Return to Public Platform
-        </Link>
-      </div>
+      </section>
     </div>
   );
 }

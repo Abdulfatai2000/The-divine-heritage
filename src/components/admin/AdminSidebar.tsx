@@ -121,23 +121,26 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
   };
 
   return (
-    <aside className="w-64 border-r border-heritage-navy-800 bg-[#0B1321] text-heritage-cream flex flex-col min-h-screen shrink-0 select-none">
+    <aside className="grain relative flex min-h-screen w-64 shrink-0 select-none flex-col border-r border-gold/25 bg-ink text-ink-foreground">
       {/* Brand Header */}
-      <div className="p-5 border-b border-heritage-navy-800/80 bg-[#080E1A]">
-        <Link href="/admin/dashboard" className="block group">
-          <div className="flex items-center justify-between">
-            <span className="font-sans text-sm font-bold tracking-wider text-white uppercase group-hover:text-gold transition-colors">
-              The Divine <span className="text-gold italic">Heritage</span>
+      <div className="relative z-[2] border-b border-ink-foreground/15 p-6">
+        <Link href="/admin/dashboard" className="group flex items-center gap-4">
+          <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center border border-gold/70 font-serif text-lg italic text-gold-soft">
+            DH
+          </span>
+          <span>
+            <span className="block font-serif text-xl leading-tight transition-colors duration-500 group-hover:text-gold-soft">
+              The Divine <em className="font-normal italic text-gold-soft">Heritage</em>
             </span>
-          </div>
-          <span className="block text-xs tracking-widest text-gold uppercase font-mono mt-1">
-            Executive Portal
+            <span className="mt-1 block font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-gold">
+              Admin portal
+            </span>
           </span>
         </Link>
       </div>
 
       {/* Navigation Groups */}
-      <nav className="flex-1 p-3 space-y-4 overflow-y-auto" aria-label="Admin Navigation">
+      <nav className="relative z-[2] flex-1 space-y-5 overflow-y-auto p-4" aria-label="Admin navigation">
         {SECTIONS.map((section) => {
           // Filter items based on user role
           const allowedItems = section.items.filter((item) => {
@@ -154,7 +157,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
               <button
                 type="button"
                 onClick={() => toggleSection(section.title)}
-                className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors"
+                className="flex w-full items-center justify-between px-3 py-2 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-ink-foreground/50 transition-colors duration-500 hover:text-gold-soft"
               >
                 <span>{section.title}</span>
                 {isCollapsed ? (
@@ -177,18 +180,18 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
                         key={item.href}
                         href={item.href}
                         className={cn(
-                          'flex items-center justify-between px-3 py-2 text-xs font-medium rounded-sm transition-all',
+                          'flex items-center justify-between border-l-2 px-3 py-2.5 text-[0.82rem] transition-colors duration-500',
                           isActive
-                            ? 'bg-gold/15 text-gold border-l-2 border-gold font-semibold pl-2.5'
-                            : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                            ? 'border-gold bg-gold/12 font-semibold text-gold-soft'
+                            : 'border-transparent text-ink-foreground/72 hover:bg-ink-foreground/5 hover:text-ink-foreground'
                         )}
                       >
                         <div className="flex items-center gap-2.5 truncate">
-                          <Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-gold' : 'text-neutral-400')} />
+                          <Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-gold' : 'text-ink-foreground/45')} strokeWidth={1.5} aria-hidden="true" />
                           <span className="truncate">{item.label}</span>
                         </div>
                         {item.badge && (
-                          <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
+                          <span className="border border-gold/40 px-1.5 py-0.5 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-gold-soft">
                             {item.badge}
                           </span>
                         )}
@@ -203,18 +206,18 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
       </nav>
 
       {/* User Session & Public Link Footer */}
-      <div className="p-4 border-t border-heritage-navy-800/80 space-y-3 bg-[#080E1A]">
+      <div className="relative z-[2] space-y-4 border-t border-ink-foreground/15 p-5">
         {user ? (
-          <div className="px-3 py-2 rounded bg-white/5 border border-white/10 text-xs">
-            <p className="font-medium text-white truncate">{user.fullName}</p>
-            <p className="font-mono text-xs text-gold truncate mt-0.5">
+          <div className="border border-ink-foreground/15 px-4 py-3 text-sm">
+            <p className="truncate font-serif text-base">{user.fullName}</p>
+            <p className="mt-0.5 truncate font-sans text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold">
               {ROLE_LABELS[user.role] || user.role}
             </p>
           </div>
         ) : (
-          <div className="px-3 py-2 rounded bg-white/5 border border-white/10 text-xs">
-            <p className="font-medium text-white truncate">Administrator Session</p>
-            <p className="font-mono text-xs text-gold truncate mt-0.5">Preview Mode</p>
+          <div className="border border-ink-foreground/15 px-4 py-3 text-sm">
+            <p className="truncate font-serif text-base">Administrator Session</p>
+            <p className="mt-0.5 truncate font-sans text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold">Preview Mode</p>
           </div>
         )}
 
@@ -222,16 +225,16 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-gold transition-colors text-xs"
+            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink-foreground/60 transition-colors duration-500 hover:text-gold-soft"
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            Live Website
+            View site
           </Link>
 
           <form action="/api/v1/admin/auth/logout" method="POST">
             <button
               type="submit"
-              className="inline-flex items-center gap-1 text-neutral-400 hover:text-destructive transition-colors text-xs"
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink-foreground/60 transition-colors duration-500 hover:text-destructive"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out

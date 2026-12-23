@@ -5,8 +5,8 @@ import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { AdminTopNav } from '@/components/admin/AdminTopNav';
 
 export const metadata = {
-  title: 'Admin Back-Office | The Divine Heritage',
-  description: 'Executive management portal and operations console for The Divine Heritage.',
+  title: 'Admin — The Divine Heritage',
+  description: 'Administration for The Divine Heritage.',
 };
 
 export default async function AdminLayout({
@@ -25,7 +25,7 @@ export default async function AdminLayout({
   // Authentication entry routes render without sidebar/topnav chrome
   if (isAuthEntryRoute) {
     return (
-      <div className="min-h-screen bg-heritage-navy-950 text-heritage-cream flex flex-col justify-center">
+      <div className="min-h-screen bg-ink text-ink-foreground">
         {children}
       </div>
     );
@@ -39,7 +39,7 @@ export default async function AdminLayout({
       <AdminSidebar user={user} />
       <div className="flex-1 flex flex-col overflow-x-hidden min-w-0">
         <AdminTopNav user={user} isDbConnected={isDbConnected} />
-        <main className="flex-1 p-6 sm:p-8 overflow-y-auto">{children}</main>
+        <main className="grain grain-light relative flex-1 overflow-y-auto bg-background p-6 sm:p-10"><div className="relative z-[2]">{children}</div></main>
       </div>
     </div>
   );

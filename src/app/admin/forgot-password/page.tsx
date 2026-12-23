@@ -47,21 +47,21 @@ export default function AdminForgotPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 sm:p-6 bg-heritage-navy-950">
-      <div className="w-full max-w-md space-y-6">
+    <div className="grain relative flex min-h-screen items-center justify-center overflow-hidden bg-ink p-4 text-ink-foreground sm:p-6">
+      <div className="relative z-[2] w-full max-w-md space-y-8">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <Link href="/" className="inline-block">
-            <span className="font-serif text-xl sm:text-2xl font-bold tracking-brand text-white uppercase">
+            <span className="font-serif text-3xl">
               {SITE_CONFIG.name}
             </span>
           </Link>
-          <p className="text-xs font-sans tracking-widest text-heritage-gold-400 uppercase font-semibold">
+          <p className="eyebrow">
             Administrative Recovery
           </p>
         </div>
 
-        <Card className="border-heritage-navy-800 bg-card shadow-elevated">
+        <Card className="border-gold/35">
           <CardHeader className="text-center pb-4">
             <CardTitle className="text-xl sm:text-2xl font-serif">Reset Access Key</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
@@ -77,8 +77,8 @@ export default function AdminForgotPasswordPage() {
                 </Alert>
 
                 {debugToken && (
-                  <div className="rounded border border-heritage-gold-500/30 bg-heritage-gold-500/10 p-3 text-xs">
-                    <p className="font-semibold text-heritage-gold-400">Development Inspection Token:</p>
+                  <div className="border-l-2 border border-gold/50 bg-gold/10 p-3 text-xs">
+                    <p className="font-semibold text-brass">Development Inspection Token:</p>
                     <p className="mt-1 font-mono break-all text-xs text-muted-foreground">
                       {debugToken}
                     </p>

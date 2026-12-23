@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { LogOut, UserCheck } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { AdminUser, ROLE_LABELS } from '@/features/authentication';
 
@@ -25,40 +25,39 @@ export function AdminTopNav({ user, isDbConnected }: AdminTopNavProps) {
   }
 
   return (
-    <header className="h-16 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-6 sm:px-8">
+    <header className="flex min-h-[72px] items-center justify-between gap-4 border-b border-border bg-card px-6 py-3 sm:px-8">
       <div className="flex items-center gap-3">
-        <span className="font-sans text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          Administrative Console
+        <span className="font-serif text-xl">
+          The <em className="font-normal italic text-brass">office</em>
         </span>
         <Badge
           variant={isDbConnected ? 'success' : 'warning'}
-          className="text-xs uppercase font-mono"
+          
         >
-          {isDbConnected ? 'Neon DB Online' : 'Local Fallback'}
+          {isDbConnected ? 'Database connected' : 'Preview data'}
         </Badge>
       </div>
 
       <div className="flex items-center gap-4">
         {user ? (
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs">
-              <UserCheck className="h-3.5 w-3.5 text-primary" />
-              <span className="font-medium text-foreground">{user.fullName}</span>
-              <span className="text-xs text-muted-foreground font-mono">
-                ({ROLE_LABELS[user.role] || user.role})
-              </span>
+            <div className="hidden text-right sm:block">
+              <p className="font-serif text-base leading-tight">{user.fullName}</p>
+              <p className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-brass">
+                {ROLE_LABELS[user.role] || user.role}
+              </p>
             </div>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded border border-border px-2.5 py-1 text-xs text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-border px-4 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors duration-500 hover:border-destructive/40 hover:text-destructive"
               title="Sign Out of Administrator Session"
             >
               <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Logout</span>
+              <span>Sign out</span>
             </button>
           </div>
         ) : (
-          <span className="text-xs text-muted-foreground font-mono">Session Inactive</span>
+          <span className="font-reading italic text-muted-foreground">Not signed in</span>
         )}
       </div>
     </header>

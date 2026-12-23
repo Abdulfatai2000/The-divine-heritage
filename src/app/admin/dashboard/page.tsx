@@ -32,7 +32,7 @@ import {
 import { naira } from '@/data/catalog';
 
 export const metadata = {
-  title: 'Executive Dashboard | The Divine Heritage',
+  title: 'Dashboard — The Divine Heritage',
 };
 
 export default async function AdminDashboardPage() {
@@ -47,14 +47,14 @@ export default async function AdminDashboardPage() {
   const recentEnquiries = (await EnquiryRepository.getAll()).slice(0, 4);
 
   return (
-    <div className="space-y-8 max-w-7xl">
+    <div className="mx-auto max-w-7xl space-y-10">
       {/* Welcome Banner */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div>
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
-            Executive Operations Center
+            The office · Overview
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
             Welcome, {user?.fullName || 'Administrator'}
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -100,36 +100,36 @@ export default async function AdminDashboardPage() {
 
       {/* Primary KPI Metrics */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+        <Card className="transition-colors duration-500 hover:border-gold/60">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Settled Revenue
             </span>
-            <span className="p-2 rounded bg-primary/10 text-primary">
+            <span className="border border-gold/40 p-2.5 text-brass">
               <ShoppingBag className="h-4 w-4" />
             </span>
           </CardHeader>
           <CardContent className="space-y-1">
-            <div className="text-2xl font-bold font-serif text-primary">
+            <div className="font-serif text-3xl tabular-nums">
               {naira(metrics.totalRevenue)}
             </div>
             <p className="text-xs text-muted-foreground">
-              From verified Paystack transactions
+              Recorded revenue (preview data until payments are connected)
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+        <Card className="transition-colors duration-500 hover:border-gold/60">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Total Orders
             </span>
-            <span className="p-2 rounded bg-blue-500/10 text-blue-400">
+            <span className="border border-gold/40 p-2.5 text-brass">
               <Package className="h-4 w-4" />
             </span>
           </CardHeader>
           <CardContent className="space-y-1">
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="font-serif text-3xl tabular-nums">
               {metrics.totalOrders}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -138,38 +138,38 @@ export default async function AdminDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+        <Card className="transition-colors duration-500 hover:border-gold/60">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Active Patrons
+              Customers
             </span>
-            <span className="p-2 rounded bg-emerald-500/10 text-emerald-400">
+            <span className="border border-gold/40 p-2.5 text-brass">
               <Users className="h-4 w-4" />
             </span>
           </CardHeader>
           <CardContent className="space-y-1">
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="font-serif text-3xl tabular-nums">
               {metrics.totalCustomers}
             </div>
             <p className="text-xs text-muted-foreground">
-              Registered customers & purchasers
+              Customers on record
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border border-border/80 bg-card hover:border-primary/40 transition-colors">
+        <Card className="transition-colors duration-500 hover:border-gold/60">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              System Core
+              System
             </span>
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="h-2 w-2 bg-gold" aria-hidden="true" />
           </CardHeader>
           <CardContent className="space-y-1">
-            <div className="text-2xl font-bold font-serif text-emerald-500">
-              Healthy
+            <div className="font-serif text-3xl">
+              {dbHealth.configured ? 'Connected' : 'Preview'}
             </div>
             <p className="text-xs text-muted-foreground">
-              {dbHealth.configured ? 'Neon PostgreSQL connected' : 'Local preview engine active'}
+              {dbHealth.configured ? 'Database connected' : 'Showing preview data — database not connected'}
             </p>
           </CardContent>
         </Card>
@@ -181,8 +181,8 @@ export default async function AdminDashboardPage() {
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-semibold text-foreground">Recent Customer Orders</h2>
-              <p className="text-xs text-muted-foreground">Real-time store transactions and fulfilment statuses</p>
+              <h2 className="font-serif text-2xl">Recent Customer Orders</h2>
+              <p className="text-xs text-muted-foreground">Latest orders and fulfilment status</p>
             </div>
             <Link href="/admin/orders">
               <Button variant="ghost" size="sm" className="gap-1 text-primary hover:text-primary/80">
@@ -249,13 +249,13 @@ export default async function AdminDashboardPage() {
         {/* Low Stock Alerts & Quick Feed (1 col) */}
         <div className="space-y-4">
           <div>
-            <h2 className="font-serif text-lg font-semibold text-foreground">Inventory Alerts</h2>
+            <h2 className="font-serif text-2xl">Inventory Alerts</h2>
             <p className="text-xs text-muted-foreground">Publications requiring restock attention</p>
           </div>
 
           <Card className="border border-border/80 p-4 space-y-3">
             {lowStockProducts.length === 0 ? (
-              <div className="flex items-center gap-2 text-emerald-500 text-xs py-4">
+              <div className="flex items-center gap-2 py-4 font-reading italic text-muted-foreground">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>All publication stock levels are optimal.</span>
               </div>
@@ -263,14 +263,14 @@ export default async function AdminDashboardPage() {
               lowStockProducts.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between p-2.5 rounded border border-border/60 bg-muted/20"
+                  className="flex items-center justify-between border border-border bg-background/60 p-3.5"
                 >
                   <div className="space-y-0.5">
                     <p className="text-xs font-semibold text-foreground">{p.title}</p>
                     <p className="text-xs text-muted-foreground">SKU: {p.sku}</p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-amber-500">
+                    <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brass">
                       <AlertTriangle className="h-3 w-3" />
                       {p.stockCount} left
                     </span>
