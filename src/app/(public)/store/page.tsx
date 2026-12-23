@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { books, naira } from '@/data/catalog';
-import { BookCover } from '@/components/site/BookCover';
+import { BookCard } from '@/components/site/BookCard';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Container } from '@/components/ui/Container';
 import { cn } from '@/lib/utils';
@@ -26,21 +26,21 @@ export default function StorePage() {
       : books.filter((b) => b.category === activeCategory);
 
   return (
-    <div className="font-sans">
+    <div>
       <PageHeader
         eyebrow="Store & Resources"
         title={
           <>
-            The <em className="text-gold italic font-serif">catalogue</em>
+            The <em className="font-normal italic text-gold-soft">catalogue</em>
           </>
         }
-        intro="Official store destination for published volumes, study guides, and digital resources by Mr Emmanuel."
+        intro="Published volumes and resources by Mr Emmanuel — the working catalogue, being finalised."
       />
 
-      <div className="section bg-background">
-        <Container size="wide">
+      <section className="grain grain-light relative overflow-hidden bg-background">
+        <Container size="wide" className="relative z-[2] py-16 md:py-24">
           {/* Category Filters */}
-          <div className="flex flex-wrap gap-2.5" aria-label="Store category filters">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Store category filters">
             {STORE_TABS.map((tab) => {
               const isSelected = activeCategory === tab.id;
               return (
@@ -48,11 +48,12 @@ export default function StorePage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveCategory(tab.id)}
+                  aria-pressed={isSelected}
                   className={cn(
-                    'min-h-[44px] rounded border px-5 py-2 text-btn uppercase tracking-[0.08em] font-semibold transition-all cursor-pointer select-none',
+                    'filter-tab',
                     isSelected
-                      ? 'border-primary bg-primary text-primary-foreground shadow-sm'
-                      : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                   )}
                 >
                   {tab.label}
@@ -62,24 +63,25 @@ export default function StorePage() {
           </div>
 
           {/* Product Catalogue Grid */}
-          <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-3 lg:grid-cols-4">
-            {filteredBooks.map((item, index) => (
-              <Link key={item.slug} href={`/books/${item.slug}`} className="group block">
-                <BookCover src={item.cover} alt={item.title} className="aspect-book" floatIndex={index} />
-                <p className="eyebrow mt-5">
-                  {item.category} &bull; {item.format}
-                </p>
-                <h2 className="mt-2 font-serif text-h3 text-primary transition-colors group-hover:text-brass line-clamp-2">
-                  {item.title}
-                </h2>
-                <p className="price mt-1.5 text-sm font-sans font-semibold text-foreground lining-nums tabular-nums">
-                  {naira(item.price)}
-                </p>
-              </Link>
+          <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-16 sm:gap-x-10 md:grid-cols-3 lg:grid-cols-4">
+            {filteredBooks.map((item, i) => (
+              <ScrollReveal key={item.slug} delayMs={(i % 4) * 100} distance={24}>
+                <BookCard slug={item.slug} title={item.title} subtitle={item.subtitle} category={item.category} format={item.format} year={item.year} priceLabel={naira(item.price)} index={i} />
+              </ScrollReveal>
             ))}
           </div>
+          {filteredBooks.length === 0 && (
+            <p className="mt-14 border-y border-border py-14 text-center font-reading text-lg italic text-muted-foreground">
+              Nothing in this category yet.
+            </p>
+          )}
+          <p className="mt-16 max-w-2xl border-t border-border pt-7 font-reading italic leading-relaxed text-muted-foreground">
+            The catalogue is being finalised with Mr Emmanuel. Titles, covers
+            and prices shown here are the current working selection and may
+            change before the store opens in earnest.
+          </p>
         </Container>
-      </div>
+      </section>
     </div>
   );
 }
