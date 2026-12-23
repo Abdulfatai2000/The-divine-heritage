@@ -1,130 +1,108 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Container } from '@/components/ui/Container';
-import { Award, BookOpen, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 export const metadata = {
-  title: 'Honours & Milestones — The Divine Heritage',
-  description: 'Verified recognitions, academic citations, and leadership milestones of Mr Emmanuel.',
+  title: 'Milestones — The Divine Heritage',
+  description: 'The milestones and record of Mr Emmanuel, being prepared for publication.',
 };
 
-const MILESTONES = [
+const ENTRIES = [
   {
-    category: 'Publication & Intellectual Work',
-    year: '2024',
-    title: 'Release of "The Final Year Chronicles"',
-    issuer: 'The Divine Heritage Publishing',
+    category: 'Publication',
+    status: 'In preparation',
+    title: 'The books',
     summary:
-      'The seminal work documenting the emotional, academic, and spiritual navigation of final-year undergraduate studies, authored to mentor emerging African scholars.',
-    icon: BookOpen,
+      'Mr Emmanuel’s published titles and their publication history will be recorded here once the final catalogue is confirmed.',
   },
   {
-    category: 'Leadership & Public Service',
-    year: 'Ongoing',
-    title: 'Founder & Stewarding Director',
-    issuer: 'The Divine Heritage Initiative',
+    category: 'Programmes',
+    status: 'In preparation',
+    title: 'Formation & mentorship',
     summary:
-      'Guiding a multi-faceted platform spanning intellectual writing, ethical leadership development, and high-impact digital solutions across university and community ecosystems.',
-    icon: ShieldCheck,
+      'Cohorts, masterclasses and teaching engagements will be chronicled here as each programme is confirmed and completed.',
   },
   {
-    category: 'Academic & Creative Scholarship',
-    year: 'Archive',
-    title: 'Verified Scholarly & Creative Citations',
-    issuer: 'Academic & Ministry Registries',
+    category: 'Recognition',
+    status: 'Awaiting documentation',
+    title: 'Honours & citations',
     summary:
-      'Documented papers, keynote addresses, and creative direction portfolios reflecting sustained dedication to excellence, character, and purposeful advancement.',
-    icon: Award,
+      'Any honours, appointments or citations will be published only with supporting documentation supplied by Mr Emmanuel.',
   },
-];
+] as const;
 
 export default function AchievementsPage() {
   return (
-    <div className="font-sans">
+    <div>
       <PageHeader
-        eyebrow="Honours & Milestones"
+        eyebrow="Milestones"
         title={
           <>
-            The <em className="text-gold italic font-serif">record</em>
+            The <em className="font-normal italic text-gold-soft">record</em>
           </>
         }
-        description="A chronicle of verified appointments, authorship milestones, and institutional citations marking the trajectory of Mr Emmanuel."
+        intro="A chronicle in preparation — to be completed from Mr Emmanuel’s own documents, and published only once verified."
       />
 
-      <div className="section bg-background">
-        <Container size="wide">
-          {/* Milestone Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {MILESTONES.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={index}
-                  className="group relative flex flex-col justify-between rounded border-t-2 border-gold border-x border-b border-border bg-card p-8 transition-all duration-200 hover:shadow-card"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground mb-4">
-                      <span className="tracking-wider uppercase font-semibold">{item.category}</span>
-                      <span className="rounded bg-secondary/80 px-2.5 py-0.5 text-xs text-brass font-semibold lining-nums tabular-nums">
-                        {item.year}
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif text-h3 text-primary group-hover:text-brass transition-colors">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-brass">{item.issuer}</p>
-
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                      {item.summary}
+      <section className="grain grain-light relative overflow-hidden bg-background">
+        <Container size="wide" className="relative z-[2] py-20 md:py-28">
+          <div className="border-t border-border">
+            {ENTRIES.map((item, i) => (
+              <ScrollReveal key={item.title} delayMs={i * 110} distance={20}>
+                <article className="grid gap-4 border-b border-border py-10 md:grid-cols-12 md:items-baseline md:gap-6">
+                  <span className="font-serif text-lg italic text-brass md:col-span-1">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className="md:col-span-5">
+                    <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-brass">
+                      {item.category}
                     </p>
+                    <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
+                      {item.title}
+                    </h2>
                   </div>
-
-                  <div className="mt-8 pt-4 border-t border-border/50 flex items-center gap-2 text-xs text-muted-foreground">
-                    <Icon className="h-4 w-4 text-brass" strokeWidth={1.5} />
-                    <span>Documented Heritage Record</span>
-                  </div>
+                  <p className="font-reading leading-relaxed text-muted-foreground md:col-span-4">
+                    {item.summary}
+                  </p>
+                  <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground md:col-span-2 md:text-right">
+                    {item.status}
+                  </p>
                 </article>
-              );
-            })}
+              </ScrollReveal>
+            ))}
           </div>
 
-          {/* Heritage Principle & Inquiries */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center rounded border border-border/70 bg-card p-8 md:p-12 shadow-subtle">
-            <div>
-              <span className="eyebrow flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-brass" strokeWidth={1.5} />
-                Standard of Authenticity
-              </span>
-              <h3 className="font-serif text-h2 text-primary mt-2">
-                Every milestone is verified and publicly accountable.
-              </h3>
-              <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                In accordance with The Divine Heritage charter, we never manufacture accolades,
-                simulated awards, or fictional achievements. Every entry is subject to verified documentation
-                and institutional validation.
-              </p>
+          <ScrollReveal distance={24}>
+            <div className="ink-panel grain relative mt-16 overflow-hidden p-8 sm:p-12">
+              <div className="relative z-[2] grid items-center gap-8 md:grid-cols-12">
+                <div className="md:col-span-8">
+                  <p className="eyebrow">Standard of authenticity</p>
+                  <h2 className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">
+                    Nothing here is invented, and nothing is claimed before it
+                    can be shown.
+                  </h2>
+                  <p className="mt-4 max-w-xl leading-relaxed text-ink-foreground/72">
+                    The Divine Heritage does not manufacture accolades. Each entry
+                    on this page will be added from verified documentation, in
+                    its proper season.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-4 md:col-span-4 md:justify-end">
+                  <Link href="/books" className="btn btn-gold">
+                    Explore publications
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                  <Link href="/contact" className="btn btn-line text-ink-foreground">
+                    Enquire
+                  </Link>
+                </div>
+              </div>
             </div>
-
-            <div className="flex flex-col sm:flex-row md:justify-end gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-primary px-6 py-2.5 text-btn font-semibold text-primary-foreground uppercase tracking-[0.08em] shadow-sm transition-all hover:bg-primary-hover"
-              >
-                <span>Institutional Inquiries</span>
-                <ArrowRight className="h-4 w-4 text-gold" strokeWidth={1.5} />
-              </Link>
-              <Link
-                href="/books"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-border bg-background px-6 py-2.5 text-btn font-semibold text-foreground uppercase tracking-[0.08em] transition-colors hover:border-gold"
-              >
-                Explore Publications
-              </Link>
-            </div>
-          </div>
+          </ScrollReveal>
         </Container>
-      </div>
+      </section>
     </div>
   );
 }
