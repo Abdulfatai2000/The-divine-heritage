@@ -7,30 +7,30 @@
  */
 
 export const colors = {
-  // Monochromatic Core & Web UI Palette (#0093b1)
+  // Premium editorial palette: ink, warm ivory, antique gold (#b08d4f)
   monochrome: {
-    base: '#0093b1',
-    background: '#f2fafc',
-    card: '#e1f3f7',
-    border: '#b3dfe8',
-    secondaryText: '#1a535e',
+    base: '#b08d4f',
+    background: '#f4efe4',
+    card: '#ece4d2',
+    border: '#d8cdb4',
+    secondaryText: '#665c4b',
     tints: {
-      20: '#33a9c1',
-      40: '#66bed0',
-      60: '#99d4e0',
-      80: '#cce9ef',
+      20: '#c6a15b',
+      40: '#d8c08a',
+      60: '#e3cf9d',
+      80: '#efe6d0',
     },
     shades: {
-      20: '#00768e',
-      40: '#00586a',
-      60: '#003b47',
-      80: '#001d23',
+      20: '#8a6d35',
+      40: '#5c4a26',
+      60: '#2b2418',
+      80: '#0d0f12',
     },
     tones: {
-      20: '#1a8fa7',
-      40: '#338b9d',
-      60: '#4d8894',
-      80: '#66848a',
+      20: '#a07f45',
+      40: '#8a7350',
+      60: '#77664c',
+      80: '#665c4b',
     },
   },
   // Brand Palette
@@ -101,13 +101,13 @@ export const colors = {
 export const typography = {
   fonts: {
     sans: 'var(--font-sans), Inter, system-ui, sans-serif', // Inter: UI controls, body text, forms, buttons
-    serif: 'var(--font-serif), "Playfair Display", Georgia, serif', // Playfair Display: Headings, pull-quotes, prices
-    editorial: 'var(--font-editorial, var(--font-serif)), "Playfair Display", Georgia, serif',
+    serif: 'var(--font-serif), "Fraunces", Georgia, serif', // Fraunces: Headings, pull-quotes, prices
+    editorial: 'var(--font-editorial, var(--font-serif)), "Fraunces", Georgia, serif',
     reading: 'var(--font-reading), Lora, Georgia, serif', // Lora: Long-form article reading (/writing/[slug])
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
   },
   sizes: {
-    display: ['clamp(2.5rem, 5.5vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }], // Hero only, max 72px
+    display: ['clamp(3.1rem, 7.2vw, 6.4rem)', { lineHeight: '0.98', letterSpacing: '-0.028em' }], // Hero frontispiece
     h1: ['clamp(2.25rem, 4.5vw, 3.5rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }], // Page titles
     h2: ['clamp(1.875rem, 3.5vw, 2.75rem)', { lineHeight: '1.18', letterSpacing: '-0.015em' }], // Section titles
     h3: ['clamp(1.375rem, 2vw, 1.75rem)', { lineHeight: '1.25', letterSpacing: '-0.01em' }], // Card titles

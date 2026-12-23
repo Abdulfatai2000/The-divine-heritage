@@ -1,4 +1,4 @@
-import { Playfair_Display, Inter, Lora } from 'next/font/google';
+import { Fraunces, Inter, Lora } from 'next/font/google';
 
 /**
  * THE DIVINE HERITAGE — Central Font Configuration
@@ -8,7 +8,7 @@ import { Playfair_Display, Inter, Lora } from 'next/font/google';
  *
  * FONT ALTERNATIVES:
  * - Headings (--font-serif):
- *     * Current: Playfair Display (dignified, editorial, high-contrast serif).
+ *     * Current: Fraunces (warm, high-contrast editorial serif with old-style character).
  *     * Alternative 1: Fraunces (warm, softer, contemporary editorial).
  *     * Alternative 2: Lora (gentle, literary, balanced cadence).
  *     * Alternative 3: EB Garamond (classical, scholarly, timeless heritage).
@@ -20,9 +20,9 @@ import { Playfair_Display, Inter, Lora } from 'next/font/google';
  *     * Current: Lora (applied strictly to long-form reading on /writing/[slug] body).
  */
 
-export const fontSerif = Playfair_Display({
+export const fontSerif = Fraunces({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-serif',
