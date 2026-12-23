@@ -23,13 +23,13 @@ export default function BooksPage() {
         eyebrow="Publications"
         title={
           <>
-            The <em className="font-normal italic text-gold-soft">library</em>
+            The <span className="text-gradient">library</span>
           </>
         }
         intro="Books written to equip, encourage, and provoke thoughtful leadership across defining seasons."
       />
 
-      <section className="grain grain-light relative overflow-hidden bg-background">
+      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           {/* Category Filter Controls */}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Book categories">
@@ -44,7 +44,7 @@ export default function BooksPage() {
                   className={cn(
                     'filter-tab',
                     isSelected
-                      ? 'border-primary bg-primary text-primary-foreground'
+                      ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
                       : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                   )}
                 >
@@ -55,7 +55,7 @@ export default function BooksPage() {
           </div>
 
           {/* Books Grid */}
-          <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-16 sm:gap-x-10 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 gap-8 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {filteredBooks.map((b, i) => (
               <ScrollReveal key={b.slug} delayMs={(i % 4) * 100} distance={24}>
                 <BookCard slug={b.slug} title={b.title} subtitle={b.subtitle} category={b.category} format={b.format} year={b.year} priceLabel={naira(b.price)} index={i} />
@@ -63,11 +63,11 @@ export default function BooksPage() {
             ))}
           </div>
           {filteredBooks.length === 0 && (
-            <p className="mt-14 border-y border-border py-14 text-center font-reading text-lg italic text-muted-foreground">
+            <p className="clip-tag mt-14 border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground">
               No titles in this category yet.
             </p>
           )}
-          <p className="mt-16 max-w-2xl border-t border-border pt-7 font-reading italic leading-relaxed text-muted-foreground">
+          <p className="mt-16 max-w-2xl border-t border-border pt-7 font-medium leading-relaxed text-muted-foreground">
             The catalogue is being finalised with Mr Emmanuel. Titles, covers
             and prices shown here are the current working selection and may
             change before the store opens in earnest.
