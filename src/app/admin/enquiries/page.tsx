@@ -22,7 +22,7 @@ export default async function AdminEnquiriesPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Official Communications Desk
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Enquiries & Invitations Inbox
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -41,7 +41,7 @@ export default async function AdminEnquiriesPage() {
             <Inbox className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {enquiries.length}
             </div>
             <p className="text-xs text-muted-foreground">Logged communications</p>
@@ -56,7 +56,7 @@ export default async function AdminEnquiriesPage() {
             <Mail className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-amber-500">
+            <div className="text-2xl font-bold font-display font-bold text-amber-500">
               {newCount}
             </div>
             <p className="text-xs text-muted-foreground">Awaiting initial review</p>
@@ -71,7 +71,7 @@ export default async function AdminEnquiriesPage() {
             <Clock className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {inProgressCount}
             </div>
             <p className="text-xs text-muted-foreground">Active email threads</p>
@@ -86,7 +86,7 @@ export default async function AdminEnquiriesPage() {
             <CheckCircle className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-emerald-500">
+            <div className="text-2xl font-bold font-display font-bold text-emerald-500">
               {resolvedCount}
             </div>
             <p className="text-xs text-muted-foreground">Completed correspondence</p>

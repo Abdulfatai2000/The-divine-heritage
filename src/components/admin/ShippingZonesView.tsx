@@ -145,7 +145,7 @@ export function ShippingZonesView() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-serif font-bold text-2xl text-primary">
+                <span className="font-display font-bold font-bold text-2xl text-primary">
                   {z.rate === 0 ? 'FREE' : naira(z.rate)}
                 </span>
                 <span className="text-xs text-muted-foreground font-mono">

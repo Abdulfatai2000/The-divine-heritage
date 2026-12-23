@@ -21,7 +21,7 @@ export default async function AdminDiscountsPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Store Marketing & Promotions
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Discount Codes & Coupons
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -40,7 +40,7 @@ export default async function AdminDiscountsPage() {
             <Tag className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {discounts.length}
             </div>
             <p className="text-xs text-muted-foreground">Promo codes created</p>
@@ -55,7 +55,7 @@ export default async function AdminDiscountsPage() {
             <CheckCircle className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-emerald-500">
+            <div className="text-2xl font-bold font-display font-bold text-emerald-500">
               {activeCount}
             </div>
             <p className="text-xs text-muted-foreground">Currently valid at checkout</p>
@@ -70,7 +70,7 @@ export default async function AdminDiscountsPage() {
             <Percent className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {totalRedemptions}
             </div>
             <p className="text-xs text-muted-foreground">Checkout discount uses</p>
@@ -85,7 +85,7 @@ export default async function AdminDiscountsPage() {
             <Clock className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold font-serif text-foreground">
+            <div className="text-xl font-bold font-display font-bold text-foreground">
               Zero-Trust Server
             </div>
             <p className="text-xs text-muted-foreground">Evaluated strictly on backend</p>

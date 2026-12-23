@@ -41,7 +41,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
           </Link>
           <span className="text-border">|</span>
           <div>
-            <h1 className="font-serif text-xl font-bold text-foreground">
+            <h1 className="font-display font-bold text-xl font-bold text-foreground">
               {customer.name}
             </h1>
             <p className="text-xs text-muted-foreground">
@@ -65,7 +65,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Lifetime Spend
             </span>
-            <CardTitle className="text-2xl font-bold font-serif text-primary">
+            <CardTitle className="text-2xl font-bold font-display font-bold text-primary">
               {naira(customer.totalSpend)}
             </CardTitle>
           </CardHeader>
@@ -79,7 +79,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Total Placed Orders
             </span>
-            <CardTitle className="text-2xl font-bold font-serif text-foreground">
+            <CardTitle className="text-2xl font-bold font-display font-bold text-foreground">
               {customer.totalOrders}
             </CardTitle>
           </CardHeader>
@@ -93,7 +93,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Average Order Value
             </span>
-            <CardTitle className="text-2xl font-bold font-serif text-foreground">
+            <CardTitle className="text-2xl font-bold font-display font-bold text-foreground">
               {naira(avgOrderValue)}
             </CardTitle>
           </CardHeader>
@@ -184,7 +184,7 @@ export function CustomerProfileView({ customer, orders }: CustomerProfileViewPro
                           <td className="py-3 px-4 text-muted-foreground">
                             {ord.items.length} {ord.items.length === 1 ? 'item' : 'items'}
                           </td>
-                          <td className="py-3 px-4 font-serif font-bold text-primary">
+                          <td className="py-3 px-4 font-display font-bold font-bold text-primary">
                             {naira(ord.totalAmount)}
                           </td>
                           <td className="py-3 px-4">

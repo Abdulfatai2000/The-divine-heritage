@@ -15,7 +15,7 @@ export default async function AdminProgrammesPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-amber-500 uppercase">
             Internal Staging &bull; Not Public
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Mentorship Programmes & Curricula
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">

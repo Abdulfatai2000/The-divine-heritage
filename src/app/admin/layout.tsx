@@ -25,7 +25,7 @@ export default async function AdminLayout({
   // Authentication entry routes render without sidebar/topnav chrome
   if (isAuthEntryRoute) {
     return (
-      <div className="min-h-screen bg-ink text-ink-foreground">
+      <div className="aurora min-h-screen text-ink-foreground">
         {children}
       </div>
     );
@@ -39,7 +39,7 @@ export default async function AdminLayout({
       <AdminSidebar user={user} />
       <div className="flex-1 flex flex-col overflow-x-hidden min-w-0">
         <AdminTopNav user={user} isDbConnected={isDbConnected} />
-        <main className="grain grain-light relative flex-1 overflow-y-auto bg-background p-6 sm:p-10"><div className="relative z-[2]">{children}</div></main>
+        <main className="aurora-light grid-overlay grid-overlay-light relative flex-1 overflow-y-auto p-6 sm:p-10"><div className="relative z-[2]">{children}</div></main>
       </div>
     </div>
   );

@@ -47,45 +47,45 @@ export default function AdminLoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <section className="grain relative hidden overflow-hidden lg:block" aria-hidden="true">
+      <section className="aurora grid-overlay relative hidden overflow-hidden lg:block" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/general/heritage-study-bg.jpg"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-primary/35 to-transparent" />
         <div className="relative z-[2] flex h-full flex-col justify-between p-12">
-          <span className="flex h-14 w-14 items-center justify-center border border-gold/70 font-serif text-2xl italic text-gold-soft">
+          <span className="clip-tag flex h-14 w-14 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-lg font-bold tracking-[0.14em] text-white shadow-glow">
             DH
           </span>
           <div>
             <p className="eyebrow">The office</p>
-            <p className="mt-5 max-w-md font-serif text-5xl leading-tight">
-              The Divine <em className="font-normal italic text-gold-soft">Heritage</em>
+            <p className="mt-5 max-w-md font-display text-6xl font-bold uppercase leading-[0.95] tracking-tight">
+              The Divine <span className="text-gradient">Heritage</span>
             </p>
-            <p className="mt-4 max-w-md font-reading text-lg italic leading-relaxed text-ink-foreground/75">
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-foreground/75">
               Books, programmes and writing — tended from one quiet desk.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="grain grain-light relative flex items-center overflow-hidden bg-background text-foreground">
+      <section className="aurora-light grid-overlay grid-overlay-light relative flex items-center overflow-hidden text-foreground">
         <div className="relative z-[2] mx-auto w-full max-w-md px-6 py-16 sm:px-10">
-          <div aria-hidden="true" className="mb-8 flex h-14 w-14 items-center justify-center border border-gold font-serif text-2xl italic text-brass lg:hidden">
+          <div aria-hidden="true" className="clip-tag mb-8 flex h-14 w-14 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-lg font-bold tracking-[0.14em] text-white shadow-glow lg:hidden">
             DH
           </div>
           <p className="eyebrow">Admin portal</p>
-          <h1 className="mt-5 font-serif text-5xl leading-tight">
-            Sign <em className="font-normal italic text-brass">in</em>
+          <h1 className="mt-5 font-display text-6xl font-bold uppercase leading-[0.95] tracking-tight">
+            Sign <span className="text-gradient-dark">in</span>
           </h1>
-          <p className="mt-4 font-reading italic leading-relaxed text-muted-foreground">
+          <p className="mt-4 font-medium leading-relaxed text-muted-foreground">
             Internal administration for {SITE_CONFIG.name}.
           </p>
 
-          <div className="mt-8 border-l-2 border-gold bg-gold/10 p-5 text-sm leading-relaxed">
-            <strong className="font-serif text-base">Preview mode.</strong>{' '}
+          <div className="glass-light clip-tag mt-8 border-l-4 border-l-gold p-5 text-sm leading-relaxed shadow-card">
+            <strong className="font-display font-bold text-base">Preview mode.</strong>{' '}
             Backend authentication is not connected yet, so any values entered
             below will open the dashboard. Do not rely on this as security.
           </div>
@@ -118,7 +118,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="btn btn-ink w-full disabled:opacity-60"
+              className="btn btn-primary w-full disabled:opacity-60"
             >
               {isLoading ? 'Opening the office…' : 'Enter dashboard'}
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -128,13 +128,13 @@ export default function AdminLoginPage() {
           <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <Link
               href="/admin/forgot-password"
-              className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors duration-500 hover:text-brass"
+              className="font-sans text-[0.68rem] font-bold uppercase tracking-[0.18em] text-muted-foreground transition duration-300 hover:text-brass"
             >
               Forgot password
             </Link>
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors duration-500 hover:text-brass"
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-bold uppercase tracking-[0.18em] text-muted-foreground transition duration-300 hover:text-brass"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Back to site

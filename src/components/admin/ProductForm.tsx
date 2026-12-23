@@ -162,7 +162,7 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
             </Button>
           </Link>
           <span className="text-border">|</span>
-          <h1 className="font-serif text-xl font-bold text-foreground">
+          <h1 className="font-display font-bold text-xl font-bold text-foreground">
             {isEditing ? `Edit: ${initialData?.title}` : 'Create New Product'}
           </h1>
         </div>

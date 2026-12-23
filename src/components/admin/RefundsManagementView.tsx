@@ -214,7 +214,7 @@ export function RefundsManagementView() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Refund Claim Amount:</span>
-                  <span className="font-serif font-bold text-primary">
+                  <span className="font-display font-bold font-bold text-primary">
                     {naira(selectedRefund.amount)}
                   </span>
                 </div>

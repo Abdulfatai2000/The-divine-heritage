@@ -178,7 +178,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
               </div>
 
               <div>
-                <h3 className="font-serif font-bold text-lg text-foreground">{p.title}</h3>
+                <h3 className="font-display font-bold font-bold text-lg text-foreground">{p.title}</h3>
                 <p className="text-xs text-primary font-medium mt-0.5">{p.cohort}</p>
                 <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{p.summary}</p>
               </div>
@@ -200,7 +200,7 @@ export function ProgrammesStagingView({ initialProgrammes }: ProgrammesStagingVi
               )}
 
               {p.internalNotes && (
-                <div className="p-2.5 bg-muted/20 rounded border border-border/40 text-xs text-muted-foreground italic">
+                <div className="p-2.5 bg-muted/20 rounded border border-border/40 text-xs text-muted-foreground">
                   <strong>Notes:</strong> {p.internalNotes}
                 </div>
               )}

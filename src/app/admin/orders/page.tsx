@@ -22,7 +22,7 @@ export default async function AdminOrdersPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Store Operations & Fulfilment
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Customer Orders & Sales
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -41,7 +41,7 @@ export default async function AdminOrdersPage() {
             <ShoppingBag className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-primary">
+            <div className="text-2xl font-bold font-display font-bold text-primary">
               {naira(metrics.totalRevenue)}
             </div>
             <p className="text-xs text-muted-foreground">From verified Paystack payments</p>
@@ -56,7 +56,7 @@ export default async function AdminOrdersPage() {
             <span className="font-mono text-xs font-semibold text-muted-foreground">ALL</span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {metrics.totalOrders}
             </div>
             <p className="text-xs text-muted-foreground">Customer orders logged</p>
@@ -71,7 +71,7 @@ export default async function AdminOrdersPage() {
             <Clock className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-amber-500">
+            <div className="text-2xl font-bold font-display font-bold text-amber-500">
               {metrics.pendingOrders}
             </div>
             <p className="text-xs text-muted-foreground">Confirmed / In packing</p>
@@ -86,7 +86,7 @@ export default async function AdminOrdersPage() {
             <CheckCircle className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-emerald-500">
+            <div className="text-2xl font-bold font-display font-bold text-emerald-500">
               {metrics.fulfilledOrders}
             </div>
             <p className="text-xs text-muted-foreground">Successfully delivered</p>

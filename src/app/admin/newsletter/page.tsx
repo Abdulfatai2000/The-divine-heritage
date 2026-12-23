@@ -21,7 +21,7 @@ export default async function AdminNewsletterPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Audience Communication & Broadcast
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Newsletter Subscribers & Audience
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -40,7 +40,7 @@ export default async function AdminNewsletterPage() {
             <Mail className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {subscribers.length}
             </div>
             <p className="text-xs text-muted-foreground">Historical opt-ins</p>
@@ -55,7 +55,7 @@ export default async function AdminNewsletterPage() {
             <CheckCircle className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-emerald-500">
+            <div className="text-2xl font-bold font-display font-bold text-emerald-500">
               {activeCount}
             </div>
             <p className="text-xs text-muted-foreground">Eligible for broadcasts</p>
@@ -70,7 +70,7 @@ export default async function AdminNewsletterPage() {
             <UserX className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {unsubscribedCount}
             </div>
             <p className="text-xs text-muted-foreground">Honored opt-out preferences</p>
@@ -85,7 +85,7 @@ export default async function AdminNewsletterPage() {
             <Radio className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold font-serif text-foreground">
+            <div className="text-xl font-bold font-display font-bold text-foreground">
               Brevo REST API
             </div>
             <p className="text-xs text-muted-foreground">Contact list webhooks enabled</p>

@@ -91,7 +91,7 @@ export function HomepageCmsForm({
               Last modified: {new Date(formData.updatedAt).toLocaleTimeString()}
             </span>
           </div>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Homepage Hero & Featured Content
           </h1>
         </div>
@@ -233,7 +233,7 @@ export function HomepageCmsForm({
                   onChange={handleChange}
                   rows={3}
                   required
-                  className="w-full px-3 py-2 bg-background border border-border rounded italic text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
+                  className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs"
                 />
               </div>
 

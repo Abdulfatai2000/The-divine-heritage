@@ -29,7 +29,7 @@ export default async function AdminBooksPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Literary Works & Imprint
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Books & Publications
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -55,7 +55,7 @@ export default async function AdminBooksPage() {
             <BookOpen className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">{totalVolumes}</div>
+            <div className="text-2xl font-bold font-display font-bold text-foreground">{totalVolumes}</div>
             <p className="text-xs text-muted-foreground">In active circulation & archives</p>
           </CardContent>
         </Card>
@@ -83,7 +83,7 @@ export default async function AdminBooksPage() {
             <Bookmark className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">{digitalEditions}</div>
+            <div className="text-2xl font-bold font-display font-bold text-foreground">{digitalEditions}</div>
             <p className="text-xs text-muted-foreground">PDF & ePub editions ready</p>
           </CardContent>
         </Card>
@@ -96,7 +96,7 @@ export default async function AdminBooksPage() {
             <Award className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-emerald-500">{publishedCount}</div>
+            <div className="text-2xl font-bold font-display font-bold text-emerald-500">{publishedCount}</div>
             <p className="text-xs text-muted-foreground">Live on public bookstore</p>
           </CardContent>
         </Card>

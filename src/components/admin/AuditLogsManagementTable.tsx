@@ -117,7 +117,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
               Total Log Entries
             </span>
-            <div className="text-xl font-bold font-serif text-foreground mt-1">{logs.length}</div>
+            <div className="text-xl font-bold font-display font-bold text-foreground mt-1">{logs.length}</div>
           </CardContent>
         </Card>
 
@@ -126,7 +126,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
               Auth & Security
             </span>
-            <div className="text-xl font-bold font-serif text-foreground mt-1">
+            <div className="text-xl font-bold font-display font-bold text-foreground mt-1">
               {logs.filter((l) => l.action.includes('ADMIN') || l.action.includes('LOGIN')).length}
             </div>
           </CardContent>
@@ -137,7 +137,7 @@ export function AuditLogsManagementTable({ initialLogs }: AuditLogsManagementTab
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
               Store & Fulfillment
             </span>
-            <div className="text-xl font-bold font-serif text-foreground mt-1">
+            <div className="text-xl font-bold font-display font-bold text-foreground mt-1">
               {logs.filter((l) => l.action.includes('ORDER') || l.action.includes('REFUND') || l.action.includes('DISCOUNT')).length}
             </div>
           </CardContent>

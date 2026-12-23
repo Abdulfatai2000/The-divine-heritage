@@ -121,18 +121,18 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
   };
 
   return (
-    <aside className="grain relative flex min-h-screen w-64 shrink-0 select-none flex-col border-r border-gold/25 bg-ink text-ink-foreground">
+    <aside className="aurora grid-overlay relative flex min-h-screen w-64 shrink-0 select-none flex-col border-r border-gold/30 text-ink-foreground">
       {/* Brand Header */}
       <div className="relative z-[2] border-b border-ink-foreground/15 p-6">
         <Link href="/admin/dashboard" className="group flex items-center gap-4">
-          <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center border border-gold/70 font-serif text-lg italic text-gold-soft">
+          <span aria-hidden="true" className="clip-tag flex h-11 w-11 shrink-0 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-sm font-bold tracking-[0.14em] text-white shadow-glow">
             DH
           </span>
           <span>
-            <span className="block font-serif text-xl leading-tight transition-colors duration-500 group-hover:text-gold-soft">
-              The Divine <em className="font-normal italic text-gold-soft">Heritage</em>
+            <span className="block font-display font-bold text-xl leading-tight transition duration-300 group-hover:text-gold-soft">
+              The Divine <span className="text-gradient">Heritage</span>
             </span>
-            <span className="mt-1 block font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-gold">
+            <span className="mt-1 block font-sans text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold">
               Admin portal
             </span>
           </span>
@@ -157,7 +157,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
               <button
                 type="button"
                 onClick={() => toggleSection(section.title)}
-                className="flex w-full items-center justify-between px-3 py-2 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-ink-foreground/50 transition-colors duration-500 hover:text-gold-soft"
+                className="flex w-full items-center justify-between px-3 py-2 font-sans text-[0.65rem] font-bold uppercase tracking-[0.24em] text-ink-foreground/50 transition duration-300 hover:text-gold-soft"
               >
                 <span>{section.title}</span>
                 {isCollapsed ? (
@@ -180,10 +180,10 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
                         key={item.href}
                         href={item.href}
                         className={cn(
-                          'flex items-center justify-between border-l-2 px-3 py-2.5 text-[0.82rem] transition-colors duration-500',
+                          'clip-tag flex min-h-[44px] items-center justify-between border-l-2 px-3 py-2.5 text-[0.82rem] font-semibold transition duration-300',
                           isActive
-                            ? 'border-gold bg-gold/12 font-semibold text-gold-soft'
-                            : 'border-transparent text-ink-foreground/72 hover:bg-ink-foreground/5 hover:text-ink-foreground'
+                            ? 'border-gold bg-gradient-to-r from-primary/70 to-gold/25 font-bold text-white shadow-glow'
+                            : 'border-transparent text-ink-foreground/72 hover:translate-x-1 hover:bg-white/8 hover:text-ink-foreground'
                         )}
                       >
                         <div className="flex items-center gap-2.5 truncate">
@@ -191,7 +191,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
                           <span className="truncate">{item.label}</span>
                         </div>
                         {item.badge && (
-                          <span className="border border-gold/40 px-1.5 py-0.5 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-gold-soft">
+                          <span className="border border-gold/40 px-1.5 py-0.5 font-sans text-[0.62rem] font-bold uppercase tracking-[0.14em] text-gold-soft">
                             {item.badge}
                           </span>
                         )}
@@ -208,16 +208,16 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
       {/* User Session & Public Link Footer */}
       <div className="relative z-[2] space-y-4 border-t border-ink-foreground/15 p-5">
         {user ? (
-          <div className="border border-ink-foreground/15 px-4 py-3 text-sm">
-            <p className="truncate font-serif text-base">{user.fullName}</p>
-            <p className="mt-0.5 truncate font-sans text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold">
+          <div className="glass clip-tag px-4 py-3 text-sm">
+            <p className="truncate font-display font-bold text-base">{user.fullName}</p>
+            <p className="mt-0.5 truncate font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold">
               {ROLE_LABELS[user.role] || user.role}
             </p>
           </div>
         ) : (
-          <div className="border border-ink-foreground/15 px-4 py-3 text-sm">
-            <p className="truncate font-serif text-base">Administrator Session</p>
-            <p className="mt-0.5 truncate font-sans text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold">Preview Mode</p>
+          <div className="glass clip-tag px-4 py-3 text-sm">
+            <p className="truncate font-display font-bold text-base">Administrator Session</p>
+            <p className="mt-0.5 truncate font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold">Preview Mode</p>
           </div>
         )}
 
@@ -225,7 +225,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
           <Link
             href="/"
             target="_blank"
-            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink-foreground/60 transition-colors duration-500 hover:text-gold-soft"
+            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ink-foreground/60 transition duration-300 hover:text-gold-soft"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             View site
@@ -234,7 +234,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
           <form action="/api/v1/admin/auth/logout" method="POST">
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink-foreground/60 transition-colors duration-500 hover:text-destructive"
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ink-foreground/60 transition duration-300 hover:text-destructive"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out

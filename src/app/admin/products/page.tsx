@@ -28,7 +28,7 @@ export default async function AdminProductsPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Store & Merchandise
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Product Catalogue & Stock
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -54,7 +54,7 @@ export default async function AdminProductsPage() {
             <Package className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">{totalProducts}</div>
+            <div className="text-2xl font-bold font-display font-bold text-foreground">{totalProducts}</div>
             <p className="text-xs text-muted-foreground">Active store merchandise</p>
           </CardContent>
         </Card>
@@ -67,7 +67,7 @@ export default async function AdminProductsPage() {
             <BookOpen className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">{physicalItems}</div>
+            <div className="text-2xl font-bold font-display font-bold text-foreground">{physicalItems}</div>
             <p className="text-xs text-muted-foreground">Hardcover & paperbacks</p>
           </CardContent>
         </Card>
@@ -80,7 +80,7 @@ export default async function AdminProductsPage() {
             <Download className="h-4 w-4 text-emerald-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">{digitalItems}</div>
+            <div className="text-2xl font-bold font-display font-bold text-foreground">{digitalItems}</div>
             <p className="text-xs text-muted-foreground">PDFs, ePubs & bundles</p>
           </CardContent>
         </Card>
@@ -93,7 +93,7 @@ export default async function AdminProductsPage() {
             <AlertTriangle className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-amber-500">{lowStockCount}</div>
+            <div className="text-2xl font-bold font-display font-bold text-amber-500">{lowStockCount}</div>
             <p className="text-xs text-muted-foreground">Publications &le; 80 units</p>
           </CardContent>
         </Card>

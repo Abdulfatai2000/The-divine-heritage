@@ -90,7 +90,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-lg font-bold text-foreground">Packing & Dispatch Queue</h2>
+            <h2 className="font-display font-bold text-lg font-bold text-foreground">Packing & Dispatch Queue</h2>
             <p className="text-xs text-muted-foreground">Orders awaiting parcel boxing and courier handover</p>
           </div>
           <Badge variant="warning" className="font-mono text-xs">
@@ -186,7 +186,7 @@ export function FulfilmentQueueView({ orders: initialOrders }: FulfilmentQueueVi
       <div className="space-y-4 pt-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-lg font-bold text-foreground">Active In-Transit Parcels</h2>
+            <h2 className="font-display font-bold text-lg font-bold text-foreground">Active In-Transit Parcels</h2>
             <p className="text-xs text-muted-foreground">Parcels handed over to courier and currently travelling</p>
           </div>
           <Badge variant="secondary" className="font-mono text-xs">

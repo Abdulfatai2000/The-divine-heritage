@@ -55,7 +55,7 @@ export default async function AdminCustomersPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Audience & Reader Community
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Customer & Patron Directory
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -74,7 +74,7 @@ export default async function AdminCustomersPage() {
             <Users className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {customerList.length}
             </div>
             <p className="text-xs text-muted-foreground">Unique verified purchasers</p>
@@ -89,7 +89,7 @@ export default async function AdminCustomersPage() {
             <UserCheck className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {repeatPurchasers}
             </div>
             <p className="text-xs text-muted-foreground">Multiple book orders</p>
@@ -104,7 +104,7 @@ export default async function AdminCustomersPage() {
             <ShoppingBag className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-primary">
+            <div className="text-2xl font-bold font-display font-bold text-primary">
               {naira(totalSpendAll)}
             </div>
             <p className="text-xs text-muted-foreground">Across all store checkouts</p>
@@ -119,7 +119,7 @@ export default async function AdminCustomersPage() {
             <Award className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {subscribers.length}
             </div>
             <p className="text-xs text-muted-foreground">Active newsletter readers</p>

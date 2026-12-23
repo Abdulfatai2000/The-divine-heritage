@@ -15,7 +15,7 @@ export default function AdminShippingPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Logistics Parameters & Rates
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Shipping Zones & Delivery Rates
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -34,7 +34,7 @@ export default function AdminShippingPage() {
             <MapPin className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">4</div>
+            <div className="text-2xl font-bold font-display font-bold text-foreground">4</div>
             <p className="text-xs text-muted-foreground">Domestic & digital regions</p>
           </CardContent>
         </Card>
@@ -47,7 +47,7 @@ export default function AdminShippingPage() {
             <DollarSign className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-primary">₦2,000</div>
+            <div className="text-2xl font-bold font-display font-bold text-primary">₦2,000</div>
             <p className="text-xs text-muted-foreground">1-3 business days standard</p>
           </CardContent>
         </Card>
@@ -60,7 +60,7 @@ export default function AdminShippingPage() {
             <Truck className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">₦4,500</div>
+            <div className="text-2xl font-bold font-display font-bold text-foreground">₦4,500</div>
             <p className="text-xs text-muted-foreground">3-5 business days across states</p>
           </CardContent>
         </Card>
@@ -73,7 +73,7 @@ export default function AdminShippingPage() {
             <ShieldCheck className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold font-serif text-foreground">
+            <div className="text-xl font-bold font-display font-bold text-foreground">
               GIG &bull; DHL &bull; FedEx
             </div>
             <p className="text-xs text-muted-foreground">Waybill tracking enabled</p>

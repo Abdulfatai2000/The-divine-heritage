@@ -195,7 +195,7 @@ export function AdministratorDirectoryTable({
                           </Button>
                         </div>
                       ) : (
-                        <span className="text-xs text-muted-foreground italic font-mono pr-2">
+                        <span className="text-xs text-muted-foreground font-mono pr-2">
                           Active Session
                         </span>
                       )}

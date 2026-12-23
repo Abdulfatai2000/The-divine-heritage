@@ -16,7 +16,7 @@ export default async function AdminPortfolioCmsPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Creative Direction & Works
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Portfolio & Creative Engagements
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">

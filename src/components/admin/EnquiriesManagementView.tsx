@@ -332,7 +332,7 @@ export function EnquiriesManagementView({
                 <span className="text-xs font-mono text-muted-foreground">
                   Enquiry ID: {selectedEnquiry.id}
                 </span>
-                <h3 className="font-serif font-bold text-lg text-foreground">
+                <h3 className="font-display font-bold font-bold text-lg text-foreground">
                   {selectedEnquiry.subject}
                 </h3>
               </div>

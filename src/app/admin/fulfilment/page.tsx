@@ -24,7 +24,7 @@ export default async function AdminFulfilmentPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Logistics & Warehousing Operations
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Physical Order Fulfilment
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -43,7 +43,7 @@ export default async function AdminFulfilmentPage() {
             <Clock className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-amber-500">
+            <div className="text-2xl font-bold font-display font-bold text-amber-500">
               {pendingCount}
             </div>
             <p className="text-xs text-muted-foreground">Confirmed paid orders</p>
@@ -58,7 +58,7 @@ export default async function AdminFulfilmentPage() {
             <Truck className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {inTransitCount}
             </div>
             <p className="text-xs text-muted-foreground">Handed over to couriers</p>
@@ -73,7 +73,7 @@ export default async function AdminFulfilmentPage() {
             <CheckCircle className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-emerald-500">
+            <div className="text-2xl font-bold font-display font-bold text-emerald-500">
               {deliveredCount}
             </div>
             <p className="text-xs text-muted-foreground">Signed & delivered</p>
@@ -88,7 +88,7 @@ export default async function AdminFulfilmentPage() {
             <Package className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold font-serif text-foreground">
+            <div className="text-xl font-bold font-display font-bold text-foreground">
               Gold-Foil Seal
             </div>
             <p className="text-xs text-muted-foreground">With signature ribbon & card</p>

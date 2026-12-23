@@ -156,7 +156,7 @@ export function PoliciesManagementView({ initialPolicies }: PoliciesManagementVi
               <Card className="border border-border/80">
                 <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border pb-4">
                   <div>
-                    <CardTitle className="text-lg font-serif">{editingPolicy.title}</CardTitle>
+                    <CardTitle className="text-lg font-display font-bold">{editingPolicy.title}</CardTitle>
                     <p className="text-xs text-muted-foreground">
                       Public path: <strong className="font-mono text-foreground">/{editingPolicy.slug}</strong>
                     </p>

@@ -24,7 +24,7 @@ export default async function AdminPaymentsPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             Financial Ledger & Reconciliation
           </span>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             Payments Ledger
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -43,7 +43,7 @@ export default async function AdminPaymentsPage() {
             <Banknote className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-primary">
+            <div className="text-2xl font-bold font-display font-bold text-primary">
               {naira(metrics.totalRevenue)}
             </div>
             <p className="text-xs text-muted-foreground">Direct Paystack deposits</p>
@@ -58,7 +58,7 @@ export default async function AdminPaymentsPage() {
             <CreditCard className="h-4 w-4 text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {cardPayments.length}
             </div>
             <p className="text-xs text-muted-foreground">Mastercard, Visa & Verve</p>
@@ -73,7 +73,7 @@ export default async function AdminPaymentsPage() {
             <CheckCircle className="h-4 w-4 text-emerald-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-serif text-foreground">
+            <div className="text-2xl font-bold font-display font-bold text-foreground">
               {bankTransfers.length}
             </div>
             <p className="text-xs text-muted-foreground">Virtual account transfers</p>
@@ -88,7 +88,7 @@ export default async function AdminPaymentsPage() {
             <ShieldCheck className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold font-serif text-foreground">
+            <div className="text-xl font-bold font-display font-bold text-foreground">
               Paystack PCI-DSS
             </div>
             <p className="text-xs text-muted-foreground">Webhook signature verification</p>

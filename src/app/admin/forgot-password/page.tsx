@@ -47,12 +47,12 @@ export default function AdminForgotPasswordPage() {
   }
 
   return (
-    <div className="grain relative flex min-h-screen items-center justify-center overflow-hidden bg-ink p-4 text-ink-foreground sm:p-6">
+    <div className="aurora grid-overlay relative flex min-h-screen items-center justify-center overflow-hidden bg-ink p-4 text-ink-foreground sm:p-6">
       <div className="relative z-[2] w-full max-w-md space-y-8">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <Link href="/" className="inline-block">
-            <span className="font-serif text-3xl">
+            <span className="font-display font-bold text-3xl">
               {SITE_CONFIG.name}
             </span>
           </Link>
@@ -63,7 +63,7 @@ export default function AdminForgotPasswordPage() {
 
         <Card className="border-gold/35">
           <CardHeader className="text-center pb-4">
-            <CardTitle className="text-xl sm:text-2xl font-serif">Reset Access Key</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl font-display font-bold">Reset Access Key</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
               Enter your verified administrator email to receive single-use credentials recovery instructions.
             </p>

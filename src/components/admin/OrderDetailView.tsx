@@ -222,7 +222,7 @@ export function OrderDetailView({ order: initialOrder }: OrderDetailViewProps) {
                         </td>
                         <td className="py-3 px-4 font-mono">{item.quantity}</td>
                         <td className="py-3 px-4 font-mono">{naira(item.unitPrice)}</td>
-                        <td className="py-3 px-4 font-serif font-semibold text-foreground text-right">
+                        <td className="py-3 px-4 font-display font-bold font-semibold text-foreground text-right">
                           {naira(item.subtotal)}
                         </td>
                       </tr>

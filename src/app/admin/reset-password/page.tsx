@@ -64,12 +64,12 @@ export default function AdminResetPasswordPage() {
   }
 
   return (
-    <div className="grain relative flex min-h-screen items-center justify-center overflow-hidden bg-ink p-4 text-ink-foreground sm:p-6">
+    <div className="aurora grid-overlay relative flex min-h-screen items-center justify-center overflow-hidden bg-ink p-4 text-ink-foreground sm:p-6">
       <div className="relative z-[2] w-full max-w-md space-y-8">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <Link href="/" className="inline-block">
-            <span className="font-serif text-3xl">
+            <span className="font-display font-bold text-3xl">
               {SITE_CONFIG.name}
             </span>
           </Link>
@@ -80,7 +80,7 @@ export default function AdminResetPasswordPage() {
 
         <Card className="border-gold/35">
           <CardHeader className="text-center pb-4">
-            <CardTitle className="text-xl sm:text-2xl font-serif">Establish New Password</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl font-display font-bold">Establish New Password</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
               Choose a strong, unique access key containing at least 10 characters.
             </p>

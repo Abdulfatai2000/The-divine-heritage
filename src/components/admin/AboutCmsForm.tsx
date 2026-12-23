@@ -112,7 +112,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
               Last saved: {new Date(formData.updatedAt).toLocaleTimeString()}
             </span>
           </div>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
+          <h1 className="font-display font-bold text-2xl font-bold tracking-tight text-foreground sm:text-3xl mt-1">
             About Mr Emmanuel & Leadership Pillars
           </h1>
         </div>
@@ -174,7 +174,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
             rows={3}
             required
             placeholder="To inspire, equip, and anchor leaders in eternal truth..."
-            className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs italic font-sans text-sm"
+            className="w-full px-3 py-2 bg-background border border-border rounded text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-xs font-sans text-sm"
           />
           <p className="text-xs text-muted-foreground">
             Featured at the top of the About page under the editorial portrait.
@@ -239,7 +239,7 @@ export function AboutCmsForm({ initialContent }: AboutCmsFormProps) {
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           {formData.pillars.map((pillar, idx) => (
             <div key={pillar.number} className="p-4 rounded border border-border/60 bg-muted/20 space-y-3">
-              <span className="font-serif text-lg font-bold text-primary block">
+              <span className="font-display font-bold text-lg font-bold text-primary block">
                 {pillar.number}
               </span>
               <div className="space-y-1">
