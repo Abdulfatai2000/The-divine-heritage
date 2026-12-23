@@ -66,7 +66,7 @@ describe('UI Component Library', () => {
       expect(html).toContain('role="alert"');
       expect(html).toContain('Notice');
       expect(html).toContain('Please check payment status.');
-      expect(html).toContain('amber');
+      expect(html).toContain('border-gold');
     });
   });
 
