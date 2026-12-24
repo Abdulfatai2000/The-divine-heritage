@@ -34,7 +34,7 @@ export function BookCard({
           alt={`Cover of ${title}`}
           className="aspect-book"
         />
-        <div className="clip-tag mt-5 border border-border bg-card p-5 shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:border-gold/60">
+        <div className="rounded-[36px] mt-5 border border-border/70 bg-card p-6 shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:border-gold/60">
           <div className="flex items-baseline justify-between gap-3">
             <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.22em] text-brass">
               {category}
@@ -54,7 +54,7 @@ export function BookCard({
               {subtitle}
             </p>
           )}
-          <p className="mt-4 inline-block bg-gradient-to-r from-primary to-gold px-3 py-1 font-display text-base font-bold tabular-nums text-white">{priceLabel}</p>
+          <p className="mt-4 inline-block rounded-full bg-gradient-to-r from-primary to-gold px-4 py-1.5 font-display text-base tabular-nums text-primary-foreground">{priceLabel}</p>
         </div>
       </article>
     </Link>

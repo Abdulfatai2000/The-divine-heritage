@@ -26,37 +26,37 @@ interface Colourway {
 }
 
 /**
- * Original bold geometric/gradient covers. Each demo title gets a distinct
- * cinematic colourway; unknown titles fall back by hash.
+ * Original rounded emerald/champagne covers. Each demo title gets a distinct
+ * colourway; unknown titles fall back by hash.
  */
 const COLOURWAYS: Record<string, Colourway> = {
   'final-year-chronicles': {
-    bg: 'linear-gradient(155deg, #0a1838 0%, #2447e0 58%, #06b6d4 115%)',
-    ink: '#f4f8ff', muted: 'rgba(219,231,255,.78)', accent: '#67e8f9', accent2: '#5b83f5', motif: 'peak',
+    bg: 'linear-gradient(155deg, #06231b 0%, #0b3d2e 55%, #0f5a43 115%)',
+    ink: '#fbf5e9', muted: 'rgba(246,234,208,.8)', accent: '#e8cf9a', accent2: '#c6a15b', motif: 'peak',
   },
   'the-rich-beggar': {
-    bg: 'linear-gradient(155deg, #050b18 0%, #1e1b4b 55%, #4338ca 115%)',
-    ink: '#eef2ff', muted: 'rgba(224,231,255,.75)', accent: '#a5b4fc', accent2: '#22d3ee', motif: 'rings',
+    bg: 'linear-gradient(155deg, #f6ead0 0%, #e8cf9a 55%, #c6a15b 120%)',
+    ink: '#0b3d2e', muted: 'rgba(11,61,46,.72)', accent: '#0f5a43', accent2: '#fffdf7', motif: 'rings',
   },
   'get-out-of-my-head': {
-    bg: 'linear-gradient(155deg, #082f49 0%, #0369a1 55%, #22d3ee 120%)',
-    ink: '#f0f9ff', muted: 'rgba(224,242,254,.8)', accent: '#a5f3fc', accent2: '#ffffff', motif: 'orbit',
+    bg: 'linear-gradient(155deg, #0a2f24 0%, #0f5a43 55%, #1a7a5c 120%)',
+    ink: '#fbf5e9', muted: 'rgba(246,234,208,.82)', accent: '#e8cf9a', accent2: '#fffdf7', motif: 'orbit',
   },
   'a-year-of-positive-thinking': {
-    bg: 'linear-gradient(155deg, #e0f2fe 0%, #7dd3fc 55%, #2563eb 125%)',
-    ink: '#071633', muted: 'rgba(7,22,51,.72)', accent: '#1d4ed8', accent2: '#ffffff', motif: 'bolt',
+    bg: 'linear-gradient(155deg, #fffdf7 0%, #fbf5e9 55%, #e8cf9a 130%)',
+    ink: '#0b3d2e', muted: 'rgba(11,61,46,.7)', accent: '#c6a15b', accent2: '#0f5a43', motif: 'bolt',
   },
   'an-autumn-journey': {
-    bg: 'linear-gradient(155deg, #111827 0%, #312e81 60%, #0891b2 120%)',
-    ink: '#eef2ff', muted: 'rgba(224,231,255,.75)', accent: '#67e8f9', accent2: '#818cf8', motif: 'bars',
+    bg: 'linear-gradient(155deg, #423013 0%, #7c5c26 55%, #c6a15b 120%)',
+    ink: '#fbf5e9', muted: 'rgba(251,245,233,.8)', accent: '#e8cf9a', accent2: '#0b3d2e', motif: 'bars',
   },
   'sea-witch': {
-    bg: 'linear-gradient(155deg, #042f3e 0%, #0e7490 60%, #164e63 115%)',
-    ink: '#ecfeff', muted: 'rgba(207,250,254,.78)', accent: '#67e8f9', accent2: '#a5f3fc', motif: 'grid',
+    bg: 'linear-gradient(155deg, #041a13 0%, #0a2f24 60%, #0f5a43 120%)',
+    ink: '#fbf5e9', muted: 'rgba(246,234,208,.78)', accent: '#ddb978', accent2: '#e8cf9a', motif: 'grid',
   },
   'flying-ant-day': {
-    bg: 'linear-gradient(155deg, #f5f8fd 0%, #bcd2ff 60%, #5b83f5 125%)',
-    ink: '#0a1838', muted: 'rgba(10,24,56,.7)', accent: '#2447e0', accent2: '#0891b2', motif: 'grid',
+    bg: 'linear-gradient(155deg, #eef6f1 0%, #b3d9c2 60%, #3f9678 130%)',
+    ink: '#06231b', muted: 'rgba(6,35,27,.72)', accent: '#0b3d2e', accent2: '#c6a15b', motif: 'grid',
   },
 };
 
@@ -99,7 +99,7 @@ function Motif({ kind, accent, accent2 }: { kind: Colourway['motif']; accent: st
           {Array.from({ length: 16 }).map((_, i) => {
             const x = 8 + (i % 4) * 18; const y = 8 + Math.floor(i / 4) * 18;
             const filled = [0, 5, 6, 10, 15].includes(i);
-            return <rect key={i} x={x} y={y} width="12" height="12" fill={filled ? accent : 'none'} stroke={accent} strokeWidth="1.6" opacity={filled ? 0.95 : 0.55} />;
+            return <rect key={i} x={x} y={y} width="12" height="12" rx="6" fill={filled ? accent : 'none'} stroke={accent} strokeWidth="1.6" opacity={filled ? 0.95 : 0.55} />;
           })}
         </svg>
       );
@@ -151,7 +151,7 @@ export function BookCover({
     <div
       role="img"
       aria-label={alt}
-      className={cn('book-cover clip-tag relative aspect-book w-full overflow-hidden [container-type:inline-size]', className)}
+      className={cn('book-cover rounded-full relative aspect-book w-full overflow-hidden [container-type:inline-size]', className)}
       style={{ background: c.bg, color: c.ink }}
     >
       {/* diagonal light sweep + grid */}
@@ -181,7 +181,7 @@ export function BookCover({
           <Motif kind={c.motif} accent={c.accent} accent2={c.accent2} />
         </div>
 
-        <p className="mt-auto font-display font-bold uppercase" style={{ fontSize: titleSize, lineHeight: 0.98, letterSpacing: '-0.02em' }}>
+        <p className="mt-auto font-display" style={{ fontSize: titleSize, lineHeight: 0.98, letterSpacing: '-0.02em' }}>
           {displayTitle}
         </p>
         {subtitle ? (
