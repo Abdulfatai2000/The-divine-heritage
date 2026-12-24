@@ -34,14 +34,14 @@ export default function ProgrammesPage() {
           <ScrollReveal distance={26}>
             <section className="aurora rounded-[44px] relative overflow-hidden text-ink-foreground shadow-cinematic">
               <div className="relative z-[2] grid lg:grid-cols-12">
-                <div className="relative min-h-[14rem] lg:col-span-4">
+                <div className="img-frame relative min-h-[14rem] lg:col-span-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/general/heritage-study-bg.jpg"
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover opacity-50"
+                    className="img-fade absolute inset-0 h-full w-full object-cover opacity-60"
                   />
                   <div
                     aria-hidden="true"

@@ -46,18 +46,18 @@ export default function AboutPage() {
       />
 
       <section className="aurora-light relative overflow-hidden">
-        <Container size="wide" className="relative z-[2] py-20 md:py-28">
+        <Container size="wide" className="relative z-[2] py-24 md:py-32">
           <div className="grid items-center gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <ScrollReveal distance={30}>
                 <figure className="relative mx-auto w-full max-w-[24rem] lg:mx-0">
                   <div aria-hidden="true" className="arch absolute -inset-3 translate-x-5 translate-y-5 border-2 border-gold/60" />
-                  <div className="arch relative overflow-hidden bg-ink shadow-cinematic">
+                  <div className="arch img-frame relative overflow-hidden shadow-cinematic">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/images/profile/Emmanuel-pic.jpg"
                         alt="Portrait of Mr Emmanuel"
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="img-fade aspect-[4/5] w-full object-cover object-top"
                       />
                       <div
                         aria-hidden="true"
@@ -120,24 +120,24 @@ export default function AboutPage() {
           </div>
 
           <ScrollReveal distance={26}>
-            <figure className="rounded-[44px] relative mt-24 overflow-hidden shadow-cinematic">
+            <figure className="img-frame relative mt-24 overflow-hidden rounded-[44px] shadow-cinematic">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/profile/hero-study.jpg"
                 alt="Bound volumes and a lamp on a study desk"
                 loading="lazy"
-                className="aspect-[16/7] w-full object-cover"
+                className="img-fade aspect-[16/7] w-full object-cover"
               />
-              <figcaption className="rounded-full absolute bottom-5 left-5 bg-ink/85 px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-soft backdrop-blur-sm">
-                The reading room — where the work begins.
+              <figcaption className="caption-chip absolute bottom-5 left-5">
+                The reading room — where the work begins
               </figcaption>
             </figure>
           </ScrollReveal>
         </Container>
       </section>
 
-      <section className="aurora relative mx-3 my-3 overflow-hidden rounded-[52px] text-ink-foreground shadow-cinematic sm:mx-5">
-        <Container size="wide" className="relative z-[2] py-20 md:py-28">
+      <section className="aurora inset-panel relative my-3 text-ink-foreground shadow-cinematic">
+        <Container size="wide" className="relative z-[2] py-24 md:py-32">
           <ScrollReveal>
             <p className="eyebrow">Values</p>
             <h2 className="mt-6 text-h2">
