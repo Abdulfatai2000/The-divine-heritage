@@ -14,6 +14,7 @@ import {
   FormField,
   Container,
 } from '@/components/ui';
+import { HeritageMarks } from '@/components/site/HeritageMarks';
 
 describe('UI Component Library', () => {
   describe('Button', () => {
@@ -22,6 +23,7 @@ describe('UI Component Library', () => {
       expect(html).toContain('Click Me');
       expect(html).toContain('from-primary');
       expect(html).toContain('rounded-full');
+      expect(html).toContain('btn-component');
       expect(html).not.toContain('clip-');
       expect(html).toContain('aria-busy="false"');
     });
@@ -159,6 +161,14 @@ describe('UI Component Library', () => {
       const html = renderToStaticMarkup(<Container size="wide">Content</Container>);
       expect(html).toContain('max-w-7xl');
       expect(html).toContain('Content');
+    });
+  });
+  describe('HeritageMarks', () => {
+    it('renders the symbolic marks with a generic label and no factual count', () => {
+      const html = renderToStaticMarkup(<HeritageMarks />);
+      expect(html).toContain('heritage-marks');
+      expect(html).toContain('A legacy that speaks');
+      expect(html).not.toMatch(/\d+\s+(years|books|programmes)/i);
     });
   });
 });
