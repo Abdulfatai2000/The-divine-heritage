@@ -42,7 +42,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'flex flex-col space-y-2',
+        'flex flex-col gap-4',
         alignments[align],
         maxContentWidths[align],
         className
@@ -63,7 +63,7 @@ export function SectionHeading({
         {title}
       </Component>
       {description && (
-        <p className="mt-3 text-lead text-muted-foreground leading-relaxed text-balance">
+        <p className="mt-1 max-w-2xl text-lead text-muted-foreground leading-relaxed text-balance">
           {description}
         </p>
       )}
