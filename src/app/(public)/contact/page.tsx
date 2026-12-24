@@ -98,7 +98,7 @@ export default function ContactPage() {
         intro="For speaking invitations, programmes, books, or a creative project — begin with a few honest lines."
       />
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+      <section className="aurora-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -112,15 +112,15 @@ export default function ContactPage() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setFormData({ ...formData, type: type.value })}
-                      className={`clip-tag grid w-full grid-cols-[2.5rem_1fr] gap-3 border px-5 py-6 text-left transition duration-300 hover:-translate-y-0.5 ${
+                      className={`rounded-full grid w-full grid-cols-[2.5rem_1fr] gap-3 border px-5 py-6 text-left transition duration-300 hover:-translate-y-0.5 ${
                         selected ? 'aurora border-transparent text-ink-foreground shadow-cinematic' : 'border-primary/15 bg-card shadow-card hover:border-gold/60'
                       }`}
                     >
-                      <span className={`font-display font-bold uppercase tracking-tight text-lg ${selected ? 'text-gold-soft' : 'text-brass'}`}>
+                      <span className={`font-display  tracking-tight text-lg ${selected ? 'text-gold-soft' : 'text-brass'}`}>
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span>
-                        <span className="block font-display font-bold uppercase tracking-tight text-2xl leading-tight">{type.title}</span>
+                        <span className="block font-display  tracking-tight text-2xl leading-tight">{type.title}</span>
                         <span className={`mt-1.5 block text-sm leading-relaxed ${selected ? 'text-ink-foreground/70' : 'text-muted-foreground'}`}>
                           {type.note}
                         </span>
@@ -140,7 +140,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               {status === 'success' && (
                 <Alert variant="success" className="mb-8">
-                  <strong className="font-display text-lg font-bold uppercase tracking-tight">Thank you — your enquiry has been received.</strong>
+                  <strong className="font-display text-lg  tracking-tight">Thank you — your enquiry has been received.</strong>
                   <p className="mt-1 text-muted-foreground">
                     We will reply to the email address you provided.
                   </p>
@@ -152,7 +152,7 @@ export default function ContactPage() {
                 </Alert>
               )}
 
-              <form onSubmit={handleSubmit} className="clip-corner border border-primary/15 bg-card p-7 shadow-card sm:p-10">
+              <form onSubmit={handleSubmit} className="rounded-[44px] border border-primary/15 bg-card p-7 shadow-card sm:p-10">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className="field-label">Full name</label>
