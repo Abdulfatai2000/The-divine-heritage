@@ -70,7 +70,7 @@ export function Modal({
       <div
         ref={modalRef}
         className={cn(
-          'clip-corner relative z-10 my-auto w-full max-w-lg border border-gold/40 bg-card p-6 shadow-cinematic transition-all duration-500 sm:p-9',
+          'rounded-[44px] relative z-10 my-auto w-full max-w-lg border border-gold/40 bg-card p-6 shadow-cinematic transition-all duration-500 sm:p-9',
           className
         )}
       >
@@ -79,7 +79,7 @@ export function Modal({
             {title && (
               <h3
                 id="modal-title"
-                className="font-display text-h3 font-bold uppercase tracking-tight text-foreground"
+                className="font-display text-h3 uppercase tracking-tight text-foreground"
               >
                 {title}
               </h3>
@@ -95,7 +95,7 @@ export function Modal({
           </div>
           <button
             onClick={onClose}
-            className="flex h-11 w-11 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors duration-500 hover:border-gold hover:text-brass hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors duration-500 hover:border-gold hover:text-brass hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" strokeWidth={1.5} />

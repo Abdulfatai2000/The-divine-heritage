@@ -15,7 +15,7 @@ export function SpotlightCard({
   children,
   className,
   spotlightColor = 'rgba(34, 211, 238, 0.16)',
-  borderColor = 'rgba(34, 211, 238, 0.65)',
+  borderColor = 'rgba(198, 161, 91, 0.65)',
   size = 350,
   ...props
 }: SpotlightCardProps) {
@@ -39,7 +39,7 @@ export function SpotlightCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        'group lift clip-tag relative overflow-hidden border border-border bg-card transition duration-500 hover:border-gold/70',
+        'group lift rounded-[36px] relative overflow-hidden border border-border bg-card transition duration-500 hover:border-gold/70',
         className
       )}
       {...props}

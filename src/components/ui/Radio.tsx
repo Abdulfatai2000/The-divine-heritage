@@ -40,7 +40,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
                 key={option.value}
                 htmlFor={id}
                 className={cn(
-                  'flex min-h-[44px] items-center space-x-3 border border-border bg-card p-4 cursor-pointer transition-colors duration-500 hover:border-gold/60',
+                  'flex min-h-[44px] items-center space-x-3 rounded-[28px] border border-border/70 bg-card p-4 cursor-pointer transition-colors duration-500 hover:border-gold/60',
                   isChecked && 'border-gold bg-gold/10',
                   option.disabled && 'cursor-not-allowed opacity-50'
                 )}
@@ -53,7 +53,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
                   checked={isChecked}
                   disabled={option.disabled}
                   onChange={() => onChange?.(option.value)}
-                  className="h-4 w-4 border-input text-brass focus:ring-gold accent-[#2447e0]"
+                  className="h-4 w-4 border-input text-brass focus:ring-gold accent-[#0f5a43]"
                 />
                 <div className="text-sm">
                   <span className="font-medium text-foreground block">

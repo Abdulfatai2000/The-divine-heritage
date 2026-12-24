@@ -21,9 +21,9 @@ export function PageHeader({ eyebrow, title, intro, description, className }: Pa
       </span>
       <Container size="wide" className="rise relative z-[2] py-20 md:py-28">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-7 max-w-4xl font-display text-h1 font-bold uppercase text-ink-foreground">{title}</h1>
+        <h1 className="mt-7 max-w-4xl font-display text-h1 text-ink-foreground">{title}</h1>
         {text && <p className="mt-7 max-w-2xl text-lead leading-relaxed text-ink-foreground/80">{text}</p>}
-        <div aria-hidden="true" className="mt-10 h-1 w-40 bg-gradient-to-r from-gold-soft via-gold to-primary" />
+        <div aria-hidden="true" className="mt-10 h-1.5 w-40 rounded-full bg-gradient-to-r from-gold-soft via-gold to-primary" />
       </Container>
     </section>
   );

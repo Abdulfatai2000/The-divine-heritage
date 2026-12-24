@@ -24,7 +24,7 @@ export function Alert({
   return (
     <div
       role="alert"
-      className={cn('clip-tag relative w-full border-l-4 p-5 text-sm font-sans shadow-card', variants[variant], className)}
+      className={cn('rounded-[28px] relative w-full border p-5 text-sm font-sans shadow-card', variants[variant], className)}
       {...props}
     >
       {children}

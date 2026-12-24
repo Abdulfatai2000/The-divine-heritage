@@ -7,12 +7,12 @@ export default function NotFound() {
       <div className="rise relative z-[2] mx-auto w-full max-w-3xl px-6 py-24 text-center">
         <div
           aria-hidden="true"
-          className="clip-tag mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.18em] text-white shadow-glow"
+          className="medallion mx-auto h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.18em] text-white shadow-glow"
         >
           DH
         </div>
         <p className="eyebrow mt-10">404 · Not in this volume</p>
-        <h1 className="mt-6 font-display text-h1 font-bold uppercase">
+        <h1 className="mt-6 font-display text-h1">
           This page is not on{' '}
           <span className="text-gradient">the shelf</span>
         </h1>

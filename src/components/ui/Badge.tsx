@@ -12,7 +12,7 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variants = {
-    default: 'bg-gradient-to-r from-primary to-gold text-white border-transparent',
+    default: 'bg-gradient-to-r from-primary to-gold text-primary-foreground border-transparent',
     secondary: 'bg-secondary text-secondary-foreground border-transparent',
     outline: 'border border-border text-foreground',
     success: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',
@@ -23,7 +23,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'clip-tag inline-flex items-center border px-2.5 py-1 text-[0.68rem] font-sans font-bold uppercase tracking-[0.14em] transition',
+        'rounded-full inline-flex items-center border px-2.5 py-1 text-[0.68rem] font-sans font-bold uppercase tracking-[0.14em] transition',
         variants[variant],
         className
       )}

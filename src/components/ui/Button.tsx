@@ -22,11 +22,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'clip-tag inline-flex items-center justify-center font-sans font-bold uppercase tracking-[0.1em] transition duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer';
+      'rounded-full inline-flex items-center justify-center font-sans font-bold uppercase tracking-[0.1em] transition duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer';
 
     const variants = {
       primary:
-        'bg-gradient-to-r from-primary to-gold text-white shadow-glow hover:brightness-110 active:opacity-95',
+        'bg-gradient-to-r from-primary to-gold text-primary-foreground shadow-glow hover:brightness-110 active:opacity-95',
       secondary:
         'bg-secondary text-secondary-foreground hover:bg-muted active:opacity-90 border border-primary/20',
       outline:

@@ -35,7 +35,7 @@ export default function RootError({
   return (
     <section className="aurora grid-overlay relative flex min-h-[72vh] items-center overflow-hidden text-ink-foreground">
       <div className="rise relative z-[2] mx-auto w-full max-w-3xl px-6 py-24 text-center">
-        <div aria-hidden="true" className="clip-tag mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.18em] text-white shadow-glow">
+        <div aria-hidden="true" className="rounded-full mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.18em] text-white shadow-glow">
           DH
         </div>
         <p className="eyebrow mt-10">Something interrupted us</p>

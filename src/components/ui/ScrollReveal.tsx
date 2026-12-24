@@ -7,7 +7,7 @@ export interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
-  direction?: 'up' | 'down' | 'left' | 'right' | 'none';
+  direction?: 'up' | 'down' | 'left' | 'right' | 'zoom' | 'none';
   distance?: number;
   threshold?: number;
   once?: boolean;
@@ -73,6 +73,8 @@ export function ScrollReveal({
         return `translate3d(${distance}px, 0, 0)`;
       case 'right':
         return `translate3d(-${distance}px, 0, 0)`;
+      case 'zoom':
+        return `scale(0.94) translate3d(0, ${distance / 2}px, 0)`;
       case 'none':
       default:
         return 'translate3d(0, 0, 0)';

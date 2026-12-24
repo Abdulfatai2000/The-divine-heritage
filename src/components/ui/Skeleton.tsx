@@ -8,7 +8,7 @@ export function Skeleton({
   return (
     <div
       className={cn(
-        'animate-pulse bg-muted/70',
+        'animate-pulse rounded-[28px] bg-muted/70',
         className
       )}
       aria-hidden="true"

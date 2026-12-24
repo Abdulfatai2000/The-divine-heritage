@@ -28,9 +28,9 @@ export function SectionHeading({
   };
 
   const titleSizes = {
-    sm: 'text-h3 font-display font-bold uppercase',
-    md: 'text-h2 font-display font-bold uppercase',
-    lg: 'text-h1 font-display font-bold uppercase',
+    sm: 'text-h3 font-display',
+    md: 'text-h2 font-display',
+    lg: 'text-h1 font-display',
   };
 
   const maxContentWidths = {
