@@ -21,6 +21,8 @@ describe('UI Component Library', () => {
       const html = renderToStaticMarkup(<Button>Click Me</Button>);
       expect(html).toContain('Click Me');
       expect(html).toContain('from-primary');
+      expect(html).toContain('rounded-full');
+      expect(html).not.toContain('clip-');
       expect(html).toContain('aria-busy="false"');
     });
 
@@ -67,6 +69,7 @@ describe('UI Component Library', () => {
       expect(html).toContain('Notice');
       expect(html).toContain('Please check payment status.');
       expect(html).toContain('border-gold');
+      expect(html).toContain('rounded-[28px]');
     });
   });
 
@@ -84,6 +87,7 @@ describe('UI Component Library', () => {
       expect(html).toContain('Catalogue items will appear once added.');
       expect(html).toContain('Refresh Catalogue');
       expect(html).toContain('href="/store"');
+      expect(html).toContain('rounded-[44px]');
     });
   });
 
