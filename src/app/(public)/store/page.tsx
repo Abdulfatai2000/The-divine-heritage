@@ -37,7 +37,7 @@ export default function StorePage() {
         intro="Published volumes and resources by Mr Emmanuel — the working catalogue, being finalised."
       />
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+      <section className="aurora-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           {/* Category Filters */}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Store category filters">
@@ -52,7 +52,7 @@ export default function StorePage() {
                   className={cn(
                     'filter-tab',
                     isSelected
-                      ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
+                      ? 'border-transparent bg-gradient-to-r from-primary to-gold text-primary-foreground shadow-glow'
                       : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                   )}
                 >
@@ -71,7 +71,7 @@ export default function StorePage() {
             ))}
           </div>
           {filteredBooks.length === 0 && (
-            <p className="clip-tag mt-14 border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground">
+            <p className="rounded-full mt-14 border border-border/70 bg-card px-6 py-14 text-center text-lg text-muted-foreground">
               Nothing in this category yet.
             </p>
           )}
