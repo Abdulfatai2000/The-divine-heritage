@@ -31,7 +31,7 @@ export default function PortfolioPage() {
         intro="Campaigns, publications and visual identities. Final artwork will replace these plates as Mr Emmanuel supplies it."
       />
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+      <section className="aurora-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           {/* Category Filters */}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter work by category">
@@ -46,7 +46,7 @@ export default function PortfolioPage() {
                   className={cn(
                     'filter-tab',
                     isSelected
-                      ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
+                      ? 'border-transparent bg-gradient-to-r from-primary to-gold text-primary-foreground shadow-glow'
                       : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                   )}
                 >
@@ -65,12 +65,12 @@ export default function PortfolioPage() {
                   <div className="lift">
                     <WorkPlate title={w.title} category={w.category} client={w.client} index={i} />
                   </div>
-                  <div className="clip-tag mt-5 flex items-start justify-between gap-4 border border-border bg-card p-5 shadow-card transition duration-300 group-hover:border-gold/60">
+                  <div className="rounded-full mt-5 flex items-start justify-between gap-4 border border-border/70 bg-card p-5 shadow-card transition duration-300 group-hover:border-gold/60">
                     <div>
                       <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                         {w.category} · {w.client}
                       </p>
-                      <h2 className="mt-2 font-display font-bold uppercase tracking-tight text-2xl leading-tight transition duration-300 group-hover:text-brass">
+                      <h2 className="mt-2 font-display  tracking-tight text-2xl leading-tight transition duration-300 group-hover:text-brass">
                         {w.title}
                       </h2>
                       <p className="mt-2 font-medium leading-relaxed text-muted-foreground">
@@ -85,7 +85,7 @@ export default function PortfolioPage() {
             ))}
           </div>
           {filteredWorks.length === 0 && (
-            <p className="clip-tag border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground">
+            <p className="rounded-full border border-border/70 bg-card px-6 py-14 text-center text-lg text-muted-foreground">
               No work has been published in this category yet.
             </p>
           )}
