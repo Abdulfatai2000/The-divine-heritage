@@ -28,11 +28,11 @@ export default function CheckoutPage() {
           }
           intro="Add a book or two, then return here to complete your order."
         />
-        <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+        <section className="aurora-light relative overflow-hidden">
           <Container size="narrow" className="relative z-[2] py-20 text-center">
             <div
               aria-hidden="true"
-              className="clip-tag mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.14em] text-white shadow-glow"
+              className="rounded-full mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.14em] text-white shadow-glow"
             >
               DH
             </div>
@@ -109,14 +109,14 @@ export default function CheckoutPage() {
         intro="Your details, then payment through Paystack. Prices are confirmed on our server before you pay."
       />
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+      <section className="aurora-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           <div className="grid gap-14 lg:grid-cols-12">
-            <form onSubmit={onSubmit} className="clip-corner border border-primary/15 bg-card p-7 shadow-card sm:p-10 lg:col-span-7">
+            <form onSubmit={onSubmit} className="rounded-[44px] border border-primary/15 bg-card p-7 shadow-card sm:p-10 lg:col-span-7">
               <fieldset>
                 <legend className="flex items-baseline gap-4">
-                  <span className="font-display font-bold uppercase tracking-tight text-lg text-brass">01</span>
-                  <span className="font-display font-bold uppercase tracking-tight text-3xl">Your details</span>
+                  <span className="font-display  tracking-tight text-lg text-brass">01</span>
+                  <span className="font-display  tracking-tight text-3xl">Your details</span>
                 </legend>
                 <div className="mt-8 space-y-6">
                   <div>
@@ -160,8 +160,8 @@ export default function CheckoutPage() {
 
               <fieldset className="mt-14 border-t border-border pt-10">
                 <legend className="flex items-baseline gap-4">
-                  <span className="font-display font-bold uppercase tracking-tight text-lg text-brass">02</span>
-                  <span className="font-display font-bold uppercase tracking-tight text-3xl">Delivery address</span>
+                  <span className="font-display  tracking-tight text-lg text-brass">02</span>
+                  <span className="font-display  tracking-tight text-3xl">Delivery address</span>
                 </legend>
                 <div className="mt-8 space-y-6">
                   <div>
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
             </form>
 
             <aside className="lg:col-span-5">
-              <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-cinematic overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
+              <div className="aurora grid-overlay rounded-[44px] relative text-ink-foreground shadow-cinematic overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
                 <div className="relative z-[2]">
                   <p className="eyebrow">Order summary</p>
                   <ul className="mt-7">
@@ -252,12 +252,12 @@ export default function CheckoutPage() {
                         className="flex items-baseline justify-between gap-5 border-b border-ink-foreground/12 py-5"
                       >
                         <span>
-                          <span className="block font-display font-bold uppercase tracking-tight text-xl leading-tight">{i.title}</span>
+                          <span className="block font-display  tracking-tight text-xl leading-tight">{i.title}</span>
                           <span className="mt-1 block font-medium text-ink-foreground/60">
                             Quantity {i.qty}
                           </span>
                         </span>
-                        <span className="font-display font-bold uppercase tracking-tight text-xl tabular-nums">{naira(i.lineTotal)}</span>
+                        <span className="font-display  tracking-tight text-xl tabular-nums">{naira(i.lineTotal)}</span>
                       </li>
                     ))}
                   </ul>
@@ -273,8 +273,8 @@ export default function CheckoutPage() {
                       </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 border-t border-gold/40 pt-6">
-                      <dt className="font-display font-bold uppercase tracking-tight text-2xl">Total</dt>
-                      <dd className="font-display font-bold uppercase tracking-tight text-3xl tabular-nums text-gold-soft">
+                      <dt className="font-display  tracking-tight text-2xl">Total</dt>
+                      <dd className="font-display  tracking-tight text-3xl tabular-nums text-gold-soft">
                         {naira(priced.total)}
                       </dd>
                     </div>
