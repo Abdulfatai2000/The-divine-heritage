@@ -47,7 +47,7 @@ export default function AdminForgotPasswordPage() {
   }
 
   return (
-    <div className="aurora grid-overlay relative flex min-h-screen items-center justify-center overflow-hidden bg-ink p-4 text-ink-foreground sm:p-6">
+    <div className="aurora relative flex min-h-screen items-center justify-center overflow-hidden bg-ink p-4 text-ink-foreground sm:p-6">
       <div className="relative z-[2] w-full max-w-md space-y-8">
         {/* Brand Header */}
         <div className="text-center space-y-2">

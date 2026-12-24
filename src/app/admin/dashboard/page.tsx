@@ -54,7 +54,7 @@ export default async function AdminDashboardPage() {
           <span className="font-sans text-xs font-semibold tracking-brand text-primary uppercase">
             The office · Overview
           </span>
-          <h1 className="mt-4 font-display text-4xl font-bold uppercase leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl  leading-tight tracking-tight sm:text-5xl">
             Welcome, {user?.fullName || 'Administrator'}
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -105,7 +105,7 @@ export default async function AdminDashboardPage() {
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Settled Revenue
             </span>
-            <span className="clip-tag bg-gradient-to-br from-primary to-gold p-2.5 text-white shadow-glow">
+            <span className="rounded-full bg-gradient-to-br from-primary to-gold p-2.5 text-white shadow-glow">
               <ShoppingBag className="h-4 w-4" />
             </span>
           </CardHeader>
@@ -124,7 +124,7 @@ export default async function AdminDashboardPage() {
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Total Orders
             </span>
-            <span className="clip-tag bg-gradient-to-br from-primary to-gold p-2.5 text-white shadow-glow">
+            <span className="rounded-full bg-gradient-to-br from-primary to-gold p-2.5 text-white shadow-glow">
               <Package className="h-4 w-4" />
             </span>
           </CardHeader>
@@ -143,7 +143,7 @@ export default async function AdminDashboardPage() {
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Customers
             </span>
-            <span className="clip-tag bg-gradient-to-br from-primary to-gold p-2.5 text-white shadow-glow">
+            <span className="rounded-full bg-gradient-to-br from-primary to-gold p-2.5 text-white shadow-glow">
               <Users className="h-4 w-4" />
             </span>
           </CardHeader>

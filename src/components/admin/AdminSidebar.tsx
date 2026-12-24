@@ -121,11 +121,11 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
   };
 
   return (
-    <aside className="aurora grid-overlay relative flex min-h-screen w-64 shrink-0 select-none flex-col border-r border-gold/30 text-ink-foreground">
+    <aside className="aurora relative flex min-h-screen w-64 shrink-0 select-none flex-col border-r border-gold/30 text-ink-foreground">
       {/* Brand Header */}
       <div className="relative z-[2] border-b border-ink-foreground/15 p-6">
         <Link href="/admin/dashboard" className="group flex items-center gap-4">
-          <span aria-hidden="true" className="clip-tag flex h-11 w-11 shrink-0 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-sm font-bold tracking-[0.14em] text-white shadow-glow">
+          <span aria-hidden="true" className="medallion h-11 w-11 shrink-0 font-display text-sm tracking-[0.14em]">
             DH
           </span>
           <span>
@@ -180,7 +180,7 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
                         key={item.href}
                         href={item.href}
                         className={cn(
-                          'clip-tag flex min-h-[44px] items-center justify-between border-l-2 px-3 py-2.5 text-[0.82rem] font-semibold transition duration-300',
+                          'flex min-h-[44px] items-center justify-between rounded-full px-4 py-2.5 text-[0.82rem] font-semibold transition duration-300',
                           isActive
                             ? 'border-gold bg-gradient-to-r from-primary/70 to-gold/25 font-bold text-white shadow-glow'
                             : 'border-transparent text-ink-foreground/72 hover:translate-x-1 hover:bg-white/8 hover:text-ink-foreground'
@@ -208,14 +208,14 @@ export function AdminSidebar({ user, onLogout }: AdminSidebarProps) {
       {/* User Session & Public Link Footer */}
       <div className="relative z-[2] space-y-4 border-t border-ink-foreground/15 p-5">
         {user ? (
-          <div className="glass clip-tag px-4 py-3 text-sm">
+          <div className="glass rounded-[36px] px-4 py-3 text-sm">
             <p className="truncate font-display font-bold text-base">{user.fullName}</p>
             <p className="mt-0.5 truncate font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold">
               {ROLE_LABELS[user.role] || user.role}
             </p>
           </div>
         ) : (
-          <div className="glass clip-tag px-4 py-3 text-sm">
+          <div className="glass rounded-[36px] px-4 py-3 text-sm">
             <p className="truncate font-display font-bold text-base">Administrator Session</p>
             <p className="mt-0.5 truncate font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold">Preview Mode</p>
           </div>

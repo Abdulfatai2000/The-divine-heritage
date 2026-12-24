@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <section className="aurora grid-overlay relative hidden overflow-hidden lg:block" aria-hidden="true">
+      <section className="aurora relative hidden overflow-hidden lg:block" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/general/heritage-study-bg.jpg"
@@ -56,12 +56,12 @@ export default function AdminLoginPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-primary/35 to-transparent" />
         <div className="relative z-[2] flex h-full flex-col justify-between p-12">
-          <span className="clip-tag flex h-14 w-14 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-lg font-bold tracking-[0.14em] text-white shadow-glow">
+          <span className="medallion h-14 w-14 font-display text-lg tracking-[0.14em]">
             DH
           </span>
           <div>
             <p className="eyebrow">The office</p>
-            <p className="mt-5 max-w-md font-display text-6xl font-bold uppercase leading-[0.95] tracking-tight">
+            <p className="mt-5 max-w-md font-display text-6xl  leading-[0.95] tracking-tight">
               The Divine <span className="text-gradient">Heritage</span>
             </p>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-foreground/75">
@@ -71,20 +71,20 @@ export default function AdminLoginPage() {
         </div>
       </section>
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative flex items-center overflow-hidden text-foreground">
+      <section className="aurora-light relative flex items-center overflow-hidden text-foreground">
         <div className="relative z-[2] mx-auto w-full max-w-md px-6 py-16 sm:px-10">
-          <div aria-hidden="true" className="clip-tag mb-8 flex h-14 w-14 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-lg font-bold tracking-[0.14em] text-white shadow-glow lg:hidden">
+          <div aria-hidden="true" className="medallion mb-8 h-14 w-14 font-display text-lg tracking-[0.14em] lg:hidden">
             DH
           </div>
           <p className="eyebrow">Admin portal</p>
-          <h1 className="mt-5 font-display text-6xl font-bold uppercase leading-[0.95] tracking-tight">
+          <h1 className="mt-5 font-display text-6xl  leading-[0.95] tracking-tight">
             Sign <span className="text-gradient-dark">in</span>
           </h1>
           <p className="mt-4 font-medium leading-relaxed text-muted-foreground">
             Internal administration for {SITE_CONFIG.name}.
           </p>
 
-          <div className="glass-light clip-tag mt-8 border-l-4 border-l-gold p-5 text-sm leading-relaxed shadow-card">
+          <div className="glass-light rounded-[36px] mt-8 border border-gold/40 p-5 text-sm leading-relaxed shadow-card">
             <strong className="font-display font-bold text-base">Preview mode.</strong>{' '}
             Backend authentication is not connected yet, so any values entered
             below will open the dashboard. Do not rely on this as security.
