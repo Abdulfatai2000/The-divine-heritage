@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { BookCover } from './BookCover';
 
 interface BookCardProps {
@@ -54,7 +55,12 @@ export function BookCard({
               {subtitle}
             </p>
           )}
-          <p className="mt-4 inline-block rounded-full bg-gradient-to-r from-primary to-gold px-4 py-1.5 font-display text-base tabular-nums text-primary-foreground">{priceLabel}</p>
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/70 pt-4">
+            <p className="inline-block rounded-full bg-ink px-4 py-1.5 font-display text-base tabular-nums text-ink-foreground">{priceLabel}</p>
+            <span className="medallion h-10 w-10 transition duration-500 group-hover:rotate-[-45deg]" aria-hidden="true">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </div>
         </div>
       </article>
     </Link>
