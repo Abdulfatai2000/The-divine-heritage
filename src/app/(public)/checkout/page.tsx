@@ -32,7 +32,7 @@ export default function CheckoutPage() {
           <Container size="narrow" className="relative z-[2] py-20 text-center">
             <div
               aria-hidden="true"
-              className="rounded-full mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.14em] text-white shadow-glow"
+              className="rounded-full mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-gold-soft to-gold font-display text-xl tracking-[0.14em] text-ink shadow-glow"
             >
               DH
             </div>
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
             </form>
 
             <aside className="lg:col-span-5">
-              <div className="aurora grid-overlay rounded-[44px] relative text-ink-foreground shadow-cinematic overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
+              <div className="aurora rounded-[44px] relative text-ink-foreground shadow-cinematic overflow-hidden p-8 sm:p-10 lg:sticky lg:top-32">
                 <div className="relative z-[2]">
                   <p className="eyebrow">Order summary</p>
                   <ul className="mt-7">

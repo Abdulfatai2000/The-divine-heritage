@@ -64,7 +64,7 @@ export default function WritingIndexPage() {
 
           {featured && (
             <ScrollReveal distance={26}>
-              <article className="aurora grid-overlay rounded-[44px] relative text-ink-foreground shadow-cinematic mt-12 overflow-hidden">
+              <article className="aurora rounded-[44px] relative text-ink-foreground shadow-cinematic mt-12 overflow-hidden">
                 <div className="relative z-[2] grid lg:grid-cols-12">
                   <div className="relative min-h-[16rem] lg:col-span-5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

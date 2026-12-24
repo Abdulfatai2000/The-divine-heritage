@@ -62,18 +62,18 @@ export default async function PortfolioDetailPage({
 
           <div className="rise lg:col-span-7">
             <p className="eyebrow">{category}</p>
-            <h1 className="mt-6 font-display text-h1 font-bold uppercase tracking-tight">{title}</h1>
+            <h1 className="mt-6 font-display text-h1  tracking-tight">{title}</h1>
             <p className="mt-7 max-w-2xl text-xl leading-relaxed text-foreground/85">
               {summary}
             </p>
-            <dl className="glass-light clip-tag mt-10 grid max-w-2xl grid-cols-2 gap-6 p-7 shadow-card">
+            <dl className="glass-light rounded-[36px] mt-10 grid max-w-2xl grid-cols-2 gap-6 p-7 shadow-card">
               <div>
                 <dt className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">Category</dt>
-                <dd className="mt-2 font-display font-bold uppercase tracking-tight text-xl">{category}</dd>
+                <dd className="mt-2 font-display  tracking-tight text-xl">{category}</dd>
               </div>
               <div>
                 <dt className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">Client</dt>
-                <dd className="mt-2 font-display font-bold uppercase tracking-tight text-xl">{client}</dd>
+                <dd className="mt-2 font-display  tracking-tight text-xl">{client}</dd>
               </div>
             </dl>
 
@@ -95,7 +95,7 @@ export default async function PortfolioDetailPage({
         {relatedWorks.length > 0 && (
           <section className="mt-28">
             <p className="eyebrow">Continue</p>
-            <h2 className="mt-5 font-display font-bold uppercase tracking-tight text-h2">Related work</h2>
+            <h2 className="mt-5 font-display  tracking-tight text-h2">Related work</h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedWorks.map((w, i) => (
                 <Link key={w.slug} href={`/portfolio/${w.slug}`} className="group block">
@@ -103,7 +103,7 @@ export default async function PortfolioDetailPage({
                     <WorkPlate title={w.title} category={w.category} client={w.client} index={i + 1} />
                   </div>
                   <p className="mt-5 font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">{w.category}</p>
-                  <h3 className="mt-2 font-display font-bold uppercase tracking-tight text-2xl leading-tight transition duration-300 group-hover:text-brass">
+                  <h3 className="mt-2 font-display  tracking-tight text-2xl leading-tight transition duration-300 group-hover:text-brass">
                     {w.title}
                   </h3>
                 </Link>

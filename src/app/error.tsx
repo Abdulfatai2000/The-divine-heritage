@@ -39,7 +39,7 @@ export default function RootError({
           DH
         </div>
         <p className="eyebrow mt-10">Something interrupted us</p>
-        <h1 className="mt-6 font-display text-h1 font-bold uppercase">
+        <h1 className="mt-6 font-display text-h1 ">
           A page failed to <span className="text-gradient">open</span>
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/80">

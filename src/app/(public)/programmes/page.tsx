@@ -32,7 +32,7 @@ export default function ProgrammesPage() {
           </ScrollReveal>
 
           <ScrollReveal distance={26}>
-            <section className="aurora grid-overlay rounded-[44px] relative overflow-hidden text-ink-foreground shadow-cinematic">
+            <section className="aurora rounded-[44px] relative overflow-hidden text-ink-foreground shadow-cinematic">
               <div className="relative z-[2] grid lg:grid-cols-12">
                 <div className="relative min-h-[14rem] lg:col-span-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

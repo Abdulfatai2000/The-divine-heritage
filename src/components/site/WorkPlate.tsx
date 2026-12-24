@@ -43,7 +43,7 @@ export function WorkPlate({ title, category, client, index = 0, className }: Wor
         <span aria-hidden="true" className="block h-10 w-10 shrink-0 rounded-full bg-gradient-to-br from-gold-soft to-gold shadow-glow" />
       </div>
       <div className="relative z-[2]">
-        <p className="font-display text-3xl font-bold uppercase leading-[1.02] tracking-tight sm:text-4xl">{title}</p>
+        <p className="font-display text-3xl  leading-[1.02] tracking-tight sm:text-4xl">{title}</p>
         {client && <p className="mt-4 font-medium text-ink-foreground/80">{client}</p>}
         <p className="mt-6 inline-block border border-gold-soft/60 px-3 py-1 font-sans text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold-soft">
           Artwork to be supplied

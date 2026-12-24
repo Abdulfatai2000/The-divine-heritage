@@ -31,7 +31,7 @@ export default function CartPage() {
           {rows.length === 0 ? (
             <div className="aurora-light grid-overlay grid-overlay-light rounded-[44px] relative overflow-hidden border border-primary/15 px-6 py-20 text-center shadow-card">
               <div className="relative z-[2]">
-                <div aria-hidden="true" className="rounded-full mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.14em] text-white shadow-glow">
+                <div aria-hidden="true" className="rounded-full mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-gold-soft to-gold font-display text-xl tracking-[0.14em] text-ink shadow-glow">
                   DH
                 </div>
                 <h2 className="mt-8 font-display  tracking-tight text-h2">Your selection is empty</h2>
@@ -100,7 +100,7 @@ export default function CartPage() {
                 ))}
               </ul>
 
-              <aside className="aurora grid-overlay rounded-[44px] relative text-ink-foreground shadow-cinematic h-fit overflow-hidden p-8 lg:col-span-4">
+              <aside className="aurora rounded-[44px] relative text-ink-foreground shadow-cinematic h-fit overflow-hidden p-8 lg:col-span-4">
                 <div className="relative z-[2]">
                   <p className="eyebrow">Order summary</p>
                   <div className="mt-7 flex items-baseline justify-between gap-4 border-b border-ink-foreground/15 pb-6">

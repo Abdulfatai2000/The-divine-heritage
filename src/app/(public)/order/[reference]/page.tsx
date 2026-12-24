@@ -26,12 +26,12 @@ export default async function OrderStatusPage({ params }: PageProps) {
         <div className="rise text-center">
           <div
             aria-hidden="true"
-            className="clip-tag mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-primary to-gold font-display text-xl font-bold tracking-[0.14em] text-white shadow-glow"
+            className="rounded-full mx-auto flex h-16 w-16 items-center justify-center bg-gradient-to-br from-gold-soft to-gold font-display text-xl tracking-[0.14em] text-ink shadow-glow"
           >
             DH
           </div>
           <p className="eyebrow mt-9">Order reference</p>
-          <h1 className="mt-5 font-display text-h1 font-bold uppercase tracking-tight">
+          <h1 className="mt-5 font-display text-h1  tracking-tight">
             Thank you — keep this{' '}
             <span className="text-gradient-dark">reference</span>
           </h1>
@@ -42,19 +42,19 @@ export default async function OrderStatusPage({ params }: PageProps) {
           </p>
         </div>
 
-        <div className="clip-corner mt-14 border border-primary/15 bg-card p-8 shadow-card sm:p-10">
+        <div className="rounded-[44px] mt-14 border border-primary/15 bg-card p-8 shadow-card sm:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-border pb-7">
             <div>
               <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                 Reference
               </p>
-              <p className="mt-2 break-all font-display font-bold uppercase tracking-tight text-2xl tabular-nums">{decoded}</p>
+              <p className="mt-2 break-all font-display  tracking-tight text-2xl tabular-nums">{decoded}</p>
             </div>
             <div className="text-left sm:text-right">
               <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                 Status
               </p>
-              <p className="mt-2 font-display font-bold uppercase tracking-tight text-2xl">Confirmation pending</p>
+              <p className="mt-2 font-display  tracking-tight text-2xl">Confirmation pending</p>
             </div>
           </div>
 
@@ -65,7 +65,7 @@ export default async function OrderStatusPage({ params }: PageProps) {
               'Digital titles, where included, are delivered by secure link after verification.',
             ].map((step, i) => (
               <li key={step} className="grid grid-cols-[2.5rem_1fr] gap-3">
-                <span className="font-display font-bold uppercase tracking-tight text-lg text-brass">
+                <span className="font-display  tracking-tight text-lg text-brass">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="leading-relaxed text-foreground/85">{step}</span>

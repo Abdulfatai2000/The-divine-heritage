@@ -46,7 +46,7 @@ export function BookCard({
               </span>
             )}
           </div>
-          <h2 className="mt-2.5 font-display text-2xl font-bold uppercase leading-tight tracking-tight transition duration-300 group-hover:text-primary">
+          <h2 className="mt-2.5 font-display text-2xl  leading-tight tracking-tight transition duration-300 group-hover:text-primary">
             {title}
           </h2>
           {subtitle && (

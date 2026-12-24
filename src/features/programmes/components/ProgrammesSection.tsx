@@ -90,8 +90,9 @@ export function ProgrammesSection({
       {activeTab === 'UPCOMING' && (
         <div className="space-y-6">
           {shown.map((prog, i) => (
-            <ScrollReveal key={prog.id} delayMs={i * 100} distance={20}>
-              <article className="aurora grid-overlay rounded-[44px] group relative grid gap-6 overflow-hidden p-8 text-ink-foreground shadow-cinematic transition duration-300 hover:shadow-glow lg:grid-cols-12 lg:gap-8 lg:p-12">
+            <div key={prog.id} className="sticky" style={{ top: `${6.5 + i * 1.4}rem` }}>
+             <ScrollReveal delayMs={i * 100} distance={20}>
+              <article className="aurora rounded-[44px] group relative grid gap-6 overflow-hidden p-8 text-ink-foreground shadow-cinematic transition duration-300 hover:shadow-glow lg:grid-cols-12 lg:gap-8 lg:p-12">
                 <span className="relative font-display text-5xl font-bold text-gold-soft lg:col-span-1">
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -146,10 +147,11 @@ export function ProgrammesSection({
                   </button>
                 </div>
               </article>
-            </ScrollReveal>
+             </ScrollReveal>
+            </div>
           ))}
           {shown.length === 0 && (
-            <p className="rounded-full border border-border/70 bg-card py-14 text-center text-lg text-muted-foreground">
+            <p className="rounded-[36px] border border-border/70 bg-card py-14 text-center text-lg text-muted-foreground">
               Programme outlines will be published here once confirmed.
             </p>
           )}
@@ -159,7 +161,7 @@ export function ProgrammesSection({
       {activeTab === 'PAST' && (
         <div className="space-y-6">
           {pastProgrammes.length === 0 ? (
-            <p className="rounded-full border border-border/70 bg-card px-6 py-14 text-center text-lg text-muted-foreground">
+            <p className="rounded-[36px] border border-border/70 bg-card px-6 py-14 text-center text-lg text-muted-foreground">
               The archive is empty for now. Completed programmes will be recorded
               here, with their outcomes, once they have taken place.
             </p>

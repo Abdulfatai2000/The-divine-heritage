@@ -174,7 +174,7 @@ export function BookCover({
             <br />
             Heritage
           </p>
-          <span aria-hidden="true" className="block h-[7cqw] w-[7cqw] shrink-0" style={{ background: c.accent, clipPath: 'polygon(0 0,100% 0,100% 68%,68% 100%,0 100%)' }} />
+          <span aria-hidden="true" className="block h-[7cqw] w-[7cqw] shrink-0 rounded-full" style={{ background: c.accent }} />
         </div>
 
         <div aria-hidden="true" className="mt-[10%] h-[24%] w-[58%]">

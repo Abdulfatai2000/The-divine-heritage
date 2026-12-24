@@ -51,7 +51,7 @@ export default async function BookDetailPage({ params }: PageProps) {
 
         {/* Book Presentation Section */}
         <div className="mt-10 grid gap-14 lg:grid-cols-2">
-          <div className="aurora grid-overlay clip-corner relative flex items-center justify-center overflow-hidden px-8 py-16 shadow-cinematic sm:px-14">
+          <div className="aurora rounded-[44px] relative flex items-center justify-center overflow-hidden px-8 py-16 shadow-cinematic sm:px-14">
             <BookCover
               slug={book.slug}
               title={book.title}
@@ -66,7 +66,7 @@ export default async function BookDetailPage({ params }: PageProps) {
 
           <div className="rise flex flex-col justify-center">
             <p className="eyebrow">{book.category}</p>
-            <h1 className="mt-6 font-display text-h1 font-bold uppercase tracking-tight">{book.title}</h1>
+            <h1 className="mt-6 font-display text-h1  tracking-tight">{book.title}</h1>
             <p className="mt-4 text-2xl font-medium leading-snug text-brass">
               {book.subtitle}
             </p>
@@ -74,18 +74,18 @@ export default async function BookDetailPage({ params }: PageProps) {
               {book.summary}
             </p>
 
-            <dl className="glass-light clip-tag mt-10 grid grid-cols-1 gap-6 p-7 shadow-card min-[480px]:grid-cols-3">
+            <dl className="glass-light rounded-[36px] mt-10 grid grid-cols-1 gap-6 p-7 shadow-card min-[480px]:grid-cols-3">
               <div>
                 <dt className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">Format</dt>
-                <dd className="mt-2 font-display font-bold uppercase tracking-tight text-xl">{book.format}</dd>
+                <dd className="mt-2 font-display  tracking-tight text-xl">{book.format}</dd>
               </div>
               <div>
                 <dt className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">Year</dt>
-                <dd className="mt-2 font-display font-bold uppercase tracking-tight text-xl tabular-nums">{book.year}</dd>
+                <dd className="mt-2 font-display  tracking-tight text-xl tabular-nums">{book.year}</dd>
               </div>
               <div>
                 <dt className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">Price</dt>
-                <dd className="mt-2 font-display font-bold uppercase tracking-tight text-3xl tabular-nums">{naira(book.price)}</dd>
+                <dd className="mt-2 font-display  tracking-tight text-3xl tabular-nums">{naira(book.price)}</dd>
               </div>
             </dl>
 
@@ -103,7 +103,7 @@ export default async function BookDetailPage({ params }: PageProps) {
         {relatedBooks.length > 0 && (
           <section className="mt-28">
             <p className="eyebrow">From the same shelf</p>
-            <h2 className="mt-5 font-display font-bold uppercase tracking-tight text-h2">You may also like</h2>
+            <h2 className="mt-5 font-display  tracking-tight text-h2">You may also like</h2>
             <div className="mt-12 grid grid-cols-1 gap-8 min-[480px]:grid-cols-2 lg:grid-cols-3">
               {relatedBooks.map((b, i) => (
                 <BookCard key={b.slug} slug={b.slug} title={b.title} subtitle={b.subtitle} category={b.category} format={b.format} year={b.year} priceLabel={naira(b.price)} index={i} />

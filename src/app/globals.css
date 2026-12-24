@@ -192,10 +192,6 @@
     background: linear-gradient(150deg, rgba(10,47,36,.92), rgba(6,35,27,.85));
     border-color: rgba(232,207,154,.28);
   }
-  /* Legacy sharp-geometry classes now render rounded (removed in cleanup) */
-  .clip-corner { border-radius: 36px; }
-  .clip-tag { border-radius: 9999px; }
-  .clip-slant { border-radius: 52px; }
   .text-gradient {
     background: linear-gradient(92deg, #fbf5e9 5%, #e8cf9a 55%, #c6a15b 95%);
     -webkit-background-clip: text; background-clip: text; color: transparent;

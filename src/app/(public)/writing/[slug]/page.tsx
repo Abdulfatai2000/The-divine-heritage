@@ -63,11 +63,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             )}
           </div>
 
-          <h1 className="mt-8 max-w-3xl font-display text-h1 font-bold uppercase tracking-tight">
+          <h1 className="mt-8 max-w-3xl font-display text-h1  tracking-tight">
             {article.title}
           </h1>
 
-          <div className="glass clip-tag mt-10 max-w-2xl border-l-4 border-l-gold p-7">
+          <div className="glass rounded-[36px] mt-10 max-w-2xl border border-gold/40 p-7">
             <p className="text-xl leading-relaxed text-ink-foreground/78">
               {article.excerpt}
             </p>
@@ -82,7 +82,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {/* Article prose: Manrope, comfortable measure and rhythm */}
       <div className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden py-16 md:py-24">
         <Container size="narrow" className="relative z-[2]">
-          <div className="clip-corner max-w-[72ch] space-y-8 border border-primary/12 bg-card p-7 text-article-body leading-[1.75] text-foreground/90 shadow-card sm:p-12">
+          <div className="rounded-[44px] max-w-[72ch] space-y-8 border border-primary/12 bg-card p-7 text-article-body leading-[1.75] text-foreground/90 shadow-card sm:p-12">
             {article.content.map((paragraph, index) => (
               <p
                 key={index}
@@ -99,7 +99,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           {/* Editorial Disclosure Note */}
           {article.isEditorialFramework && (
-            <div className="glass-light clip-tag mt-10 max-w-[72ch] border-l-4 border-l-gold p-7 shadow-card">
+            <div className="glass-light rounded-[36px] mt-10 max-w-[72ch] border border-gold/40 p-7 shadow-card">
               <p className="font-sans text-[0.68rem] font-bold uppercase tracking-[0.24em] text-brass">
                 Editorial note
               </p>
@@ -110,15 +110,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
           )}
 
-          <div className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-cinematic mt-16 max-w-[72ch] overflow-hidden p-8 sm:p-10">
+          <div className="aurora rounded-[44px] relative text-ink-foreground shadow-cinematic mt-16 max-w-[72ch] overflow-hidden p-8 sm:p-10">
             <div className="relative z-[2] flex flex-col gap-7 sm:flex-row sm:items-center">
-              <div className="clip-tag relative overflow-hidden w-24 shrink-0 bg-ink">
+              <div className="rounded-full relative overflow-hidden w-24 shrink-0 bg-ink">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/profile/Emmanuel-pic.jpg" alt="Portrait of Mr Emmanuel" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
               </div>
               <div>
                 <p className="eyebrow">About the author</p>
-                <h3 className="mt-3 font-display font-bold uppercase tracking-tight text-3xl">Mr Emmanuel</h3>
+                <h3 className="mt-3 font-display  tracking-tight text-3xl">Mr Emmanuel</h3>
                 <p className="mt-3 leading-relaxed text-ink-foreground/72">
                   Author and teacher. His full biography will be published here
                   once supplied and confirmed.
@@ -153,18 +153,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           {otherArticles.length > 0 && (
             <div className="mt-16 max-w-[72ch]">
               <p className="eyebrow">Continue reading</p>
-              <h3 className="mb-4 mt-5 font-display font-bold uppercase tracking-tight text-h2">Other writing</h3>
+              <h3 className="mb-4 mt-5 font-display  tracking-tight text-h2">Other writing</h3>
               <div className="space-y-5">
                 {otherArticles.map((other) => (
                   <Link
                     key={other.id}
                     href={`/writing/${other.slug}`}
-                    className="lift clip-tag group block border border-primary/15 bg-card p-7 shadow-card"
+                    className="lift rounded-full group block border border-primary/15 bg-card p-7 shadow-card"
                   >
                     <span className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                       {other.category}
                     </span>
-                    <h4 className="mt-2 font-display font-bold uppercase tracking-tight text-3xl leading-tight transition duration-300 group-hover:text-brass">
+                    <h4 className="mt-2 font-display  tracking-tight text-3xl leading-tight transition duration-300 group-hover:text-brass">
                       {other.title}
                     </h4>
                     <p className="mt-3 font-medium leading-relaxed text-muted-foreground">
