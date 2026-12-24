@@ -35,7 +35,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050b18',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbf5e9' },
+    { media: '(prefers-color-scheme: dark)', color: '#06231b' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -49,7 +52,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${fontDisplay.variable} ${fontSans.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Persisted theme without flash: stored choice, else system preference */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('tdh-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased flex flex-col">
         {children}
       </body>
