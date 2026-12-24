@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
 import { Container } from '@/components/ui/Container';
+import { HeritageMarks } from '@/components/site/HeritageMarks';
 
 const explore = [
   { href: '/about', label: 'About Mr Emmanuel' },
@@ -22,9 +23,7 @@ const legal = [
 
 export function Footer() {
   return (
-    <footer className="aurora relative mx-3 mb-3 overflow-hidden rounded-[44px] font-sans text-ink-foreground shadow-cinematic sm:mx-5 sm:mb-5">
-      <div aria-hidden="true" className="aurora-orb pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-gold/20 blur-3xl" />
-      <span aria-hidden="true" className="watermark absolute -bottom-8 right-0 hidden text-[10rem] uppercase xl:block">Heritage</span>
+    <footer className="aurora inset-panel relative mb-3 font-sans text-ink-foreground shadow-cinematic sm:mb-5">
       <Container size="wide" className="relative z-[2] pb-14 pt-20 md:pt-24">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-6">
@@ -100,6 +99,8 @@ export function Footer() {
           </p>
           <p className="font-display tracking-[0.14em] text-gold-soft/80">Ideas that outlive the moment.</p>
         </div>
+
+        <HeritageMarks className="mt-16 text-gold-soft" />
       </Container>
     </footer>
   );

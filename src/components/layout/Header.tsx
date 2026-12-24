@@ -71,7 +71,7 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main Navigation">
+          <nav className="hidden items-center gap-1 rounded-full border border-border/60 bg-secondary/50 p-1.5 lg:flex" aria-label="Main Navigation">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -79,7 +79,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={cn('nav-link', active ? 'bg-gold-soft/50 text-foreground' : 'text-muted-foreground hover:text-foreground')}
+                  className={cn('nav-link', active ? 'bg-ink text-ink-foreground shadow-subtle' : 'text-muted-foreground hover:text-foreground')}
                 >
                   {item.label}
                 </Link>
