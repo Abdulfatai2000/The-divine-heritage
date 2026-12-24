@@ -22,14 +22,14 @@ const legal = [
 
 export function Footer() {
   return (
-    <footer className="aurora grid-overlay relative overflow-hidden font-sans text-ink-foreground">
+    <footer className="aurora relative mx-3 mb-3 overflow-hidden rounded-[44px] font-sans text-ink-foreground shadow-cinematic sm:mx-5 sm:mb-5">
       <div aria-hidden="true" className="aurora-orb pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-gold/20 blur-3xl" />
       <span aria-hidden="true" className="watermark absolute -bottom-8 right-0 hidden text-[10rem] uppercase xl:block">Heritage</span>
       <Container size="wide" className="relative z-[2] pb-14 pt-20 md:pt-24">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-6">
             <p className="eyebrow">Books · Programmes · Writing</p>
-            <p className="mt-7 font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl">
+            <p className="mt-7 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
               The Divine
               <br />
               <span className="text-gradient">Heritage</span>
@@ -42,12 +42,12 @@ export function Footer() {
 
           <nav className="md:col-span-3" aria-label="Footer">
             <span className="eyebrow">Explore</span>
-            <ul className="mt-7 divide-y divide-white/10 border-y border-white/10">
+            <ul className="mt-7 space-y-1">
               {explore.map((n, i) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}
-                    className="group flex min-h-[44px] items-center justify-between gap-4 py-2.5 text-sm font-semibold text-ink-foreground/80 transition duration-300 hover:translate-x-1.5 hover:text-gold-soft"
+                    className="group flex min-h-[44px] items-center justify-between gap-4 rounded-full px-4 py-2.5 hover:bg-white/5 text-sm font-semibold text-ink-foreground/80 transition duration-300 hover:translate-x-1.5 hover:text-gold-soft"
                   >
                     <span>
                       <span className="mr-3 font-display text-[0.7rem] font-bold tracking-[0.14em] text-gold-soft">
@@ -98,7 +98,7 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <p className="font-display font-bold uppercase tracking-[0.14em] text-gold-soft/80">Ideas that outlive the moment.</p>
+          <p className="font-display tracking-[0.14em] text-gold-soft/80">Ideas that outlive the moment.</p>
         </div>
       </Container>
     </footer>
