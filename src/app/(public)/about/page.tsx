@@ -45,14 +45,14 @@ export default function AboutPage() {
         intro="Author, creative and teacher — dedicated to purpose, faith, and work that lasts."
       />
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+      <section className="aurora-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-20 md:py-28">
           <div className="grid items-center gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <ScrollReveal distance={30}>
                 <figure className="relative mx-auto w-full max-w-[24rem] lg:mx-0">
-                  <div aria-hidden="true" className="absolute -inset-3 translate-x-5 translate-y-5 border border-gold/60" style={{ clipPath: 'polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)' }} />
-                  <div className="clip-corner relative overflow-hidden bg-ink shadow-cinematic">
+                  <div aria-hidden="true" className="arch absolute -inset-3 translate-x-5 translate-y-5 border-2 border-gold/60" />
+                  <div className="arch relative overflow-hidden bg-ink shadow-cinematic">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/images/profile/Emmanuel-pic.jpg"
@@ -66,8 +66,8 @@ export default function AboutPage() {
                       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/25 via-transparent to-gold/20" />
                     </div>
                   <figcaption className="relative mt-7 flex items-center justify-between gap-4">
-                    <span className="font-display text-xl font-bold uppercase">Mr Emmanuel</span>
-                    <span className="clip-tag bg-gradient-to-r from-primary to-gold px-3 py-1.5 font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white">
+                    <span className="font-display text-xl ">Mr Emmanuel</span>
+                    <span className="rounded-full bg-gradient-to-r from-gold-soft to-gold px-4 py-1.5 font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink">
                       Author · Teacher
                     </span>
                   </figcaption>
@@ -78,7 +78,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <ScrollReveal delayMs={140}>
                 <p className="eyebrow">The story so far</p>
-                <h2 className="mt-6 max-w-xl text-h2 uppercase">
+                <h2 className="mt-6 max-w-xl text-h2">
                   A life devoted to <span className="text-gradient-dark">words</span>, and to the development of people.
                 </h2>
                 <div className="mt-8 grid max-w-3xl gap-8 text-lg leading-relaxed text-foreground/85 md:grid-cols-2">
@@ -94,7 +94,7 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="glass-light clip-tag mt-12 border-l-4 border-l-gold p-7 shadow-card">
+                <div className="glass-light rounded-[36px] mt-12 border border-gold/40 p-7 shadow-card">
                   <p className="font-sans text-[0.68rem] font-bold uppercase tracking-[0.24em] text-brass">
                     A note on this profile
                   </p>
@@ -120,7 +120,7 @@ export default function AboutPage() {
           </div>
 
           <ScrollReveal distance={26}>
-            <figure className="clip-corner relative mt-24 overflow-hidden shadow-cinematic">
+            <figure className="rounded-[44px] relative mt-24 overflow-hidden shadow-cinematic">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/profile/hero-study.jpg"
@@ -128,7 +128,7 @@ export default function AboutPage() {
                 loading="lazy"
                 className="aspect-[16/7] w-full object-cover"
               />
-              <figcaption className="clip-tag absolute bottom-5 left-5 bg-ink/85 px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-soft backdrop-blur-sm">
+              <figcaption className="rounded-full absolute bottom-5 left-5 bg-ink/85 px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-soft backdrop-blur-sm">
                 The reading room — where the work begins.
               </figcaption>
             </figure>
@@ -136,22 +136,22 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="aurora grid-overlay relative overflow-hidden text-ink-foreground">
+      <section className="aurora relative mx-3 my-3 overflow-hidden rounded-[52px] text-ink-foreground shadow-cinematic sm:mx-5">
         <Container size="wide" className="relative z-[2] py-20 md:py-28">
           <ScrollReveal>
             <p className="eyebrow">Values</p>
-            <h2 className="mt-6 text-h2 uppercase">
+            <h2 className="mt-6 text-h2">
               Foundational <span className="text-gradient">convictions</span>
             </h2>
           </ScrollReveal>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((val, i) => (
               <ScrollReveal key={val.title} delayMs={i * 110} distance={22}>
-                <div className="glass clip-tag lift h-full p-7">
+                <div className="glass rounded-[36px] lift h-full p-7">
                   <span className="font-display text-lg font-bold text-gold-soft">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-5 font-display text-3xl font-bold uppercase">{val.title}</h3>
+                  <h3 className="mt-5 font-display text-3xl ">{val.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-foreground/70">
                     {val.description}
                   </p>
