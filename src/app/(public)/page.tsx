@@ -7,6 +7,7 @@ import { WorkPlate } from '@/components/site/WorkPlate';
 import { Container } from '@/components/ui/Container';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
+import { HeritageMarks } from '@/components/site/HeritageMarks';
 import { ARTICLES_CATALOGUE } from '@/features/writing/data/articles-data';
 
 export const metadata = {
@@ -35,11 +36,7 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* ——— Mr Emmanuel hero ——— */}
       <section className="aurora-light relative overflow-hidden text-foreground">
-        <div aria-hidden="true" className="aurora-orb pointer-events-none absolute -right-40 -top-48 h-[34rem] w-[34rem] rounded-full bg-gold/30 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -left-48 bottom-0 h-[26rem] w-[26rem] rounded-full bg-primary/50 blur-3xl" />
-        <span aria-hidden="true" className="watermark absolute -left-3 top-24 hidden text-[13rem] uppercase xl:block">
-          DH
-        </span>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-48 h-[30rem] w-[30rem] rounded-full bg-gold/20 blur-3xl" />
 
         <Container size="wide" className="relative z-[2] pb-14 pt-14 sm:pt-16 lg:pb-20 lg:pt-20">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.68rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
@@ -79,20 +76,6 @@ export default function HomePage() {
                     Meet Mr Emmanuel
                   </Link>
                 </div>
-                <dl className="mt-12 grid max-w-lg grid-cols-3 gap-3">
-                  {[
-                    [books.length, 'Titles'],
-                    [PROGRAMMES.length, 'Programmes'],
-                    [works.length, 'Projects'],
-                  ].map(([value, label]) => (
-                    <div key={label as string} className="glass-light flex flex-col-reverse gap-1.5 rounded-[28px] px-5 py-4 shadow-subtle">
-                      <dt className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-brass">{label}</dt>
-                      <dd className="font-display text-3xl leading-none">
-                        <AnimatedCounter value={value as number} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
                 <p className="scroll-cue mt-10 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.28em] text-brass" aria-hidden="true">
                   Scroll to explore
                   <span className="flex h-8 w-5 items-start justify-center rounded-full border border-gold/60 p-1">
@@ -106,58 +89,63 @@ export default function HomePage() {
               <ScrollReveal distance={34} delayMs={160}>
                 <figure className="relative mx-auto w-full max-w-[26rem] lg:ml-auto">
                   <div aria-hidden="true" className="arch absolute -inset-3 translate-x-5 translate-y-5 border-2 border-gold/60" />
-                  <div aria-hidden="true" className="aurora-orb absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold-soft/60 blur-3xl" />
-                  <div className="arch relative overflow-hidden bg-ink shadow-cinematic">
+                  <div className="arch img-frame relative overflow-hidden shadow-cinematic">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/profile/Emmanuel-pic.jpg"
                       alt="Portrait of Mr Emmanuel"
-                      className="aspect-[4/5] w-full object-cover object-top [filter:saturate(.82)_hue-rotate(-18deg)_sepia(.18)]"
+                      className="img-fade aspect-[4/5] w-full object-cover object-top [filter:saturate(.82)_hue-rotate(-18deg)_sepia(.18)]"
                     />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-emerald-900/10 to-gold/20 mix-blend-multiply" />
-                    <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
-                      <span className="font-display text-3xl leading-none text-ink-foreground">
-                        Mr Emmanuel
-                      </span>
-                      <span className="rounded-full bg-gradient-to-r from-gold-soft to-gold px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink">
+                    <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-6">
+                      <span className="caption-chip">Mr Emmanuel</span>
+                      <span className="rounded-full bg-gradient-to-r from-gold-soft to-gold px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink">
                         Author · Teacher
                       </span>
                     </figcaption>
                   </div>
-                  <span aria-hidden="true" className="glass-light absolute -left-6 top-16 hidden rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brass shadow-card animate-float-subtle sm:block">
-                    Books
-                  </span>
-                  <span aria-hidden="true" className="glass-light absolute -right-4 bottom-24 hidden rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brass shadow-card animate-float sm:block">
-                    Programmes
-                  </span>
                 </figure>
               </ScrollReveal>
             </div>
           </div>
 
-          {/* Pathway cards */}
-          <nav aria-label="On this site" className="mt-16 lg:mt-20">
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Metadata strip: data-driven counts from the existing catalogue */}
+          <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border/80 py-7 md:grid-cols-4 lg:mt-20">
+            {[
+              [books.length, 'Titles in the library'],
+              [PROGRAMMES.length, 'Programme outlines'],
+              [ARTICLES_CATALOGUE.length, 'Essays & reflections'],
+              [works.length, 'Portfolio projects'],
+            ].map(([value, label]) => (
+              <div key={label as string}>
+                <dd className="font-display text-4xl leading-none text-foreground">
+                  <AnimatedCounter value={value as number} />
+                </dd>
+                <dt className="mt-2 text-[0.68rem] font-bold uppercase tracking-[0.24em] text-brass">{label}</dt>
+              </div>
+            ))}
+          </dl>
+
+          {/* Numbered journey strip */}
+          <nav aria-label="On this site" className="mt-8">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {PATHWAYS.map((item, i) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group glass-light lift flex min-h-[44px] flex-col gap-8 rounded-[36px] p-6 shadow-subtle transition duration-300 hover:-translate-y-1.5"
+                    className="group flex min-h-[44px] items-center gap-4 rounded-full border border-border/80 bg-card/80 py-3 pl-5 pr-3 shadow-subtle transition duration-300 hover:-translate-y-1 hover:border-gold/60"
                   >
-                    <span className="flex items-start justify-between">
-                      <span className="medallion"><item.icon className="h-6 w-6" aria-hidden="true" /></span>
-                      <span className="font-display text-sm text-muted-foreground">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
+                    <span className="font-display text-sm font-bold text-brass">
+                      {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span>
-                      <span className="block font-display text-2xl leading-tight transition duration-300 group-hover:text-brass">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-display text-lg leading-tight transition duration-300 group-hover:text-brass">
                         {item.label}
                       </span>
-                      <span className="mt-1.5 flex items-center justify-between text-sm text-muted-foreground">
-                        {item.detail}
-                        <ArrowUpRight className="h-4 w-4 text-brass transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
-                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">{item.detail}</span>
+                    </span>
+                    <span className="medallion h-10 w-10 shrink-0 transition duration-500 group-hover:rotate-[-45deg]">
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </Link>
                 </li>
@@ -185,10 +173,7 @@ export default function HomePage() {
 
       {/* ——— Manifesto ——— */}
       <section className="aurora-light relative overflow-hidden">
-        <span aria-hidden="true" className="watermark watermark-dark absolute -right-4 top-6 hidden text-[10rem] uppercase lg:block">
-          Read
-        </span>
-        <Container size="wide" className="relative z-[2] py-20 md:py-28">
+        <Container size="wide" className="relative z-[2] py-24 md:py-32">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="aurora sticky top-28 overflow-hidden rounded-[44px] p-9 text-ink-foreground shadow-cinematic sm:p-11">
@@ -251,9 +236,9 @@ export default function HomePage() {
       </section>
 
       {/* ——— Library ——— */}
-      <section className="aurora relative mx-3 my-3 overflow-hidden rounded-[52px] text-ink-foreground shadow-cinematic sm:mx-5">
+      <section className="aurora inset-panel relative my-3 text-ink-foreground shadow-cinematic">
         <div aria-hidden="true" className="aurora-orb pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-primary/45 blur-3xl" />
-        <Container size="wide" className="relative z-[2] py-20 md:py-28">
+        <Container size="wide" className="relative z-[2] py-24 md:py-32">
           <ScrollReveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -342,7 +327,7 @@ export default function HomePage() {
 
       {/* ——— Programmes: stacking cards ——— */}
       <section className="aurora-light relative overflow-hidden">
-        <Container size="wide" className="relative z-[2] py-20 md:py-28">
+        <Container size="wide" className="relative z-[2] py-24 md:py-32">
           <ScrollReveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -407,7 +392,7 @@ export default function HomePage() {
 
       {/* ——— Selected work ——— */}
       <section className="relative overflow-hidden bg-card">
-        <Container size="wide" className="py-20 md:py-28">
+        <Container size="wide" className="py-24 md:py-32">
           <ScrollReveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -442,7 +427,7 @@ export default function HomePage() {
 
       {/* ——— Writing ——— */}
       <section className="aurora-light relative overflow-hidden">
-        <Container size="wide" className="relative z-[2] py-20 md:py-28">
+        <Container size="wide" className="relative z-[2] py-24 md:py-32">
           <ScrollReveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -480,7 +465,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— Closing CTA ——— */}
-      <section className="aurora relative mx-3 my-3 overflow-hidden rounded-[52px] text-center text-ink-foreground shadow-cinematic sm:mx-5">
+      <section className="aurora inset-panel relative my-3 text-center text-ink-foreground shadow-cinematic">
         <div aria-hidden="true" className="aurora-orb pointer-events-none absolute left-1/2 top-0 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-gold/25 blur-3xl" />
         <Container size="narrow" className="relative z-[2] py-24 md:py-32">
           <ScrollReveal distance={24}>
@@ -496,6 +481,7 @@ export default function HomePage() {
               Get in touch
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <HeritageMarks className="mt-16 text-gold-soft" />
           </ScrollReveal>
         </Container>
       </section>
