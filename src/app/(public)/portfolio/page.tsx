@@ -57,15 +57,20 @@ export default function PortfolioPage() {
           </div>
 
           {/* Portfolio Grid */}
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
             {filteredWorks.map((w, i) => (
-              <ScrollReveal key={w.slug} delayMs={(i % 3) * 110} distance={24}>
+              <ScrollReveal
+                key={w.slug}
+                delayMs={(i % 3) * 110}
+                distance={24}
+                className={i % 5 === 0 ? 'lg:col-span-4' : i % 5 === 1 ? 'lg:col-span-2' : 'lg:col-span-2'}
+              >
               <Link href={`/portfolio/${w.slug}`} className="group block">
                 <article>
                   <div className="lift">
-                    <WorkPlate title={w.title} category={w.category} client={w.client} index={i} />
+                    <WorkPlate title={w.title} category={w.category} client={w.client} index={i} className={i % 5 === 0 ? 'aspect-[16/10] lg:aspect-[16/9]' : undefined} />
                   </div>
-                  <div className="rounded-full mt-5 flex items-start justify-between gap-4 border border-border/70 bg-card p-5 shadow-card transition duration-300 group-hover:border-gold/60">
+                  <div className="rounded-[36px] mt-5 flex items-start justify-between gap-4 border border-border/70 bg-card p-5 shadow-card transition duration-300 group-hover:border-gold/60">
                     <div>
                       <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                         {w.category} · {w.client}
