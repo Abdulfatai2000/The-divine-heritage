@@ -97,12 +97,12 @@ export function ProgramApplicationModal({
         <div className="space-y-8 pt-2 text-center">
           <div
             aria-hidden="true"
-            className="mx-auto flex h-16 w-16 items-center justify-center border border-gold font-display font-bold uppercase tracking-tight text-2xl text-brass"
+            className="mx-auto flex h-16 w-16 items-center justify-center border border-gold font-display  tracking-tight text-2xl text-brass"
           >
             DH
           </div>
           <div>
-            <h3 className="font-display font-bold uppercase tracking-tight text-3xl">Your interest is recorded.</h3>
+            <h3 className="font-display  tracking-tight text-3xl">Your interest is recorded.</h3>
             <p className="mx-auto mt-4 max-w-md font-medium leading-relaxed text-muted-foreground">
               When dates, fees and registration for {programme.title} are
               confirmed, we will write to {email || 'your email address'} with
@@ -115,7 +115,7 @@ export function ProgramApplicationModal({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5 pt-2">
-          <p className="clip-tag border-l-4 border-gold bg-secondary/60 p-5 font-medium leading-relaxed text-muted-foreground">
+          <p className="rounded-full border-l-4 border-gold bg-secondary/60 p-5 font-medium leading-relaxed text-muted-foreground">
             This programme is still being finalised. Leave your details and we
             will write to you once dates, fees and registration are confirmed —
             no payment or commitment is taken now.

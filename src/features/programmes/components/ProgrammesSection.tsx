@@ -49,7 +49,7 @@ export function ProgrammesSection({
       <div className="flex flex-col gap-8 pb-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-5 text-h2 uppercase">{title}</h2>
+          <h2 className="mt-5 text-h2">{title}</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
             {subtitle}
           </p>
@@ -64,7 +64,7 @@ export function ProgrammesSection({
               className={cn(
                 'filter-tab',
                 activeTab === 'UPCOMING'
-                  ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
+                  ? 'border-transparent bg-gradient-to-r from-primary to-gold text-primary-foreground shadow-glow'
                   : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
               )}
             >
@@ -77,7 +77,7 @@ export function ProgrammesSection({
               className={cn(
                 'filter-tab',
                 activeTab === 'PAST'
-                  ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
+                  ? 'border-transparent bg-gradient-to-r from-primary to-gold text-primary-foreground shadow-glow'
                   : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
               )}
             >
@@ -91,7 +91,7 @@ export function ProgrammesSection({
         <div className="space-y-6">
           {shown.map((prog, i) => (
             <ScrollReveal key={prog.id} delayMs={i * 100} distance={20}>
-              <article className="aurora grid-overlay clip-corner group relative grid gap-6 overflow-hidden p-8 text-ink-foreground shadow-cinematic transition duration-300 hover:shadow-glow lg:grid-cols-12 lg:gap-8 lg:p-12">
+              <article className="aurora grid-overlay rounded-[44px] group relative grid gap-6 overflow-hidden p-8 text-ink-foreground shadow-cinematic transition duration-300 hover:shadow-glow lg:grid-cols-12 lg:gap-8 lg:p-12">
                 <span className="relative font-display text-5xl font-bold text-gold-soft lg:col-span-1">
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -100,7 +100,7 @@ export function ProgrammesSection({
                     {prog.categoryLabel}
                     {prog.featured ? ' · Flagship outline' : ''}
                   </p>
-                  <h3 className="mt-3 font-display text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">
+                  <h3 className="mt-3 font-display text-3xl  leading-tight tracking-tight sm:text-4xl">
                     {prog.title}
                   </h3>
                   <p className="mt-3 text-lg font-medium leading-relaxed text-gold-soft">
@@ -116,7 +116,7 @@ export function ProgrammesSection({
                       <dt className="font-sans text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold-soft">
                         Format
                       </dt>
-                      <dd className="mt-1.5 font-display text-lg font-bold uppercase">
+                      <dd className="mt-1.5 font-display text-lg ">
                         {FORMAT_LABEL[prog.format] ?? prog.format}
                       </dd>
                     </div>
@@ -124,7 +124,7 @@ export function ProgrammesSection({
                       <dt className="font-sans text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold-soft">
                         Status
                       </dt>
-                      <dd className="mt-1.5 font-display text-lg font-bold uppercase">Being finalised</dd>
+                      <dd className="mt-1.5 font-display text-lg ">Being finalised</dd>
                     </div>
                   </dl>
                 </div>
@@ -149,7 +149,7 @@ export function ProgrammesSection({
             </ScrollReveal>
           ))}
           {shown.length === 0 && (
-            <p className="clip-tag border border-border bg-card py-14 text-center text-lg text-muted-foreground">
+            <p className="rounded-full border border-border/70 bg-card py-14 text-center text-lg text-muted-foreground">
               Programme outlines will be published here once confirmed.
             </p>
           )}
@@ -159,7 +159,7 @@ export function ProgrammesSection({
       {activeTab === 'PAST' && (
         <div className="space-y-6">
           {pastProgrammes.length === 0 ? (
-            <p className="clip-tag border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground">
+            <p className="rounded-full border border-border/70 bg-card px-6 py-14 text-center text-lg text-muted-foreground">
               The archive is empty for now. Completed programmes will be recorded
               here, with their outcomes, once they have taken place.
             </p>
@@ -167,7 +167,7 @@ export function ProgrammesSection({
             pastProgrammes.map((prog, i) => (
               <article
                 key={prog.id}
-                className="lift clip-corner grid gap-5 border border-primary/15 bg-card p-8 shadow-card lg:grid-cols-12 lg:gap-8 lg:p-10"
+                className="lift rounded-[44px] grid gap-5 border border-primary/15 bg-card p-8 shadow-card lg:grid-cols-12 lg:gap-8 lg:p-10"
               >
                 <span className="relative font-display text-5xl font-bold text-gold-soft lg:col-span-1">
                   {String(i + 1).padStart(2, '0')}
@@ -176,7 +176,7 @@ export function ProgrammesSection({
                   <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-gold-soft">
                     {prog.categoryLabel}
                   </p>
-                  <h3 className="mt-3 font-display text-3xl font-bold uppercase leading-tight tracking-tight">{prog.title}</h3>
+                  <h3 className="mt-3 font-display text-3xl  leading-tight tracking-tight">{prog.title}</h3>
                   <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
                     {prog.summary}
                   </p>

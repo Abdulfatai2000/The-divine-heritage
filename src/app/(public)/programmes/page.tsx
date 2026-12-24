@@ -25,14 +25,14 @@ export default function ProgrammesPage() {
         intro="Cohorts and masterclasses in preparation — outlined here, and confirmed in their proper season."
       />
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+      <section className="aurora-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] space-y-20 py-16 md:py-24">
           <ScrollReveal distance={24}>
             <ProgrammesSection />
           </ScrollReveal>
 
           <ScrollReveal distance={26}>
-            <section className="aurora grid-overlay clip-corner relative overflow-hidden text-ink-foreground shadow-cinematic">
+            <section className="aurora grid-overlay rounded-[44px] relative overflow-hidden text-ink-foreground shadow-cinematic">
               <div className="relative z-[2] grid lg:grid-cols-12">
                 <div className="relative min-h-[14rem] lg:col-span-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -50,7 +50,7 @@ export default function ProgrammesPage() {
                 </div>
                 <div className="p-8 sm:p-12 lg:col-span-8">
                   <p className="eyebrow">Invitations</p>
-                  <h2 className="mt-5 font-display text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">
+                  <h2 className="mt-5 font-display text-3xl  leading-tight tracking-tight sm:text-4xl">
                     Invite Mr Emmanuel to teach or speak
                   </h2>
                   <p className="mt-4 max-w-xl leading-relaxed text-ink-foreground/75">

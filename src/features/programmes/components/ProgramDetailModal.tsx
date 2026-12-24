@@ -29,7 +29,7 @@ export function ProgramDetailModal({
       className="max-h-[88vh] max-w-2xl overflow-y-auto"
     >
       <div className="space-y-10 pt-2">
-        <div className="clip-tag border-l-4 border-gold bg-secondary/60 p-6">
+        <div className="rounded-full border-l-4 border-gold bg-secondary/60 p-6">
           <p className="eyebrow">Theme</p>
           <p className="mt-3  text-xl leading-relaxed">
             &ldquo;{programme.theme}&rdquo;
@@ -51,11 +51,11 @@ export function ProgramDetailModal({
                   key={mod.moduleNumber}
                   className="grid gap-2 border-b border-border py-6 sm:grid-cols-12 sm:gap-5"
                 >
-                  <span className="font-display font-bold uppercase tracking-tight text-lg text-brass sm:col-span-2">
+                  <span className="font-display  tracking-tight text-lg text-brass sm:col-span-2">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div className="sm:col-span-10">
-                    <h4 className="font-display font-bold uppercase tracking-tight text-2xl leading-tight">{mod.title}</h4>
+                    <h4 className="font-display  tracking-tight text-2xl leading-tight">{mod.title}</h4>
                     <p className="mt-2 leading-relaxed text-muted-foreground">
                       {mod.description}
                     </p>
