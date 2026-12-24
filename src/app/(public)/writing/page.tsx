@@ -41,7 +41,7 @@ export default function WritingIndexPage() {
         intro="Short pieces on stewardship, leadership and purpose — written to be read slowly."
       />
 
-      <section className="aurora-light grid-overlay grid-overlay-light relative overflow-hidden">
+      <section className="aurora-light relative overflow-hidden">
         <Container size="wide" className="relative z-[2] py-16 md:py-24">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter writing by theme">
             {categories.map((cat) => (
@@ -53,7 +53,7 @@ export default function WritingIndexPage() {
                 className={cn(
                   'filter-tab',
                   activeCategory === cat.id
-                    ? 'border-transparent bg-gradient-to-r from-primary to-gold text-white shadow-glow'
+                    ? 'border-transparent bg-gradient-to-r from-primary to-gold text-primary-foreground shadow-glow'
                     : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
                 )}
               >
@@ -64,7 +64,7 @@ export default function WritingIndexPage() {
 
           {featured && (
             <ScrollReveal distance={26}>
-              <article className="aurora grid-overlay clip-corner relative text-ink-foreground shadow-cinematic mt-12 overflow-hidden">
+              <article className="aurora grid-overlay rounded-[44px] relative text-ink-foreground shadow-cinematic mt-12 overflow-hidden">
                 <div className="relative z-[2] grid lg:grid-cols-12">
                   <div className="relative min-h-[16rem] lg:col-span-5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,7 +84,7 @@ export default function WritingIndexPage() {
                     <p className="eyebrow">
                       Featured essay · {featured.category}
                     </p>
-                    <h2 className="mt-6 font-display font-bold uppercase tracking-tight text-4xl leading-tight sm:text-5xl">
+                    <h2 className="mt-6 font-display  tracking-tight text-4xl leading-tight sm:text-5xl">
                       <Link href={`/writing/${featured.slug}`} className="transition duration-300 hover:text-gold-soft">
                         {featured.title}
                       </Link>
@@ -111,7 +111,7 @@ export default function WritingIndexPage() {
           <div className="mt-16 grid gap-5 md:grid-cols-2">
             {rest.map((article, i) => (
               <ScrollReveal key={article.slug} delayMs={i * 100} distance={18}>
-                <article className="lift clip-tag group relative h-full overflow-hidden border border-primary/15 bg-card p-8 shadow-card">
+                <article className="lift rounded-full group relative h-full overflow-hidden border border-primary/15 bg-card p-8 shadow-card">
                   <span className="watermark watermark-dark absolute -right-2 -top-3 text-[5.5rem]">
                     {String(i + 2).padStart(2, '0')}
                   </span>
@@ -119,7 +119,7 @@ export default function WritingIndexPage() {
                     <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.26em] text-brass">
                       {article.category}
                     </p>
-                    <h2 className="mt-2 font-display font-bold uppercase tracking-tight text-3xl leading-tight">
+                    <h2 className="mt-2 font-display  tracking-tight text-3xl leading-tight">
                       <Link href={`/writing/${article.slug}`} className="transition duration-300 group-hover:text-brass">
                         {article.title}
                       </Link>
@@ -144,7 +144,7 @@ export default function WritingIndexPage() {
               </ScrollReveal>
             ))}
             {visible.length === 0 && (
-              <p className="clip-tag border border-border bg-card px-6 py-14 text-center text-lg text-muted-foreground md:col-span-2">
+              <p className="rounded-full border border-border/70 bg-card px-6 py-14 text-center text-lg text-muted-foreground md:col-span-2">
                 Nothing has been published under this theme yet.
               </p>
             )}
